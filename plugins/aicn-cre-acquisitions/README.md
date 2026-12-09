@@ -22,7 +22,17 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "underwrite this 120-unit multifamily acquisition", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-acquisitions:cre-due-diligence`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Analyze the attached rent roll for a 200-unit Class B multifamily property in Austin, TX: occupancy, loss-to-lease and lease expirations."
+- "Benchmark these T-12 operating expenses against Class B multifamily."
+- "Build a 5-year pro forma for this deal and run the scenario stress tests."
+- "Write an investment committee memo summarizing this deal."
+- "Parse this T-12 into structured income and expense lines."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-acquisitions:cre-due-diligence`.
+
+**Try it with sample data.** To test it without a live deal, attach the sample rent roll (`rent-roll-sample.csv`) and sample T-12 (`t12-financials-sample.csv`) from [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs) to the prompts above.
 
 ## What the plugin runs
 

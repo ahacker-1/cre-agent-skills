@@ -21,7 +21,16 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "diagnose this loan maturity and the refinance gap", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-capital-markets:cre-capital-markets`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Diagnose the maturity risk for this loan due in October."
+- "Calculate the refinance proceeds gap and how much rescue capital we need."
+- "Build a broker opinion of value for this office investment sale listing."
+- "Level these offers and recommend a seller response."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-capital-markets:cre-capital-markets`.
+
+**Try it with sample data.** Every prompt also works on a hypothetical deal you describe in the message, so you can test the plugin without documents. For a structured start, fill in the deal summary template in [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs).
 
 ## What the plugin runs
 

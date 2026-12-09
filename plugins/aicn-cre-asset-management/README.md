@@ -20,7 +20,17 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "build next year's operating budget from this T-12 and rent roll", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-asset-management:cre-asset-management`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Build next year's operating budget from this T-12 and rent roll."
+- "Review this month's budget-vs-actual and classify each variance as timing, permanent or one-time."
+- "Size the bad-debt reserve from this A/R aging report and list which tenants need action."
+- "Compare hold, refinance and sale for this asset, with IRR and equity multiple for each path."
+- "Write the quarterly asset review for our LPs."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-asset-management:cre-asset-management`.
+
+**Try it with sample data.** To test it without a live asset, attach the sample T-12 (`t12-financials-sample.csv`) from [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs), or fill in one of the asset management templates in its `asset-management` folder (T-12 actuals, budget vs actual, capex tracker, rent roll with A/R aging).
 
 ## What the plugin runs
 
