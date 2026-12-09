@@ -1,11 +1,6 @@
 # CRE Development and Construction Claude Code Plugin
 
-Install this folder into your Claude Code skills directory to use `/cre-development`.
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-development "$HOME\.claude\skills\"
-```
+Part of the `aicn-cre-development` Claude plugin. Install the plugin, or copy this folder into your Claude Code skills directory to use `/cre-development`. The repository README covers both.
 
 The plugin includes:
 

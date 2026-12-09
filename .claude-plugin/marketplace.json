@@ -9,9 +9,51 @@
   },
   "plugins": [
     {
-      "name": "cre-agent-skills",
-      "source": "./plugins/cre-agent-skills",
-      "description": "14 commercial real estate skill packs: due diligence, underwriting, financing, legal, closing, document intake, asset management, brokerage, capital markets, lending, and industrial, office, retail and development.",
+      "name": "aicn-cre-acquisitions",
+      "source": "./plugins/aicn-cre-acquisitions",
+      "description": "Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and tenant credit due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-asset-management",
+      "source": "./plugins/aicn-cre-asset-management",
+      "description": "Post-acquisition multifamily asset management for Claude: annual budgets, monthly variance, collections and delinquency, renewals, lease-up, capex and value-add tracking, NOI improvement, hold/sell/refi analysis and quarterly asset review memos. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-capital-markets",
+      "source": "./plugins/aicn-cre-capital-markets",
+      "description": "Capital markets and investment sales work for Claude: debt maturities, refinance gaps, extensions and workouts, rescue capital, CMBS special servicing, lender updates, plus broker opinions of value, listing proposals, offering memos, buyer process, bid leveling and PSA-to-close coordination. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-development",
+      "source": "./plugins/aicn-cre-development",
+      "description": "Ground-up and heavy redevelopment analysis for Claude: site and entitlement screening, budgets and yield on cost, construction loan sizing, draw and cost-to-complete review, GC contracts and change orders, schedule risk, lease-up pro formas and development IC memos. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-financing-legal-closing",
+      "source": "./plugins/aicn-cre-financing-legal-closing",
+      "description": "Commercial real estate deal execution for Claude: lender outreach, loan quote comparison and term sheets, PSA, title and survey, estoppel, loan document, insurance and transfer document review, closing coordination and funds flow. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-lender-credit",
+      "source": "./plugins/aicn-cre-lender-credit",
+      "description": "Credit-side commercial real estate analysis for Claude: loan screening and sizing, sponsor and guarantor analysis, appraisal review, credit memos, covenant and watchlist monitoring, annual reviews and risk ratings, problem loans and portfolio stress tests. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-office-industrial",
+      "source": "./plugins/aicn-cre-office-industrial",
+      "description": "Office and industrial real estate analysis for Claude: market and flight-to-quality studies, stacking plans and lease rosters, lease abstracts, rollover and TI/LC underwriting, tenant credit, physical inspection, financing fit and IC memos. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-retail",
+      "source": "./plugins/aicn-cre-retail",
+      "description": "Retail real estate analysis for Claude: trade area studies, rent roll and tenant mix, lease abstracts, co-tenancy and anchor risk, CAM reconciliation, lease-by-lease underwriting, financing fit and retail IC memos. Plain markdown, no external services.",
       "category": "productivity"
     }
   ]

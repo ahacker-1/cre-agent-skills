@@ -29,13 +29,13 @@ Or add frequently-used skills to your CLAUDE.md file for automatic loading.
 
 ### Claude Code Plugins
 
-The fastest route installs all 14 department packs as one plugin:
+The fastest route installs the packs as plugins, for example the office and industrial plugin:
 
 ```
-/plugin install cre-agent-skills --marketplace ahacker-1/cre-agent-skills
+/plugin install aicn-cre-office-industrial --marketplace ahacker-1/cre-agent-skills
 ```
 
-Installed this way, pack commands carry the plugin prefix, for example `/cre-agent-skills:cre-industrial`. To copy individual packs instead, use the examples below.
+The repository README lists all eight plugins. Installed this way, pack commands carry the plugin prefix, for example `/aicn-cre-office-industrial:cre-industrial`. To copy individual packs instead, use the examples below.
 
 The repo still works well with individual skill files, and Claude Code now has additional packaged options on top of the original multifamily department plugins:
 
@@ -54,7 +54,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-industrial "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-office-industrial\skills\cre-industrial "$HOME\.claude\skills\"
 ```
 
 Bash example for the new Industrial v1 plugin:
@@ -63,7 +63,7 @@ Bash example for the new Industrial v1 plugin:
 git clone https://github.com/ahacker-1/cre-agent-skills.git
 cd cre-agent-skills
 mkdir -p ~/.claude/skills
-cp -r ./plugins/cre-agent-skills/skills/cre-industrial ~/.claude/skills/
+cp -r ./plugins/aicn-cre-office-industrial/skills/cre-industrial ~/.claude/skills/
 ```
 
 The original multifamily department plugins remain available exactly as before.
@@ -75,7 +75,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-brokerage "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-capital-markets\skills\cre-brokerage "$HOME\.claude\skills\"
 ```
 
 Office v1 install example:
@@ -85,7 +85,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-office "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-office-industrial\skills\cre-office "$HOME\.claude\skills\"
 ```
 
 Capital Markets v1 install example:
@@ -95,7 +95,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-capital-markets "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-capital-markets\skills\cre-capital-markets "$HOME\.claude\skills\"
 ```
 
 Retail v1 install example:
@@ -105,7 +105,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-retail "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-retail\skills\cre-retail "$HOME\.claude\skills\"
 ```
 
 Lender / Credit v1 install example:
@@ -115,7 +115,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-lender-credit "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-lender-credit\skills\cre-lender-credit "$HOME\.claude\skills\"
 ```
 
 Development and Construction v1 install example:
@@ -125,7 +125,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-development "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\aicn-cre-development\skills\cre-development "$HOME\.claude\skills\"
 ```
 
 ---
