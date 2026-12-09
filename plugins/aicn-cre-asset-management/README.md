@@ -24,7 +24,7 @@ Ask Claude about the deal in front of you and it picks the matching skill. Attac
 
 - "Build next year's operating budget from this T-12 and rent roll."
 - "Review this month's budget-vs-actual and classify each variance as timing, permanent or one-time."
-- "Size the bad-debt reserve from this A/R aging report and list which tenants need action."
+- "Size the bad-debt reserve from this A/R aging report and list which units need collection follow-up."
 - "Compare hold, refinance and sale for this asset, with IRR and equity multiple for each path."
 - "Write the quarterly asset review for our LPs."
 

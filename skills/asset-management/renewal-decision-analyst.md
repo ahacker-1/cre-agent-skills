@@ -16,7 +16,7 @@ Run the per-lease retain-vs-replace economic comparison on every expiring multif
 
 ## When to Use This Skill
 
-Use this skill when a property has a rolling pipeline of expiring leases and the asset manager, revenue manager, or on-site leader must decide — resident by resident — what renewal rent to offer, how aggressive to price the bump, and when to accept the turn instead. The skill is the right entry point for:
+Use this skill when a property has a rolling pipeline of expiring leases and the asset manager, revenue manager, or on-site leader must decide, lease by lease, what renewal rent to offer, how aggressive to price the bump, and when to accept the turn instead. The skill is the right entry point for:
 
 - Monthly / quarterly renewal-batch reviews (the expiring-lease pipeline for the next 60–90 days)
 - Overriding or stress-testing output from an algorithmic pricing engine (RealPage AIRM / LRO, Yardi RevenueIQ) before offers go out
@@ -25,6 +25,16 @@ Use this skill when a property has a rolling pipeline of expiring leases and the
 - Tenant-tier triage where some residents carry delinquency, lease-violation, or short-tenure flags and cannot be processed through a pure-financial renewal model
 
 It is **not** the right skill for property-level absorption / lease-up underwriting (separate scope) or for value-add renovation capex decisions that are treated as a standalone program.
+
+---
+
+## Human Review and Fair Housing
+
+The output is a set of recommendations for the asset manager, revenue manager or on-site leader to approve. This skill does not decide whether any resident is offered a renewal.
+
+- **Work by unit, not by name.** The rent roll and tier inputs need unit numbers, not resident names; leave names out of the output.
+- **Tiers come from documented lease and payment facts only** (pay history, current balance, tenure, documented lease violations), applied by the same written criteria to every unit. Do not use, infer or comment on any protected characteristic.
+- **A non-renewal is a human decision.** Where the analysis points to accept-the-turn or a Tier D lease, present the economics and the options and mark the unit for manager decision. In just-cause and rent-stabilized jurisdictions, flag that a non-renewal needs a lawful, documented reason.
 
 ---
 
@@ -61,7 +71,7 @@ For each lease expiring in the forward window:
 
 ### Step 2: Classify Each Expiring Lease by Tenant Tier
 
-Apply tier rules before running the financial model. Do not run the pure-financial model on Tier D residents (forward-default probability distorts the expected-value math). Flag Tier C residents for **contingent renewal** (balance cure required). Flag short-tenure renewals (resident on month <12 of first lease) for operator review regardless of tier.
+Apply tier rules before running the financial model. Do not run the pure-financial model on Tier D leases (forward-default probability distorts the expected-value math); route them to manager decision with the options laid out. Flag Tier C residents for **contingent renewal** (balance cure required). Flag short-tenure renewals (resident on month <12 of first lease) for operator review regardless of tier.
 
 ### Step 3: Compute Retention Cost (per unit, per decision cycle)
 
@@ -148,11 +158,11 @@ Roll up per-unit recommendations to:
 - Property LTL Gap:
 - Tenant-Tier Distribution (A / B / C / D):
 
-### Per-Tenant Renewal Recommendation Table
+### Per-Unit Renewal Recommendation Table (for manager approval)
 
-| Unit | Tier | In-Place Rent | Market Rent | LTL % | Recommended Renewal Rent | Bump % | Expected Renewal Prob. | Retention Cost | Turn Cost | Delta (Turn − Retain) | Recommendation |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 101 | A | ... | ... | ... | ... | +X% | ~Y% | $ | $ | $ | RENEW / TURN / CONTINGENT |
+| Unit | Tier | In-Place Rent | Market Rent | LTL % | Recommended Renewal Rent | Bump % | Expected Renewal Prob. | Retention Cost | Turn Cost | Delta (Turn − Retain) | Recommendation | Manager Decision |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 101 | A | ... | ... | ... | ... | +X% | ~Y% | $ | $ | $ | RENEW / TURN / CONTINGENT | Pending review |
 
 ### Aggregate Renewal Strategy
 - Recommended Renewal Offers: X of Y expiring leases
@@ -168,7 +178,7 @@ Roll up per-unit recommendations to:
 - Average Turn Cost per Turned Unit:
 - Portfolio-Weighted Retain-vs-Turn Delta:
 - Highest-Value Retentions (top 5 units by delta):
-- Accept-the-Turn Decisions (units where Turn Cost < Retention Cost or tenant tier triggers decline):
+- Accept-the-Turn Candidates for manager decision (units where Turn Cost < Retention Cost or the tier calls for review):
 
 ### Seasonal / Elasticity Considerations
 - Peak-Season Expirations (May–Aug):
@@ -266,7 +276,7 @@ The +3% renewal is the right recommendation on this unit. The skill would offer 
 - **Property-wide renewal rate projected below 45%** under the recommended strategy: either pricing is too aggressive, offer timing is late, or the resident satisfaction base is weak. Do not release the recommendation set without operator review.
 - **Recommended renewal bump exceeds confirmed new-lease trade-out by more than 200 bps on any unit**: floor-rule violation. The resident is being offered a rent they could demonstrably beat elsewhere. Bump must be reduced or the unit reclassified as accept-the-turn.
 - **Aggregate turn cost exceeds the property's quarterly operating budget for turnover**: the recommended set cannot be physically executed (make-ready capacity, leasing-agent bandwidth). Force a staggered / batched recommendation.
-- **Any Tier D resident routed through the pure-financial model**: forward-default probability invalidates the expected-value calculation. Reject and re-route through the decline / conditional-renewal branch.
+- **Any Tier D resident routed through the pure-financial model**: forward-default probability invalidates the expected-value calculation. Reject and re-route to manager decision (conditional renewal or non-renewal).
 - **Loss-to-lease gap at property > 12% with recommendations that leave the gap unchanged after the cycle**: the renewal program is anchoring LTL, not closing it. Institutional best practice is to set renewal rent at the midpoint between in-place and market — not at in-place.
 
 ---
@@ -317,7 +327,7 @@ The +3% renewal is the right recommendation on this unit. The skill would offer 
   "confidence_level": "HIGH | MEDIUM | LOW",
   "findings": {
     "expiring_leases_count": 0,
-    "per_tenant_recommendations": [],
+    "per_unit_recommendations": [],
     "retention_cost_total": 0,
     "turnover_cost_total": 0,
     "portfolio_retention_strategy": ""
