@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-asset-management",
   "displayName": "CRE Asset Management",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Post-acquisition multifamily asset management for Claude: annual budgets, monthly variance, collections and delinquency, renewals, lease-up, capex and value-add tracking, NOI improvement, hold/sell/refi analysis and quarterly asset review memos. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",
@@ -9,6 +9,9 @@
   },
   "homepage": "https://github.com/ahacker-1/cre-agent-skills",
   "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "documentationUrl": "https://github.com/ahacker-1/cre-agent-skills#readme",
+  "supportUrl": "https://github.com/ahacker-1/cre-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/ahacker-1/cre-agent-skills/blob/main/PRIVACY.md",
   "license": "Apache-2.0",
   "keywords": [
     "commercial-real-estate",

@@ -20,7 +20,15 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "assess co-tenancy and anchor risk at this shopping center", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-retail:cre-retail`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Define and test the trade area for this grocery-anchored shopping center."
+- "Map the co-tenancy clauses in these leases and model what happens if the anchor goes dark."
+- "Rebuild the CAM pool and reconcile recovery income to the underwriting."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-retail:cre-retail`.
+
+**Try it with sample data.** Every prompt also works on a hypothetical deal you describe in the message, so you can test the plugin without documents. For a structured start, fill in the deal summary template in [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs).
 
 ## What the plugin runs
 

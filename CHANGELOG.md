@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.1] - 2026-12-09
+
+### Added
+
+- `PRIVACY.md`: the plugins collect, store and send nothing
+- `privacyPolicyUrl`, `supportUrl` (GitHub Issues) and `documentationUrl` in each plugin manifest, shown as links on the directory listing
+
+### Changed
+
+- Each plugin README now lists three to six example prompts, at least one per included pack, and points to `templates/sample-inputs` for test data
+
 ## [1.8.0] - 2026-12-09
 
 ### Changed

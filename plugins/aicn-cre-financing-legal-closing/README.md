@@ -22,7 +22,18 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "review this purchase and sale agreement clause by clause", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-financing-legal-closing:cre-financing`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Which lenders should we approach for a $24M loan on a 200-unit Class B multifamily property in Austin?"
+- "Compare these four lender quotes and rank them."
+- "Review this purchase and sale agreement clause by clause."
+- "Analyze the title commitment I uploaded."
+- "Build the closing checklist; here is where we stand on each workstream."
+- "Prepare the funds flow memo from these deal terms."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-financing-legal-closing:cre-financing`.
+
+**Try it with sample data.** Every prompt also works on a hypothetical deal you describe in the message, so you can test the plugin without documents. For a structured start, fill in the deal summary template in [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs).
 
 ## What the plugin runs
 

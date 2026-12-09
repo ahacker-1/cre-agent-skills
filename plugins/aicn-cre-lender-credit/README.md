@@ -20,7 +20,15 @@ Add it from Claude's plugin directory, or install it in Claude Code from the rep
 
 ## How to use it
 
-Ask Claude about the deal in front of you, for example "write a credit memo for this loan request", and Claude picks the matching skill. In Claude Code you can also call a pack directly, such as `/aicn-cre-lender-credit:cre-lender-credit`.
+Ask Claude about the deal in front of you and it picks the matching skill. Attach the documents your request names (rent roll, T-12, lease, loan quote) or paste the numbers. Example prompts:
+
+- "Screen and size this $18M loan request against our credit policy."
+- "Write the credit approval memo for the loan committee."
+- "Run the annual review on this loan and confirm or change the risk rating."
+
+In Claude Code you can also call a pack directly, such as `/aicn-cre-lender-credit:cre-lender-credit`.
+
+**Try it with sample data.** Every prompt also works on a hypothetical deal you describe in the message, so you can test the plugin without documents. For a structured start, fill in the deal summary template in [`templates/sample-inputs`](https://github.com/ahacker-1/cre-agent-skills/tree/main/templates/sample-inputs).
 
 ## What the plugin runs
 
