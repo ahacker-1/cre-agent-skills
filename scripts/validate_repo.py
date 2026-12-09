@@ -70,7 +70,6 @@ def main():
     warnings = []
 
     skills_dir = os.path.join(REPO_ROOT, "skills")
-    plugins_dir = os.path.join(REPO_ROOT, "plugins", "cre-agent-skills", "skills")
     knowledge_dir = os.path.join(REPO_ROOT, "knowledge")
     research_dir = os.path.join(REPO_ROOT, "research")
 
@@ -85,13 +84,24 @@ def main():
         else:
             root_by_name[name] = s
 
-    # Classify by the path inside each pack (<pack>/skills/*.md, <pack>/knowledge/*.md).
-    # The packs themselves live under a folder named skills/, so the full path can't be used.
-    def in_pack(p, sub):
-        return f"/{sub}/" in "/" + os.path.relpath(p, plugins_dir).replace(os.sep, "/")
+    # Skill packs live at plugins/<plugin>/skills/<pack>/. Classify each file by its
+    # first folder inside the pack (skills/ or knowledge/); the full path can't be
+    # used, because every pack sits under a folder named skills/.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import add_attribution  # noqa: E402
 
-    plugin_skill_files = [p for p in md_files(plugins_dir) if in_pack(p, "skills")]
-    plugin_knowledge_files = [p for p in md_files(plugins_dir) if in_pack(p, "knowledge")]
+    packs = add_attribution.pack_dirs()
+
+    def pack_files(sub):
+        out = []
+        for pack in packs:
+            for p in md_files(pack):
+                if os.path.relpath(p, pack).replace(os.sep, "/").split("/")[0] == sub:
+                    out.append(p)
+        return out
+
+    plugin_skill_files = pack_files("skills")
+    plugin_knowledge_files = pack_files("knowledge")
     plugin_skill_names = {os.path.basename(p) for p in plugin_skill_files}
 
     for s in root_skills:
@@ -103,10 +113,7 @@ def main():
         if os.path.basename(s) not in plugin_skill_names:
             errors.append(f"{rel(s)} has no Claude Code plugin mirror.")
 
-    plugins = sorted(
-        d for d in (os.path.join(plugins_dir, x) for x in os.listdir(plugins_dir))
-        if os.path.isdir(d)
-    ) if os.path.isdir(plugins_dir) else []
+    plugins = packs
 
     for plugin in plugins:
         if not os.path.isfile(os.path.join(plugin, "SKILL.md")):
@@ -141,9 +148,6 @@ def main():
                         errors.append(
                             f"{rel(s)} is in a research-backed area but lacks {rel(expected)}."
                         )
-
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import add_attribution  # noqa: E402
 
     for path in add_attribution.target_files():
         with open(path, encoding="utf-8") as fh:

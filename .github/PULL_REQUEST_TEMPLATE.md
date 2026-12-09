@@ -6,14 +6,14 @@
 
 - [ ] Skill file(s) in `skills/`
 - [ ] Knowledge base file(s) in `knowledge/`
-- [ ] Claude Code plugin(s) in `plugins/cre-agent-skills/skills/`
+- [ ] Claude Code plugin(s) under `plugins/`
 - [ ] README or documentation
 - [ ] Templates
 
 ## Checklist
 
-- [ ] Changes to `skills/` files are also reflected in the corresponding `plugins/cre-agent-skills/skills/` copy
-- [ ] Changes to `knowledge/` files are also reflected in any `plugins/cre-agent-skills/skills/` copies
+- [ ] Changes to `skills/` files are also reflected in the corresponding `plugins/*/skills/` copy
+- [ ] Changes to `knowledge/` files are also reflected in any `plugins/*/skills/` copies
 - [ ] No orchestration-specific language (checkpoints, pipelines, deal-id, etc.)
 - [ ] All knowledge base references use `knowledge/` paths
 - [ ] Formulas and thresholds are sourced from industry data (cite source if adding new ones)

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.0] - 2026-12-09
+
+### Changed
+
+- Split the single `cre-agent-skills` plugin into eight plugins under `plugins/`, because Anthropic's plugin directory accepts at most 500 KiB of text per plugin from unverified publishers and the bundle held about 2.8 MB: `aicn-cre-acquisitions`, `aicn-cre-financing-legal-closing`, `aicn-cre-asset-management`, `aicn-cre-development`, `aicn-cre-lender-credit`, `aicn-cre-retail`, `aicn-cre-office-industrial` and `aicn-cre-capital-markets`. Each has its own manifest, README, LICENSE, NOTICE and icon
+- Plugin names carry the `aicn-` prefix; the directory refused `cre-agent-skills` as too close to an existing plugin name
+- `.claude-plugin/marketplace.json` lists all eight plugins
+- Pack READMEs no longer carry PowerShell install snippets, which the directory flagged as reading a variable from the user's machine
+- Both validators and `scripts/add_attribution.py` find packs at `plugins/*/skills/*`
+
 ## [1.7.0] - 2026-12-09
 
 ### Added

@@ -3,8 +3,8 @@
 
 Applies to:
 - root skills under skills/**/*.md
-- plugin mirrors under plugins/cre-agent-skills/skills/*/skills/*.md
-- plugin entry points plugins/cre-agent-skills/skills/*/SKILL.md
+- plugin mirrors under plugins/*/skills/*/skills/*.md
+- plugin entry points plugins/*/skills/*/SKILL.md
 
 Idempotent: files that already carry the notice are left untouched.
 Run after adding a new skill or pack:
@@ -56,27 +56,36 @@ def rel(path):
     return os.path.relpath(path, REPO_ROOT)
 
 
+def pack_dirs():
+    """Every skill pack: plugins/<plugin>/skills/<pack>/."""
+    root = os.path.join(REPO_ROOT, "plugins")
+    out = []
+    if os.path.isdir(root):
+        for plugin in sorted(os.listdir(root)):
+            sdir = os.path.join(root, plugin, "skills")
+            if os.path.isdir(sdir):
+                out.extend(
+                    os.path.join(sdir, p) for p in sorted(os.listdir(sdir))
+                    if os.path.isdir(os.path.join(sdir, p))
+                )
+    return out
+
+
 def target_files():
     out = []
     skills_dir = os.path.join(REPO_ROOT, "skills")
-    plugins_dir = os.path.join(REPO_ROOT, "plugins", "cre-agent-skills", "skills")
     for base, _dirs, files in os.walk(skills_dir):
         out.extend(os.path.join(base, f) for f in files if f.endswith(".md"))
-    if os.path.isdir(plugins_dir):
-        for plugin in sorted(os.listdir(plugins_dir)):
-            pdir = os.path.join(plugins_dir, plugin)
-            if not os.path.isdir(pdir):
-                continue
-            skill_md = os.path.join(pdir, "SKILL.md")
-            if os.path.isfile(skill_md):
-                out.append(skill_md)
-            sdir = os.path.join(pdir, "skills")
-            if os.path.isdir(sdir):
-                out.extend(
-                    os.path.join(sdir, f) for f in sorted(os.listdir(sdir)) if f.endswith(".md")
-                )
+    for pdir in pack_dirs():
+        skill_md = os.path.join(pdir, "SKILL.md")
+        if os.path.isfile(skill_md):
+            out.append(skill_md)
+        sdir = os.path.join(pdir, "skills")
+        if os.path.isdir(sdir):
+            out.extend(
+                os.path.join(sdir, f) for f in sorted(os.listdir(sdir)) if f.endswith(".md")
+            )
     return sorted(out)
-
 
 def has_frontmatter_attribution(text):
     m = FRONTMATTER_RE.match(text)

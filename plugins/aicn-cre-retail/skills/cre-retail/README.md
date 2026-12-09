@@ -1,11 +1,6 @@
 # CRE Retail Claude Code Plugin
 
-Install this folder into your Claude Code skills directory to use `/cre-retail`.
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-retail "$HOME\.claude\skills\"
-```
+Part of the `aicn-cre-retail` Claude plugin. Install the plugin, or copy this folder into your Claude Code skills directory to use `/cre-retail`. The repository README covers both.
 
 The plugin includes:
 

@@ -1,0 +1,21 @@
+{
+  "name": "aicn-cre-development",
+  "displayName": "CRE Development and Construction",
+  "version": "1.8.0",
+  "description": "Ground-up and heavy redevelopment analysis for Claude: site and entitlement screening, budgets and yield on cost, construction loan sizing, draw and cost-to-complete review, GC contracts and change orders, schedule risk, lease-up pro formas and development IC memos. Plain markdown, no external services.",
+  "author": {
+    "name": "Avi Hacker, J.D.",
+    "url": "https://www.theaiconsultingnetwork.com"
+  },
+  "homepage": "https://github.com/ahacker-1/cre-agent-skills",
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "commercial-real-estate",
+    "cre",
+    "development",
+    "construction",
+    "construction-lending",
+    "entitlements"
+  ]
+}

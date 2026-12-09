@@ -52,15 +52,24 @@ $requiredSkillHeadings = @(
 )
 
 $rootSkillDir = Join-Path $RepoRoot 'skills'
-$pluginDir = Join-Path (Join-Path (Join-Path $RepoRoot 'plugins') 'cre-agent-skills') 'skills'
-
-# Classify by the path inside each pack (<pack>/skills/*.md, <pack>/knowledge/*.md).
-# The packs themselves live under a folder named skills, so the full path can't be used.
-function Test-InPack {
-    param([string]$Path, [string]$Sub)
-    $inner = [IO.Path]::GetRelativePath($pluginDir, $Path) -replace '\\', '/'
-    return ('/' + $inner) -match "/$Sub/"
+# Skill packs live at plugins/<plugin>/skills/<pack>/. Classify each file by its first
+# folder inside the pack (skills or knowledge); the full path can't be used, because
+# every pack sits under a folder named skills.
+$pluginsRoot = Join-Path $RepoRoot 'plugins'
+$packs = @(Get-ChildItem -LiteralPath $pluginsRoot -Directory | Sort-Object Name | ForEach-Object {
+    $packRoot = Join-Path $_.FullName 'skills'
+    if (Test-Path -LiteralPath $packRoot) { Get-ChildItem -LiteralPath $packRoot -Directory | Sort-Object Name }
+})
+function Get-PackFiles {
+    param([string]$Sub)
+    foreach ($pack in $packs) {
+        Get-ChildItem -LiteralPath $pack.FullName -Recurse -File -Filter '*.md' | Where-Object {
+            ([IO.Path]::GetRelativePath($pack.FullName, $_.FullName) -replace '\\', '/').Split('/')[0] -eq $Sub
+        }
+    }
 }
+$packSkillFiles = @(Get-PackFiles -Sub 'skills')
+$packKnowledgeFiles = @(Get-PackFiles -Sub 'knowledge')
 $knowledgeDir = Join-Path $RepoRoot 'knowledge'
 $researchDir = Join-Path $RepoRoot 'research'
 
@@ -86,24 +95,20 @@ foreach ($skill in $rootSkills) {
         }
     }
 
-    $mirrors = @(Get-ChildItem -LiteralPath $pluginDir -Recurse -File -Filter $skill.Name | Where-Object {
-        Test-InPack -Path $_.FullName -Sub 'skills'
-    })
+    $mirrors = @($packSkillFiles | Where-Object { $_.Name -eq $skill.Name })
     if ($mirrors.Count -eq 0) {
         Add-ValidationError "$relative has no Claude Code plugin mirror."
     }
 }
 
-$plugins = @(Get-ChildItem -LiteralPath $pluginDir -Directory)
+$plugins = $packs
 foreach ($plugin in $plugins) {
     $skillEntry = Join-Path $plugin.FullName 'SKILL.md'
     if (-not (Test-Path -LiteralPath $skillEntry)) {
         Add-ValidationError "$(Get-RepoRelativePath $plugin.FullName) is missing SKILL.md."
     }
 
-    $pluginSkills = @(Get-ChildItem -LiteralPath $plugin.FullName -Recurse -File -Filter '*.md' | Where-Object {
-        Test-InPack -Path $_.FullName -Sub 'skills'
-    })
+    $pluginSkills = @($packSkillFiles | Where-Object { $_.FullName.StartsWith($plugin.FullName + [IO.Path]::DirectorySeparatorChar) })
     foreach ($pluginSkill in $pluginSkills) {
         if (-not $rootSkillsByName.ContainsKey($pluginSkill.Name)) {
             Add-ValidationError "$(Get-RepoRelativePath $pluginSkill.FullName) has no root skill with matching filename."
@@ -117,9 +122,7 @@ foreach ($plugin in $plugins) {
         }
     }
 
-    $pluginKnowledge = @(Get-ChildItem -LiteralPath $plugin.FullName -Recurse -File -Filter '*.md' | Where-Object {
-        Test-InPack -Path $_.FullName -Sub 'knowledge'
-    })
+    $pluginKnowledge = @($packKnowledgeFiles | Where-Object { $_.FullName.StartsWith($plugin.FullName + [IO.Path]::DirectorySeparatorChar) })
     foreach ($knowledgeCopy in $pluginKnowledge) {
         $rootKnowledge = Join-Path $knowledgeDir $knowledgeCopy.Name
         if (-not (Test-Path -LiteralPath $rootKnowledge)) {
@@ -180,8 +183,9 @@ if (Test-Path -LiteralPath $readmePath) {
 
 # Attribution: every skill file must carry the frontmatter + footer stamped by scripts/add_attribution.py
 $attributionCopyright = 'Copyright 2026 Avi Hacker, J.D. / The AI Consulting Network'
-$attributionFiles = @($rootSkills) + @(Get-ChildItem -LiteralPath $pluginDir -Recurse -File -Filter '*.md' | Where-Object {
-    (Test-InPack -Path $_.FullName -Sub 'skills') -or $_.Name -eq 'SKILL.md'
+$attributionFiles = @($rootSkills) + $packSkillFiles + @($packs | ForEach-Object {
+    $entry = Join-Path $_.FullName 'SKILL.md'
+    if (Test-Path -LiteralPath $entry) { Get-Item -LiteralPath $entry }
 })
 foreach ($file in $attributionFiles) {
     $text = Get-Content -LiteralPath $file.FullName -Raw
