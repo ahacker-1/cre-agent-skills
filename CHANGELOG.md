@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.4] - 2026-12-09
+
+### Changed
+
+- Asset Management plugin only (version 1.8.4; the other seven plugins are unchanged at 1.8.3). The Anthropic directory's policy check refused the plugin for scoring or flagging named people for a decision about them, which applies to the multifamily delinquency and renewal outputs. `rent-collection-delinquency-manager` and `renewal-decision-analyst` now work by unit with no resident names, mark every classification and action as a recommendation pending property manager review, leave non-renewal, notices, filings, write-offs and agency referrals as human decisions, and add a fair-housing rule (written payment-fact criteria applied alike, no protected characteristics). `renewal-economics.md` Tier D is now "Manager Review" rather than "Non-Renew / Decline", and `quarterly-asset-review-writer` reports chronic delinquency as counts and balances. Root copies and the pack mirror are identical.
+
 ## [1.8.3] - 2026-12-09
 
 ### Removed

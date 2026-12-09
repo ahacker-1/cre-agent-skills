@@ -21,7 +21,7 @@ You have access to 9 specialist asset management skills for commercial real esta
 |-------|------|----------|
 | Annual Operating Budget Builder | `skills/annual-operating-budget-builder.md` | User needs to build a next-year operating budget from T-12 actuals and rent roll, line-by-line with every OpEx category traced to a benchmark |
 | Monthly Variance Analyst | `skills/monthly-variance-analyst.md` | User provides monthly/YTD actuals vs budget and wants variance analysis classified as Timing / Permanent / One-Time with reforecast triggers |
-| Rent Collection & Delinquency Manager | `skills/rent-collection-delinquency-manager.md` | User provides A/R aging and wants delinquency classification, bad-debt reserve sizing, tenant action list, and chronic-delinquent identification |
+| Rent Collection & Delinquency Manager | `skills/rent-collection-delinquency-manager.md` | User provides A/R aging and wants delinquency classification by unit, bad-debt reserve sizing, and a unit-level collection action list for manager review |
 | Renewal Decision Analyst | `skills/renewal-decision-analyst.md` | User provides expiring-lease list and wants per-lease retain-vs-replace economics with rent-bump elasticity and turnover-cost comparison |
 | Lease-Up & Concessions Analyst | `skills/lease-up-concessions-analyst.md` | User has a lease-up or stabilizing property and wants absorption velocity, concession burn-off tracking, and stabilization reforecast |
 | CapEx / Value-Add Execution Tracker | `skills/capex-value-add-execution-tracker.md` | User provides value-add program data and wants capex execution tracking, rent-premium realization, yield-on-cost, and cost/schedule variance |
@@ -52,9 +52,9 @@ If the user says "$ARGUMENTS", use that to determine which skill to load and wha
 
 **Monthly Variance Analyst** — Classifies: every GL line variance vs budget as Timing / Permanent / One-Time per taxonomy-seed §3; applies dual-threshold materiality (10% / $25K default, line-item and property-scale adjustments); surfaces reforecast triggers
 
-**Rent Collection & Delinquency Manager** — Sizes: A/R aging buckets (current / 1-30 / 31-60 / 61-90 / 90+); bad-debt reserve by class; chronic delinquents; write-off recommendations; tenant action list
+**Rent Collection & Delinquency Manager** — Sizes: A/R aging buckets (current / 1-30 / 31-60 / 61-90 / 90+); bad-debt reserve by class; chronic-delinquency units for renewal review; write-off candidates; unit-level action list for manager review
 
-**Renewal Decision Analyst** — Computes: per-lease Retain-vs-Replace economics using rent-bump elasticity, tenant tier, turnover cost components, seasonality modifiers; outputs retain / replace / negotiate per expiring lease
+**Renewal Decision Analyst** — Computes: per-lease Retain-vs-Replace economics using rent-bump elasticity, tenant tier, turnover cost components, seasonality modifiers; outputs retain / replace / negotiate recommendations per expiring lease for manager approval
 
 **Lease-Up & Concessions Analyst** — Tracks: absorption velocity vs plan, effective rent vs face rent, concession burn-off phase (heavy / tapering / normal), stabilization reforecast trigger
 

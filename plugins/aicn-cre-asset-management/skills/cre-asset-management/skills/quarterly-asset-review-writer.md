@@ -35,8 +35,8 @@ The QAR Writer is a **meta-synthesizer**: its canonical inputs are the Structure
 
 1. `annual-operating-budget-builder` Structured Output — approved annual budget by line item, seasonality curve, EGI/OpEx/NOI anchor. Feeds Performance Snapshot, KPI Dashboard, Variance Commentary.
 2. `monthly-variance-analyst` Structured Output — the variance package for the current quarter and YTD: classified variances (Timing / Permanent / One-Time), mixed-variance splits, commentary, forward-look. Feeds Variance Commentary section directly.
-3. `rent-collection-delinquency-manager` Structured Output — total A/R, aging bands, past-due %, bad-debt reserve, chronic delinquent list, write-off recommendations. Feeds KPI Dashboard (bad-debt %) and Risks & Watch Items.
-4. `renewal-decision-analyst` Structured Output — expiring-lease count, per-tenant renewal recommendations, retention vs turnover cost totals, portfolio retention strategy. Feeds Leasing & Occupancy, Forward-Look.
+3. `rent-collection-delinquency-manager` Structured Output — total A/R, aging bands, past-due %, bad-debt reserve, chronic-delinquency unit count and balance, write-off candidates. Feeds KPI Dashboard (bad-debt %) and Risks & Watch Items.
+4. `renewal-decision-analyst` Structured Output — expiring-lease count, per-unit renewal recommendations, retention vs turnover cost totals, portfolio retention strategy. Feeds Leasing & Occupancy, Forward-Look.
 5. `lease-up-concessions-analyst` Structured Output — current occupancy, absorption velocity vs plan, face-vs-effective-rent gap, concession drag, stabilization date (original vs reforecast), burn-off phase. Feeds KPI Dashboard (concessions, occupancy), Leasing & Occupancy, Forward-Look. **Required for lease-up / value-add assets; optional for stabilized.**
 6. `capex-value-add-execution-tracker` Structured Output — CapEx budget vs spent vs remaining, units renovated vs planned, rent-premium underwritten vs realized, yield on cost, schedule and cost variance, failure modes. Feeds Capital Projects Status directly.
 7. `noi-improvement-analyst` Structured Output — baseline NOI, total estimated lift, prioritized lever list with lift / impact / difficulty / time-to-realize, quick wins, regulatory risk levers. Feeds Forward-Look and Risks & Watch Items.
@@ -72,7 +72,7 @@ Gather each prior AM skill's Structured Output JSON block and load into the writ
 
 - `annual-operating-budget-builder` → feeds §2 Performance Snapshot (Budget column), §3 KPI Dashboard (OpEx / EGI / NOI anchor), §4 Variance Commentary (denominator for every variance %)
 - `monthly-variance-analyst` → feeds §4 Variance Commentary directly (classification, mixed-variance splits, REIT-pattern narrative), contributes to §1 Executive Summary when any variance crosses 25% / $100k per `asset-management-reporting-standards.md` materiality escalation
-- `rent-collection-delinquency-manager` → feeds §3 KPI Dashboard (bad-debt %, past-due %), §8 Risks & Watch Items (chronic delinquents, 90+ day concentration)
+- `rent-collection-delinquency-manager` → feeds §3 KPI Dashboard (bad-debt %, past-due %), §8 Risks & Watch Items (chronic-delinquency share, 90+ day concentration)
 - `renewal-decision-analyst` → feeds §5 Leasing & Occupancy (retention rate, expiring-lease count, portfolio strategy), §10 Forward-Look (next-quarter renewal targets)
 - `lease-up-concessions-analyst` → feeds §3 KPI Dashboard (physical occupancy, concession $ drag), §5 Leasing & Occupancy (absorption velocity vs plan, effective rent, burn-off phase), §10 Forward-Look (stabilization date reforecast)
 - `capex-value-add-execution-tracker` → feeds §6 Capital Projects Status directly (budget vs actual, premium realization, yield on cost, schedule variance), §8 Risks & Watch Items (failure modes, cost overrun flags)
@@ -190,7 +190,7 @@ Commentary/table mix: 90% narrative / 10% table.
 One-half to one page. Bulleted narrative. Sources:
 
 - Upstream skill red_flags arrays — every HIGH-severity red flag from any of the 8 input skills surfaces here
-- Chronic delinquent concentration from `rent-collection-delinquency-manager` (90+ day concentration, tenant concentration risk)
+- Chronic-delinquency concentration from `rent-collection-delinquency-manager` (90+ day concentration, share of units; report counts and balances, never resident names)
 - CapEx failure modes from `capex-value-add-execution-tracker`
 - Regulatory risk levers from `noi-improvement-analyst` (rent-control exposure, tax-abatement expiration, insurance market hardening)
 - Debt-maturity stress if loan matures within 12 months OR DSCR <1.15x on a covenant-limited loan OR lockbox triggered — must also appear in §1 Executive Summary and §9 Financial Position per R9 edge-case guidance
@@ -385,7 +385,7 @@ Apply the §Quality Checks list below and run the R9 reviewer-checklist discipli
 
 ### 8. Risks & Watch Items
 
-- {Risk 1 — surfaced from upstream skill red_flags array, chronic delinquent concentration, CapEx failure mode, regulatory lever, etc.}
+- {Risk 1 — surfaced from upstream skill red_flags array, chronic-delinquency concentration, CapEx failure mode, regulatory lever, etc.}
 - {Risk 2}
 - {Risk 3}
 
@@ -494,7 +494,7 @@ HIGH | MEDIUM | LOW
 
 - **`monthly-variance-analyst` output missing.** Variance Commentary is the load-bearing narrative section of a QAR; its absence is material. Pull raw variance from T-12 actuals + original annual budget and classify Timing / Permanent / One-Time at the reporting layer per `_taxonomy-seed.md` §3 and `asset-management-reporting-standards.md` §Variance Classification. Label the variance commentary "produced at QAR writer layer — variance analyst pre-read not available." Confidence drops to MEDIUM.
 - **`annual-operating-budget-builder` output missing.** Performance Snapshot and KPI Dashboard require a Budget column. If prior-year actuals are available, substitute "Prior-Year Actual" as the comparison column and clearly re-label; if not, report actuals-only and mark the memo "pre-budget approval — indicative only." Confidence drops to LOW.
-- **`rent-collection-delinquency-manager` output missing.** Bad debt % and past-due % still populate from raw A/R and GPI in the property accounting system. Chronic delinquent and write-off commentary absent from §8 Risks — note the gap explicitly. Confidence: MEDIUM on Risks section.
+- **`rent-collection-delinquency-manager` output missing.** Bad debt % and past-due % still populate from raw A/R and GPI in the property accounting system. Chronic-delinquency and write-off commentary absent from §8 Risks — note the gap explicitly. Confidence: MEDIUM on Risks section.
 - **`renewal-decision-analyst` output missing.** Retention rate still populates from lease expirations ÷ renewals. Portfolio retention-strategy narrative replaced with a single-line "renewal strategy pending" flag in §5 Leasing & Occupancy and §10 Forward-Look. Confidence: MEDIUM on those sections.
 - **`lease-up-concessions-analyst` output missing AND asset is stabilized.** No action — this skill is conditional on lease-up / value-add status. Confidence unchanged.
 - **`lease-up-concessions-analyst` output missing AND asset is lease-up / value-add.** Critical gap — lease-up KPIs (absorption velocity, stabilization reforecast, concession $ drag, burn-off phase) cannot be populated. Substitute raw rent-roll-derived physical occupancy and lease-signing count; mark stabilization reforecast as "pending lease-up analyst refresh." Confidence: LOW on §5 Leasing & §10 Forward-Look.

@@ -148,19 +148,19 @@ Indicative ranges from FY 2024 10-Ks — downstream skills should re-pull curren
 
 ## Section 4 — Tenant Tier Definitions (Renewal Priority Framework)
 
-A pack convention for classifying residents by renewal desirability. Synthesized from R4 retention research; used by the Renewal Decision Analyst skill to calibrate the aggressiveness of renewal offers and contingent-renewal logic.
+A pack convention for grouping expiring leases by renewal economics, using documented lease and payment facts only and the same written criteria for every unit. A tier informs a recommendation; the asset manager or property manager makes each renewal decision. Synthesized from R4 retention research; used by the Renewal Decision Analyst skill to calibrate the aggressiveness of renewal offers and contingent-renewal logic.
 
 | Tier | Profile | Treatment | Renewal Posture |
 |---|---|---|---|
 | **Tier A (Priority Retain)** | On-time pay history; tenure 24+ months; low maintenance-ticket volume; no delinquency in trailing 12 months | Offer renewal first, at the lower end of the rent-bump band; consider non-monetary retention levers (appliance upgrade, interior refresh) [R4] | Preserve — avoid turn |
 | **Tier B (Standard Renew)** | On-time pay; tenure 12–24 months; typical maintenance volume; no current delinquency | Offer renewal at market rent-bump band; standard concession structure if any [R4] | Keep at market terms |
 | **Tier C (Conditional Renew)** | Pay history mixed but current; any 31–60 day delinquency events in trailing 12 months; elevated maintenance flags | Offer renewal **contingent on balance cure** and pay-plan compliance; do not default to aggressive rent bumps [R4] | Retain only if cure |
-| **Tier D (Non-Renew / Decline)** | Current delinquency >60 days, lease violations, chronic late pay, or property damage claims | Decline renewal or offer only as last resort with performance conditions [R4] | Actively turn |
+| **Tier D (Manager Review)** | Current delinquency >60 days, documented lease violations, chronic late pay, or documented property damage claims | Route to manager decision: conditional renewal with performance terms, or non-renewal where the lease and local law allow [R4] | Turn likely; manager decides |
 
 **Application rules:**
-- Never run the standard Retain-vs-Replace financial model on Tier D residents — the expected-value math is distorted by forward default probability.
+- Never run the standard Retain-vs-Replace financial model on Tier D leases — the expected-value math is distorted by forward default probability.
 - Tier C residents require the renewal to be structured as a **contingent offer** (cure balance by X date; month-to-month bridge otherwise). Don't force voucher-cure residents through the pure-financial renewal model. [R4]
-- Short-tenure renewal (resident on month 10 of first lease) is typically declined by operators regardless of tier: high churn risk, minimal forecast data. [R4]
+- Short-tenure renewal (resident on month 10 of first lease) is often declined by operators regardless of tier: high churn risk, minimal forecast data. Flag it for manager review rather than declining it in the model. [R4]
 
 ---
 
