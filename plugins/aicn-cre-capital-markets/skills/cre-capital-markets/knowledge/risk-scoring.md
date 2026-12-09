@@ -59,7 +59,7 @@ Identifies pending or historical litigation, code violations, and legal encumbra
 
 | Factor | LOW (0-25) | MEDIUM (26-50) | HIGH (51-75) | CRITICAL (76-100) |
 |--------|-----------|---------------|-------------|-------------------|
-| Active lawsuits | None | 1 minor claim (<$50K) | Multiple or significant claims | Material litigation (>$500K) |
+| Active lawsuits | None | 1 minor claim (under $50K) | Multiple or significant claims | Material litigation (over $500K) |
 | Code violations | None | Minor, correctable | Multiple or structural | Condemnation proceedings |
 | Tenant lawsuits | None | 1 historical, resolved | Active tenant litigation | Class action or pattern of suits |
 | Zoning violations | None | Minor variance needed | Existing non-conforming use | Active enforcement action |
