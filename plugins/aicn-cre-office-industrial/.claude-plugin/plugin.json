@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-office-industrial",
   "displayName": "CRE Office and Industrial",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "Office and industrial real estate analysis for Claude: market and flight-to-quality studies, stacking plans and lease rosters, lease abstracts, rollover and TI/LC underwriting, tenant credit, physical inspection, financing fit and IC memos. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",
