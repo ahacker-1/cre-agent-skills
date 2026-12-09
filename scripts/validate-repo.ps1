@@ -52,7 +52,15 @@ $requiredSkillHeadings = @(
 )
 
 $rootSkillDir = Join-Path $RepoRoot 'skills'
-$pluginDir = Join-Path $RepoRoot 'claude-code-plugins'
+$pluginDir = Join-Path (Join-Path (Join-Path $RepoRoot 'plugins') 'cre-agent-skills') 'skills'
+
+# Classify by the path inside each pack (<pack>/skills/*.md, <pack>/knowledge/*.md).
+# The packs themselves live under a folder named skills, so the full path can't be used.
+function Test-InPack {
+    param([string]$Path, [string]$Sub)
+    $inner = [IO.Path]::GetRelativePath($pluginDir, $Path) -replace '\\', '/'
+    return ('/' + $inner) -match "/$Sub/"
+}
 $knowledgeDir = Join-Path $RepoRoot 'knowledge'
 $researchDir = Join-Path $RepoRoot 'research'
 
@@ -79,7 +87,7 @@ foreach ($skill in $rootSkills) {
     }
 
     $mirrors = @(Get-ChildItem -LiteralPath $pluginDir -Recurse -File -Filter $skill.Name | Where-Object {
-        $_.FullName -match '[\\/]skills[\\/]'
+        Test-InPack -Path $_.FullName -Sub 'skills'
     })
     if ($mirrors.Count -eq 0) {
         Add-ValidationError "$relative has no Claude Code plugin mirror."
@@ -94,7 +102,7 @@ foreach ($plugin in $plugins) {
     }
 
     $pluginSkills = @(Get-ChildItem -LiteralPath $plugin.FullName -Recurse -File -Filter '*.md' | Where-Object {
-        $_.FullName -match '[\\/]skills[\\/]'
+        Test-InPack -Path $_.FullName -Sub 'skills'
     })
     foreach ($pluginSkill in $pluginSkills) {
         if (-not $rootSkillsByName.ContainsKey($pluginSkill.Name)) {
@@ -110,7 +118,7 @@ foreach ($plugin in $plugins) {
     }
 
     $pluginKnowledge = @(Get-ChildItem -LiteralPath $plugin.FullName -Recurse -File -Filter '*.md' | Where-Object {
-        $_.FullName -match '[\\/]knowledge[\\/]'
+        Test-InPack -Path $_.FullName -Sub 'knowledge'
     })
     foreach ($knowledgeCopy in $pluginKnowledge) {
         $rootKnowledge = Join-Path $knowledgeDir $knowledgeCopy.Name
@@ -153,7 +161,7 @@ if (Test-Path -LiteralPath $readmePath) {
         @{ Label = 'Skills'; Pattern = 'Skills-(\d+)'; Actual = $rootSkills.Count },
         @{ Label = 'Knowledge_Bases'; Pattern = 'Knowledge_Bases-(\d+)'; Actual = $knowledgeCount },
         @{ Label = 'Research_Notes'; Pattern = 'Research_Notes-(\d+)'; Actual = $researchNoteCount },
-        @{ Label = 'Claude_Code_Plugins'; Pattern = 'Claude_Code_Plugins-(\d+)'; Actual = $pluginCount }
+        @{ Label = 'Claude_Skill_Packs'; Pattern = 'Claude_Skill_Packs-(\d+)'; Actual = $pluginCount }
     )
 
     foreach ($expectation in $badgeExpectations) {
@@ -173,7 +181,7 @@ if (Test-Path -LiteralPath $readmePath) {
 # Attribution: every skill file must carry the frontmatter + footer stamped by scripts/add_attribution.py
 $attributionCopyright = 'Copyright 2026 Avi Hacker, J.D. / The AI Consulting Network'
 $attributionFiles = @($rootSkills) + @(Get-ChildItem -LiteralPath $pluginDir -Recurse -File -Filter '*.md' | Where-Object {
-    $_.FullName -match '[\\/]skills[\\/]' -or $_.Name -eq 'SKILL.md'
+    (Test-InPack -Path $_.FullName -Sub 'skills') -or $_.Name -eq 'SKILL.md'
 })
 foreach ($file in $attributionFiles) {
     $text = Get-Content -LiteralPath $file.FullName -Raw
@@ -206,7 +214,7 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-Write-Host "Validation passed: $($rootSkills.Count) skills, $(@(Get-ChildItem -LiteralPath $knowledgeDir -File -Filter '*.md').Count) knowledge bases, $($plugins.Count) plugins."
+Write-Host "Validation passed: $($rootSkills.Count) skills, $(@(Get-ChildItem -LiteralPath $knowledgeDir -File -Filter '*.md').Count) knowledge bases, $($plugins.Count) skill packs."
 if ($Strict) {
     Write-Host 'Strict mode enabled.'
 }

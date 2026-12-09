@@ -10,7 +10,7 @@ If you find a formula that's wrong, a threshold that's outdated, or a step that 
 
 1. Fork this repo
 2. Make your changes to the root file in `skills/` or `knowledge/`
-3. If the same file exists in `claude-code-plugins/`, update the mirrored copy there in the same change
+3. If the same file exists in `plugins/cre-agent-skills/skills/`, update the mirrored copy there in the same change
 4. Submit a pull request with a clear description of what changed and why
 
 ### Adding New Skills
@@ -21,10 +21,11 @@ If you want to add a new CRE analysis skill:
 2. Include all required sections: When to Use, What You'll Need, Mission, Strategy, Output Format, Quality Checks, When Data is Missing, Confidence Scoring, Related Knowledge Bases
 3. Place it in the appropriate department directory under `skills/`
 4. Create a companion research note under `research/` that documents sources, assumptions, benchmark rationale, conflicting-source resolution, and edge cases
-5. Add it to the relevant Claude Code plugin in `claude-code-plugins/`
+5. Add it to the relevant Claude Code plugin in `plugins/cre-agent-skills/skills/`
 6. Run `python3 scripts/add_attribution.py` so the new file carries the attribution frontmatter and footer (the validator fails without it)
 7. Update README.md and docs/SKILL-INDEX.md
-8. Run the strict validator before opening the PR. On Windows use `.\scripts\validate-repo.ps1 -Strict`; on macOS / Linux use `python3 scripts/validate_repo.py --strict`. The Python script is a port of the PowerShell one and checks the same invariants, and CI runs both.
+8. For a release, raise `version` in `plugins/cre-agent-skills/.claude-plugin/plugin.json` and add a CHANGELOG entry. Anthropic's plugin directory scans each new commit on `main`, and its docs ask for a higher `version` with every release
+9. Run the strict validator before opening the PR. On Windows use `.\scripts\validate-repo.ps1 -Strict`; on macOS / Linux use `python3 scripts/validate_repo.py --strict`. The Python script is a port of the PowerShell one and checks the same invariants, and CI runs both.
 
 ### Research-Backed Authoring Standard
 
@@ -51,7 +52,7 @@ Knowledge base files contain formulas, benchmarks, and criteria. If you have upd
 
 1. Cite your source for any benchmark or threshold changes
 2. Preserve all existing formulas unless correcting an error
-3. Update both the `knowledge/` file and any copies in `claude-code-plugins/`
+3. Update both the `knowledge/` file and any copies in `plugins/cre-agent-skills/skills/`
 
 ## Code of Conduct
 

@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.7.0] - 2026-12-09
+
+### Added
+
+- `plugins/cre-agent-skills/`, a single Claude plugin that bundles all 14 department skill packs, with its own manifest (`.claude-plugin/plugin.json`), README, LICENSE, NOTICE and icon, packaged for Anthropic's plugin directory
+- `.claude-plugin/marketplace.json` at the repo root, so Claude Code can install the plugin straight from this repository: `/plugin install cre-agent-skills --marketplace ahacker-1/cre-agent-skills`
+
+### Changed
+
+- The department packs moved from `claude-code-plugins/` to `plugins/cre-agent-skills/skills/`. Copying a single pack into `~/.claude/skills` works as before from the new path
+- Installed as a plugin, pack commands carry the plugin prefix, for example `/cre-agent-skills:cre-underwriting`
+- README badge `Claude_Code_Plugins` renamed `Claude_Skill_Packs`; both validators and `scripts/add_attribution.py` follow the new layout
+
 ## [1.6.0] - 2026-09-01
 
 ### Added

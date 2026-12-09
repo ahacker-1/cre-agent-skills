@@ -4,7 +4,7 @@ Install this folder into your Claude Code skills directory to use `/cre-lender-c
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-lender-credit "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-lender-credit "$HOME\.claude\skills\"
 ```
 
 The plugin includes:

@@ -3,8 +3,8 @@
 
 Applies to:
 - root skills under skills/**/*.md
-- plugin mirrors under claude-code-plugins/*/skills/*.md
-- plugin entry points claude-code-plugins/*/SKILL.md
+- plugin mirrors under plugins/cre-agent-skills/skills/*/skills/*.md
+- plugin entry points plugins/cre-agent-skills/skills/*/SKILL.md
 
 Idempotent: files that already carry the notice are left untouched.
 Run after adding a new skill or pack:
@@ -59,7 +59,7 @@ def rel(path):
 def target_files():
     out = []
     skills_dir = os.path.join(REPO_ROOT, "skills")
-    plugins_dir = os.path.join(REPO_ROOT, "claude-code-plugins")
+    plugins_dir = os.path.join(REPO_ROOT, "plugins", "cre-agent-skills", "skills")
     for base, _dirs, files in os.walk(skills_dir):
         out.extend(os.path.join(base, f) for f in files if f.endswith(".md"))
     if os.path.isdir(plugins_dir):
