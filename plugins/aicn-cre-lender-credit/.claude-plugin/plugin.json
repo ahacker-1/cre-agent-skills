@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-lender-credit",
   "displayName": "CRE Lender and Credit",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Credit-side commercial real estate analysis for Claude: loan screening and sizing, sponsor and guarantor analysis, appraisal review, credit memos, covenant and watchlist monitoring, annual reviews and risk ratings, problem loans and portfolio stress tests. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",

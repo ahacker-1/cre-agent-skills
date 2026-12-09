@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.2] - 2026-12-09
+
+### Changed
+
+- Reworded two knowledge-base table cells that the directory's static scanner read as a credential leaving the machine: "pass / adverse" in `regulatory-risk-rating-and-classification.md` (now "pass and adverse portions") and the "(<$50K)" / "(>$500K)" litigation buckets in `risk-scoring.md` (now "under" / "over"). Meaning unchanged. Applies to the root `knowledge/` copies and every pack mirror.
+
 ## [1.8.1] - 2026-12-09
 
 ### Added

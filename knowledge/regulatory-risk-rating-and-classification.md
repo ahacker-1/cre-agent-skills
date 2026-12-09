@@ -34,7 +34,7 @@ Special mention is a distinct level of concern, not a compromise between pass an
 | Watchlist | Institution-designated loans management is monitoring more closely; a prudently modified loan to a sound borrower may be watchlisted without adverse classification | Institution policy; no interagency definition |
 | Criticized | Special mention plus all classified grades | Supervisory convention |
 | Classified | Substandard, doubtful, and loss only; excludes pass and special mention | Interagency definitions |
-| Split rating | More than one grade on one exposure where collateral or structure supports only part of it: substandard / doubtful / loss on a collateral-dependent loan across a value range; pass / adverse where part is secured by cash, liquid collateral, or an unconditional guarantee; and partial charge-off where the serviced residual balance is rated on its own merits | Interagency definitions |
+| Split rating | More than one grade on one exposure where collateral or structure supports only part of it: substandard / doubtful / loss on a collateral-dependent loan across a value range; pass and adverse portions where part is secured by cash, liquid collateral, or an unconditional guarantee; and partial charge-off where the serviced residual balance is rated on its own merits | Interagency definitions |
 
 For a problem CRE loan dependent on the sale of collateral: the portion adequately secured by the fair value of the real estate less costs to sell generally should be classified no worse than substandard, the excess should be classified loss, and doubtful applies only where full loss may be mitigated by pending events or the loss amount cannot reasonably be determined. Doubtful should be used infrequently and reassessed promptly.
 

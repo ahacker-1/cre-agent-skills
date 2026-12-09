@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-retail",
   "displayName": "CRE Retail",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Retail real estate analysis for Claude: trade area studies, rent roll and tenant mix, lease abstracts, co-tenancy and anchor risk, CAM reconciliation, lease-by-lease underwriting, financing fit and retail IC memos. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",
