@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-capital-markets",
   "displayName": "CRE Capital Markets and Investment Sales",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "Capital markets and investment sales work for Claude: debt maturities, refinance gaps, extensions and workouts, rescue capital, CMBS special servicing, lender updates, plus broker opinions of value, listing proposals, offering memos, buyer process, bid leveling and PSA-to-close coordination. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",

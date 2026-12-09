@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.3] - 2026-12-09
+
+### Removed
+
+- `.claude-plugin/icon.png` from all eight plugins. The directory's automated policy check refuses a plugin version that contains images it cannot read as code, and the listing icon is stored by the directory separately from the plugin files, so the plugins do not need their own copy.
+
 ## [1.8.2] - 2026-12-09
 
 ### Changed

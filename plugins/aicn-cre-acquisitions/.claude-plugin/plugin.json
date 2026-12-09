@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-acquisitions",
   "displayName": "CRE Acquisitions: Due Diligence and Underwriting",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and tenant credit due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums. Plain markdown, no external services.",
   "author": {
     "name": "Avi Hacker, J.D.",
