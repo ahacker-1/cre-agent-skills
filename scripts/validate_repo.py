@@ -70,7 +70,7 @@ def main():
     warnings = []
 
     skills_dir = os.path.join(REPO_ROOT, "skills")
-    plugins_dir = os.path.join(REPO_ROOT, "claude-code-plugins")
+    plugins_dir = os.path.join(REPO_ROOT, "plugins", "cre-agent-skills", "skills")
     knowledge_dir = os.path.join(REPO_ROOT, "knowledge")
     research_dir = os.path.join(REPO_ROOT, "research")
 
@@ -85,12 +85,13 @@ def main():
         else:
             root_by_name[name] = s
 
-    plugin_skill_files = [
-        p for p in md_files(plugins_dir) if "/skills/" in p.replace(os.sep, "/")
-    ]
-    plugin_knowledge_files = [
-        p for p in md_files(plugins_dir) if "/knowledge/" in p.replace(os.sep, "/")
-    ]
+    # Classify by the path inside each pack (<pack>/skills/*.md, <pack>/knowledge/*.md).
+    # The packs themselves live under a folder named skills/, so the full path can't be used.
+    def in_pack(p, sub):
+        return f"/{sub}/" in "/" + os.path.relpath(p, plugins_dir).replace(os.sep, "/")
+
+    plugin_skill_files = [p for p in md_files(plugins_dir) if in_pack(p, "skills")]
+    plugin_knowledge_files = [p for p in md_files(plugins_dir) if in_pack(p, "knowledge")]
     plugin_skill_names = {os.path.basename(p) for p in plugin_skill_files}
 
     for s in root_skills:
@@ -164,7 +165,7 @@ def main():
             ("Skills", r"Skills-(\d+)", len(root_skills)),
             ("Knowledge_Bases", r"Knowledge_Bases-(\d+)", knowledge_count),
             ("Research_Notes", r"Research_Notes-(\d+)", research_note_count),
-            ("Claude_Code_Plugins", r"Claude_Code_Plugins-(\d+)", len(plugins)),
+            ("Claude_Skill_Packs", r"Claude_Skill_Packs-(\d+)", len(plugins)),
         ]
         for label, pattern, actual in expectations:
             m = re.search(pattern, readme_text)
@@ -189,7 +190,7 @@ def main():
 
     print(
         f"Validation passed: {len(root_skills)} skills, {knowledge_count} knowledge bases, "
-        f"{len(plugins)} plugins, {research_note_count} research notes."
+        f"{len(plugins)} skill packs, {research_note_count} research notes."
     )
     if args.strict:
         print("Strict mode enabled.")

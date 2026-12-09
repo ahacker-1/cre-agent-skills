@@ -4,7 +4,7 @@ Install this folder into your Claude Code skills directory to use `/cre-developm
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-development "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-development "$HOME\.claude\skills\"
 ```
 
 The plugin includes:

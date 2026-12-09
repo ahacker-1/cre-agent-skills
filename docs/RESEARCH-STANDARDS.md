@@ -8,7 +8,7 @@ Use this standard whenever you add or materially expand:
 
 - A new skill under `skills/`
 - A new knowledge base under `knowledge/`
-- A new Claude Code plugin sector bundle under `claude-code-plugins/`
+- A new Claude Code plugin sector bundle under `plugins/cre-agent-skills/skills/`
 - A new sector pack such as industrial, office, retail, self-storage, or future multifamily depth modules
 
 Existing multifamily files do not need to be retrofitted all at once, but future updates should move toward this standard when practical.
@@ -16,7 +16,7 @@ Existing multifamily files do not need to be retrofitted all at once, but future
 ## Source of Truth
 
 - `skills/` and `knowledge/` are the root authored files.
-- `claude-code-plugins/` contains mirrored distribution copies for Claude Code.
+- `plugins/cre-agent-skills/skills/` contains mirrored distribution copies for Claude Code.
 - `research/` contains the supporting research notes that justify new benchmarks, formulas, thresholds, and sector-specific defaults.
 
 ## Required Companion Research

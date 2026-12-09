@@ -52,14 +52,14 @@ I want this to be the most helpful AI resource in commercial real estate. Period
 [![Skills](https://img.shields.io/badge/Skills-90-green.svg)](#skill-index)
 [![Knowledge Bases](https://img.shields.io/badge/Knowledge_Bases-35-blue.svg)](#knowledge-bases)
 [![Research Notes](https://img.shields.io/badge/Research_Notes-93-orange.svg)](#new-in-v160)
-[![Claude Code Plugins](https://img.shields.io/badge/Claude_Code_Plugins-14-purple.svg)](#claude-code-plugins-recommended)
+[![Claude Skill Packs](https://img.shields.io/badge/Claude_Skill_Packs-14-purple.svg)](#claude-plugin-recommended)
 [![No API Keys](https://img.shields.io/badge/API_Keys-None_Required-brightgreen.svg)](#quick-start)
 
 ---
 
 | | | | |
 |---|---|---|---|
-| **90** AI Skills | **35** Knowledge Bases | **14** Claude Code Plugins | **0** Dependencies |
+| **90** AI Skills | **35** Knowledge Bases | **14** Claude Skill Packs | **0** Dependencies |
 | **8** Retail v1 | **8** Lender / Credit v1 | **8** Development and Construction v1 | **8** Capital Markets v1 |
 | **8** Office v1 | **9** Asset Management v1 | **8** Brokerage v1 | **8** Industrial v1 |
 
@@ -70,6 +70,15 @@ I want this to be the most helpful AI resource in commercial real estate. Period
 > **Disclaimer:** These skill files are educational and informational resources, not production software for making investment decisions. The financial calculations, legal checklists, underwriting models, and analysis outputs are for reference and learning purposes only. Nothing in this repository constitutes financial, legal, investment, or tax advice. The authors and contributors are not liable for any decisions made based on information produced using these skills. Always consult qualified professionals — licensed attorneys, CPAs, commercial real estate brokers, and financial advisors — before making real estate investment decisions. These materials are provided "as is" without warranty of any kind. See [LICENSE](LICENSE) for full terms.
 
 ---
+
+## New in v1.7.0
+
+The whole library now installs as one Claude plugin:
+
+- **One plugin, `cre-agent-skills`**, in `plugins/cre-agent-skills/`, bundling all 14 department skill packs with their knowledge bases
+- **One-line install in Claude Code:** `/plugin install cre-agent-skills --marketplace ahacker-1/cre-agent-skills`
+- **Packaged for Anthropic's plugin directory**, so the plugin can be listed and added from inside Claude
+- The packs moved from `claude-code-plugins/` to `plugins/cre-agent-skills/skills/`. Copying a single pack into `~/.claude/skills` still works from the new path
 
 ## New in v1.6.0
 
@@ -160,6 +169,7 @@ The original multifamily core remains intact. Industrial v1 is the first additiv
 
 ## Table of Contents
 
+- [New in v1.7.0](#new-in-v170)
 - [New in v1.6.0](#new-in-v160)
 - [New in v1.5.0](#new-in-v150)
 - [New in v1.4.0](#new-in-v140)
@@ -167,7 +177,7 @@ The original multifamily core remains intact. Industrial v1 is the first additiv
 - [New in v1.2.0](#new-in-v120)
 - [New in v1.1.0](#new-in-v110)
 - [Quick Start](#quick-start)
-- [Claude Code Plugins](#claude-code-plugins-recommended)
+- [Claude Plugin](#claude-plugin-recommended)
 - [Installation Methods](#installation-methods)
 - [Skill Index](#skill-index)
 - [Knowledge Bases](#knowledge-bases)
@@ -184,23 +194,21 @@ The original multifamily core remains intact. Industrial v1 is the first additiv
 
 ## Quick Start
 
-### Option 1: Claude Code Plugin (Recommended)
+### Option 1: Claude Plugin (Recommended)
 
-If you use Claude Code, install a department plugin in one command:
+If you use Claude Code, install all 14 department packs in one command:
 
-```bash
-# Clone the repo
-git clone https://github.com/ahacker-1/cre-agent-skills.git
-
-# Install the due diligence plugin (example)
-cp -r cre-agent-skills/claude-code-plugins/cre-due-diligence ~/.claude/skills/
-
-# Now use it in Claude Code
-claude
-> /cre-due-diligence Analyze the rent roll for 200 Park Avenue, Austin TX
+```
+/plugin install cre-agent-skills --marketplace ahacker-1/cre-agent-skills
 ```
 
-See [Claude Code Plugins](#claude-code-plugins-recommended) below for the original department plugins plus the additive Industrial v1, Brokerage v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1 packs.
+Then ask for what you need, or call a pack directly:
+
+```
+/cre-agent-skills:cre-due-diligence Analyze the rent roll for 200 Park Avenue, Austin TX
+```
+
+See [Claude Plugin](#claude-plugin-recommended) below for the original department plugins plus the additive Industrial v1, Brokerage v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1 packs.
 
 #### Windows / PowerShell
 
@@ -209,7 +217,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-industrial "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-industrial "$HOME\.claude\skills\"
 ```
 
 Brokerage v1 example:
@@ -219,7 +227,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-brokerage "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-brokerage "$HOME\.claude\skills\"
 ```
 
 Office v1 example:
@@ -229,7 +237,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-office "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-office "$HOME\.claude\skills\"
 ```
 
 Capital Markets v1 example:
@@ -239,7 +247,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-capital-markets "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-capital-markets "$HOME\.claude\skills\"
 ```
 
 Retail v1 example:
@@ -249,7 +257,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-retail "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-retail "$HOME\.claude\skills\"
 ```
 
 Lender / Credit v1 example:
@@ -259,7 +267,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-lender-credit "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-lender-credit "$HOME\.claude\skills\"
 ```
 
 Development and Construction v1 example:
@@ -269,7 +277,7 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\cre-development "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\cre-development "$HOME\.claude\skills\"
 ```
 
 ### Option 2: Copy a Single Skill File
@@ -296,13 +304,13 @@ The repo is structured so an AI agent can read this README, understand the full 
 
 ---
 
-## Claude Code Plugins (Recommended)
+## Claude Plugin (Recommended)
 
-The repo now includes the original six department plugins plus eight additive packs: Industrial v1, Brokerage Investment Sales v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1. Each plugin includes a `SKILL.md` entry point that routes to the right specialist skill based on your request, plus all referenced knowledge base files bundled inside.
+All 14 department skill packs ship as one Claude plugin, `cre-agent-skills`, in `plugins/cre-agent-skills/`: the original six departments plus eight additive packs: Industrial v1, Brokerage Investment Sales v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1. Each pack includes a `SKILL.md` entry point that routes to the right specialist skill based on your request, plus all referenced knowledge base files bundled inside.
 
-### Available Plugins
+### Available Packs
 
-| Plugin | Slash Command | Skills Included | Knowledge Bases Included |
+| Pack | Slash Command | Skills Included | Knowledge Bases Included |
 |--------|--------------|-----------------|--------------------------|
 | **Due Diligence** | `/cre-due-diligence` | 7 skills (rent roll, OpEx, market, physical, environmental, title, tenant credit) | Underwriting Calc, Multifamily Benchmarks, Risk Scoring |
 | **Underwriting** | `/cre-underwriting` | 3 skills (financial model, scenarios, IC memo) | Underwriting Calc, Multifamily Benchmarks |
@@ -321,11 +329,28 @@ The repo now includes the original six department plugins plus eight additive pa
 
 ### How to Install
 
-Each plugin is a self-contained directory inside `claude-code-plugins/`. Install the ones you need:
+#### Method A: Install the Plugin (All Packs)
 
-#### Method A: Personal Skills (Available in All Projects)
+In Claude Code:
 
-Copy plugins to your personal Claude Code skills directory:
+```
+/plugin install cre-agent-skills --marketplace ahacker-1/cre-agent-skills
+```
+
+Or add the marketplace first, then install from it:
+
+```
+/plugin marketplace add ahacker-1/cre-agent-skills
+/plugin install cre-agent-skills@cre-agent-skills
+```
+
+Installed as a plugin, each pack's slash command carries the plugin name as a prefix: `/cre-agent-skills:cre-underwriting` instead of `/cre-underwriting`. The commands in the table above are the short names you get when you copy packs in with Methods B and C.
+
+Each pack is also a self-contained directory inside `plugins/cre-agent-skills/skills/`, so you can copy only the ones you need:
+
+#### Method B: Personal Skills (Available in All Projects)
+
+Copy packs to your personal Claude Code skills directory:
 
 ```bash
 # Clone the repo
@@ -333,15 +358,15 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 cd cre-agent-skills
 
 # Install individual plugins
-cp -r claude-code-plugins/cre-due-diligence ~/.claude/skills/
-cp -r claude-code-plugins/cre-underwriting ~/.claude/skills/
-cp -r claude-code-plugins/cre-financing ~/.claude/skills/
-cp -r claude-code-plugins/cre-legal ~/.claude/skills/
-cp -r claude-code-plugins/cre-closing ~/.claude/skills/
-cp -r claude-code-plugins/cre-document-ingestion ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-due-diligence ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-underwriting ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-financing ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-legal ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-closing ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/cre-document-ingestion ~/.claude/skills/
 
 # Or install ALL plugins at once
-cp -r claude-code-plugins/* ~/.claude/skills/
+cp -r plugins/cre-agent-skills/skills/* ~/.claude/skills/
 ```
 
 PowerShell equivalent:
@@ -351,12 +376,12 @@ git clone https://github.com/ahacker-1/cre-agent-skills.git
 Set-Location .\cre-agent-skills
 
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse .\claude-code-plugins\* "$HOME\.claude\skills\"
+Copy-Item -Recurse .\plugins\cre-agent-skills\skills\* "$HOME\.claude\skills\"
 ```
 
-After installation, the plugins are available in every Claude Code session. Type `/cre-` and autocomplete will show all installed plugins.
+After installation, the packs are available in every Claude Code session. Type `/cre-` and autocomplete will show all installed packs.
 
-#### Method B: Project-Level Skills (Available in One Project)
+#### Method C: Project-Level Skills (Available in One Project)
 
 If you want skills scoped to a specific deal or project:
 
@@ -365,62 +390,62 @@ If you want skills scoped to a specific deal or project:
 mkdir -p .claude/skills
 
 # Install only the plugins you need for this project
-cp -r /path/to/cre-agent-skills/claude-code-plugins/cre-due-diligence .claude/skills/
-cp -r /path/to/cre-agent-skills/claude-code-plugins/cre-underwriting .claude/skills/
+cp -r /path/to/cre-agent-skills/plugins/cre-agent-skills/skills/cre-due-diligence .claude/skills/
+cp -r /path/to/cre-agent-skills/plugins/cre-agent-skills/skills/cre-underwriting .claude/skills/
 ```
 
 PowerShell equivalent:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-industrial .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-industrial .\.claude\skills\
 ```
 
 Brokerage v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-brokerage .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-brokerage .\.claude\skills\
 ```
 
 Office v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-office .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-office .\.claude\skills\
 ```
 
 Capital Markets v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-capital-markets .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-capital-markets .\.claude\skills\
 ```
 
 Retail v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-retail .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-retail .\.claude\skills\
 ```
 
 Lender / Credit v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-lender-credit .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-lender-credit .\.claude\skills\
 ```
 
 Development and Construction v1 example:
 
 ```powershell
 New-Item -ItemType Directory -Force .\.claude\skills | Out-Null
-Copy-Item -Recurse C:\path\to\cre-agent-skills\claude-code-plugins\cre-development .\.claude\skills\
+Copy-Item -Recurse C:\path\to\cre-agent-skills\plugins\cre-agent-skills\skills\cre-development .\.claude\skills\
 ```
 
 Project-level skills take priority over personal skills with the same name. You can commit the `.claude/skills/` directory to git so your team shares the same skills.
 
-#### Method C: Using `--add-dir` (No Installation)
+#### Method D: Load From a Clone (No Installation)
 
 Reference the plugins directory directly without copying:
 
@@ -428,15 +453,18 @@ Reference the plugins directory directly without copying:
 # Clone once
 git clone https://github.com/ahacker-1/cre-agent-skills.git
 
-# Launch Claude Code with the plugins directory
-claude --add-dir /path/to/cre-agent-skills/claude-code-plugins/cre-due-diligence
+# Load the whole plugin for one session
+claude --plugin-dir /path/to/cre-agent-skills/plugins/cre-agent-skills
+
+# Or add a single pack's directory
+claude --add-dir /path/to/cre-agent-skills/plugins/cre-agent-skills/skills/cre-due-diligence
 ```
 
-This loads the plugin for the current session only. Skills from `--add-dir` directories are detected automatically and support live editing — you can modify skill files during a session without restarting.
+Either way, the skills load for the current session only. Skills from `--add-dir` directories are detected automatically and support live editing — you can modify skill files during a session without restarting.
 
-### Using the Plugins
+### Using the Packs
 
-Once installed, invoke any plugin with its slash command:
+Once installed, invoke any pack with its slash command (add the `cre-agent-skills:` prefix if you installed the plugin):
 
 ```bash
 # Due Diligence
@@ -535,9 +563,9 @@ The body of `SKILL.md` routes the user's request to the right specialist skill f
 
 Different AI platforms have different ways to load skills. Here's how to use them everywhere:
 
-### Claude Code (Plugins — Recommended)
+### Claude Code (Plugin, Recommended)
 
-See [Claude Code Plugins](#claude-code-plugins-recommended) above for the full setup guide. This is the best experience — you get slash commands, automatic routing, and bundled knowledge bases.
+See [Claude Plugin](#claude-plugin-recommended) above for the full setup guide. This is the best experience — you get slash commands, automatic routing, and bundled knowledge bases.
 
 ### Claude Projects (claude.ai)
 
@@ -895,21 +923,26 @@ cre-agent-skills/
 |   |-- lender-credit/
 |   `-- development/
 |
-|-- claude-code-plugins/                   # 14 ready-to-install Claude Code plugins
-|   |-- cre-due-diligence/
-|   |-- cre-underwriting/
-|   |-- cre-financing/
-|   |-- cre-legal/
-|   |-- cre-closing/
-|   |-- cre-document-ingestion/
-|   |-- cre-industrial/
-|   |-- cre-brokerage/
-|   |-- cre-asset-management/
-|   |-- cre-office/
-|   |-- cre-capital-markets/
-|   |-- cre-retail/
-|   |-- cre-lender-credit/
-|   `-- cre-development/
+|-- .claude-plugin/marketplace.json        # lets Claude Code install the plugin from this repo
+|
+|-- plugins/cre-agent-skills/              # the Claude plugin (listed in Anthropic's directory)
+|   |-- .claude-plugin/plugin.json         # plugin manifest
+|   |-- README.md                          # directory listing text
+|   `-- skills/                            # 14 department skill packs
+|       |-- cre-due-diligence/
+|       |-- cre-underwriting/
+|       |-- cre-financing/
+|       |-- cre-legal/
+|       |-- cre-closing/
+|       |-- cre-document-ingestion/
+|       |-- cre-industrial/
+|       |-- cre-brokerage/
+|       |-- cre-asset-management/
+|       |-- cre-office/
+|       |-- cre-capital-markets/
+|       |-- cre-retail/
+|       |-- cre-lender-credit/
+|       `-- cre-development/
 |
 |-- scripts/
 |   |-- validate-repo.ps1                  # strict repo consistency checks (Windows)
@@ -1186,15 +1219,15 @@ No. These are plain Markdown files. You load them into whatever AI tool you alre
 
 Yes. Every skill file in the `skills/` directory is completely self-contained. Open the file, copy the content, paste it into your AI tool. You don't need the full repo.
 
-### What's the difference between `skills/` and `claude-code-plugins/`?
+### What's the difference between `skills/` and `plugins/cre-agent-skills/skills/`?
 
 The `skills/` directory contains individual `.md` files — one per analysis task. Use these when you want a single skill in any AI platform.
 
-The `claude-code-plugins/` directory packages those same skills into department-level bundles for Claude Code, with a `SKILL.md` entry point that adds slash command support, automatic routing, and bundled knowledge bases. Use these if you're working in Claude Code and want the full department toolkit.
+The `plugins/cre-agent-skills/` folder is a Claude plugin that packages those same skills into 14 department-level packs, each with a `SKILL.md` entry point that adds slash command support, automatic routing, and bundled knowledge bases. Use these if you're working in Claude Code and want the full department toolkit.
 
-### How do the Claude Code plugins know which skill to use?
+### How do the packs know which skill to use?
 
-Each plugin's `SKILL.md` file contains a routing table. When you invoke `/cre-due-diligence Analyze this rent roll`, Claude reads the routing table, identifies that rent roll analysis maps to `skills/rent-roll-analyst.md`, loads that file, and follows its instructions. You don't need to know the individual skill file names.
+Each pack's `SKILL.md` file contains a routing table. When you invoke `/cre-due-diligence Analyze this rent roll`, Claude reads the routing table, identifies that rent roll analysis maps to `skills/rent-roll-analyst.md`, loads that file, and follows its instructions. You don't need to know the individual skill file names.
 
 ### Can I modify the skills?
 
