@@ -165,7 +165,7 @@ HIGH | MEDIUM | LOW
 - Extension option depends on tests the asset cannot meet
 - Major capex, leasing, tax, or insurance reserve need is not funded
 - Borrower is already in monetary default
-- Guarantor exposure is unknown
+- Guaranty terms and recourse exposure are unknown
 
 ---
 

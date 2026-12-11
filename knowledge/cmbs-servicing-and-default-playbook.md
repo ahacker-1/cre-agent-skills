@@ -112,7 +112,7 @@ Watch for:
 - Proposal ignores special-servicer recovery standard
 - Borrower has no current financial package
 - Valuation support is stale
-- Guarantor exposure is not reviewed
+- Guaranty terms and carveout triggers are not reviewed
 - Property has unresolved tax, insurance, safety, or environmental issues
 
 ---

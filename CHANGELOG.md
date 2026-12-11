@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Acquisitions (version 1.8.5): `tenant-credit` is now Rent Roll Stability. It measures income stability, concentration, rollover and bad debt for the property, and no longer rates individual residents, uses credit scores or employers, or flags shared last names. Output keys changed: `portfolio_quality_score` is `income_stability_score`, `payment_risk_assessment` is `bad_debt_allowance`, `tenant_mix` is `lease_mix`. `rent-roll-analyst` now flags seller-affiliated leases from documents instead of inferring related residents from last names and employers.
 - Financing, Legal and Closing; Development (version 1.8.5): removed guarantor net worth and liquidity checks and the minimum credit score line. Skills now record guaranty terms, the dollar exposure each guaranty covers and whether the lender has confirmed its own guarantor approval in writing. In `loan-doc-reviewer`, output key `guarantor_financial_requirements` is now `guarantor_covenants`.
+- Capital Markets (version 1.8.5): workout and maturity material covers guaranty terms, exposure and the lender's written position. It no longer asks whether a guarantor is solvent or cooperative.
 
 ### Removed
 
