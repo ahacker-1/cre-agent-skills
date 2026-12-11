@@ -1,6 +1,6 @@
 # CRE Lender and Credit
 
-Credit-side commercial real estate analysis for Claude: loan screening and sizing, sponsor and guarantor analysis, appraisal review, credit memos, covenant and watchlist monitoring, annual reviews and risk ratings, problem loans and portfolio stress tests.
+Credit-side commercial real estate analysis for Claude: loan screening and sizing, appraisal review, credit memos, covenant and watchlist monitoring, annual reviews and risk ratings, problem loans and portfolio stress tests.
 
 This plugin is one of eight from [CRE Agent Skills](https://github.com/ahacker-1/cre-agent-skills), an open-source library of commercial real estate skills by The AI Consulting Network. Each skill pack below has an entry skill that reads your request and routes it to the right specialist. The specialist instructions and the reference knowledge bases they cite ship inside the pack.
 
@@ -8,7 +8,7 @@ This plugin is one of eight from [CRE Agent Skills](https://github.com/ahacker-1
 
 | Skill | What it covers |
 |---|---|
-| `cre-lender-credit` | Loan screening and sizing, sponsors, appraisal review, credit memos, covenants, risk ratings, problem loans, stress tests |
+| `cre-lender-credit` | Loan screening and sizing, appraisal review, credit memos, covenants, risk ratings, problem loans, stress tests |
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: cre-lender-credit
-description: "CRE Lender/Credit analysis suite - 8 specialist skills for U.S. CRE loan screening and sizing, sponsor and appraisal review, credit memo writing, annual risk rating, covenant and watchlist monitoring, problem loans, and portfolio stress testing."
+description: "CRE Lender/Credit analysis suite - 7 specialist skills for U.S. CRE loan screening and sizing, appraisal review, credit memo writing, annual risk rating, covenant and watchlist monitoring, problem loans, and portfolio stress testing."
 argument-hint: "[task-description]"
 license: Apache-2.0
 metadata:
@@ -13,14 +13,15 @@ metadata:
 
 # CRE Lender/Credit Suite
 
-You have access to 8 specialist lender/credit skills for U.S. commercial real estate lending and credit administration.
+You have access to 7 specialist lender/credit skills for U.S. commercial real estate lending and credit administration.
+
+These skills analyze commercial property and business-purpose loans. They do not assess any individual: do not ask for or use a person's income, credit report, credit score, debts or personal financial statement, and do not state whether a person qualifies.
 
 ## Available Skills
 
 | Skill | File | Use When |
 |---|---|---|
 | Loan Request Screening and Sizing | `skills/loan-request-screening-and-sizing.md` | User needs an incoming loan request screened for product and policy fit, sized under every applicable test, and a pursue / pursue with structure / decline verdict |
-| Sponsor and Guarantor Analyst | `skills/sponsor-and-guarantor-analyst.md` | User needs sponsor or guarantor financial analysis, verified liquidity and net worth, global cash flow and global DSCR, or guaranty structure |
 | Appraisal and Valuation Reviewer | `skills/appraisal-and-valuation-reviewer.md` | User needs a CRE appraisal or evaluation reviewed for regulatory compliance and analytical reasonableness, or an accept / condition / reject decision |
 | Credit Memo Writer | `skills/credit-memo-writer.md` | User needs a CRE credit approval memorandum an approval authority, loan review, and an examiner can all read in the same order |
 | Annual Loan Review and Risk Rating | `skills/annual-loan-review-and-risk-rating.md` | User needs the periodic review of an existing CRE loan, refreshed ratios and appraisal-age testing, and a confirmed or changed risk rating |
@@ -52,13 +53,11 @@ If the user says "$ARGUMENTS", use that to determine which skill to load.
 
 **Loan Request Screening and Sizing** - Product and policy fit, sizing under every test, controlling test identification, pursue/decline verdict, indicative structure.
 
-**Sponsor and Guarantor Analyst** - Personal and entity financials, verified liquidity and net worth, contingent liabilities and REO, global cash flow, track record, guaranty structure.
-
 **Appraisal and Valuation Reviewer** - Regulatory compliance, analytical reasonableness, reconciliation to underwriting, accept/condition/reject decision.
 
 **Credit Memo Writer** - Approval memorandum readable in the same order by approval authority, loan review, and examiners.
 
-**Annual Loan Review and Risk Rating** - Refreshed NOI, DSCR, debt yield, LTV, appraisal age, rollover, sponsor condition, covenant status, rating migration.
+**Annual Loan Review and Risk Rating** - Refreshed NOI, DSCR, debt yield, LTV, appraisal age, rollover, guaranty status, covenant status, rating migration.
 
 **Covenant Compliance and Watchlist Monitor** - Covenant testing, reporting obligations, structural triggers, watchlist placement/retention/removal, action plan.
 

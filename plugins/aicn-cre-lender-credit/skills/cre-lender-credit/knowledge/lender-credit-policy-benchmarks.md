@@ -21,7 +21,7 @@ The interagency real estate lending guidelines require underwriting standards ad
 |---|---|
 | Leverage | Internal LTV limits by property type, at or below supervisory limits, and lower for riskier subcategories |
 | Coverage | Minimum DSCR and minimum debt yield by loan or property type |
-| Sponsor support | Minimum net worth, guarantee support, and borrower and guarantor cash flow standards; global analysis of asset type, amount and liquidity, global cash flow, direct and contingent liabilities, and tertiary repayment sources |
+| Guaranty support | When a guarantee is required, the acceptable forms, and who at the institution reviews and documents it |
 | Tenor and structure | Maximum tenor; amortization criteria; limits on non-amortizing loans; IO limits on stabilized CRE; limits on partial-recourse and nonrecourse loans; required covenants and takeout commitments |
 | Equity and reserves | Minimum initial hard equity with acceptable types, sources, and timing; standards for and limits on interest reserves; preleasing, presale, and release requirements |
 | Portfolio and administration | Diversification and concentration limits; exception tracking and board reporting; appraisal ordering and review; documentation minimums; construction disbursement controls; environmental standards |
@@ -48,7 +48,7 @@ Directional. No regulator publishes minimum DSCR or debt yield by lender type; t
 
 | Lender | Leverage frame | Coverage frame | Structure signature |
 |---|---|---|---|
-| Relationship bank / credit union | Internal limits at or below supervisory LTV; realized bank CRE portfolio LTVs in the high 50s to low 60s per FY2025 filings | Institution-set, tested as-if amortizing | Recourse common; covenants on DSCR, LTV, LTC, net worth, liquidity |
+| Relationship bank / credit union | Internal limits at or below supervisory LTV; realized bank CRE portfolio LTVs in the high 50s to low 60s per FY2025 filings | Institution-set, tested as-if amortizing | Recourse common; covenants on DSCR, LTV, LTC |
 | Life company | 68% average LTV in MetLife's FY2025 book, with 56% of balances below 65% LTV | 2.1x average DSCR in that book | Long fixed terms, low leverage, minimal transitional appetite |
 | Agency multifamily | Freddie Mac Optigo fixed-rate: 75% max LTV for 5-year and sub-7-year terms, 80% for 7-year and longer; full-term IO capped at 65% (terms of 7 years or less) and 70% (longer) | Minimum 1.25x amortizing DCR at every term | Non-recourse except standard carve-outs; escrows and replacement reserves generally required; 30-year maximum amortization |
 | CMBS | Structure- and reserve-led | Loan-level debt yield and DSCR floors | Cash management, springing lockbox, rigid documents |
@@ -66,14 +66,11 @@ Both agencies size the exit as well as the entry. Freddie Mac waives its refinan
 
 An IO renewal, refinance, or extension on stabilized property, and re-amortizing a maturing balance back over the original period, are treated in supervisory guidance as possible indicators of a troubled credit rather than neutral structuring choices.
 
-## Sponsor, Guarantor, and Recourse
+## Equity and Recourse
 
 | Test | What to establish | Why it binds |
 |---|---|---|
-| Global cash flow | Consolidate business statements, tax returns, and K-1s across all entities, including personal debt service, taxes, and living expenses | Required even when liquid assets look ample, because those assets may be needed elsewhere |
-| Verified liquidity and net worth | Bank-verified, not borrower-asserted; test liquidity of assets collateralizing the guarantee; policy-set net worth minimum, usually paired with a liquidity covenant | Unpledged guarantor assets are not a substitute for project equity; both are common CRE financial covenants |
-| Contingent liabilities | Total number and dollar amount of guarantees extended to all lenders, not just yours | A guarantor stretched across other lenders cannot support every project at once |
-| Willingness and enforceability | Prior performance, economic incentive, significant investment in the project, and a legally enforceable guarantee | Willingness may be presumed where economic incentive exists, absent contrary evidence |
+| Guaranty | Form, term and legal enforceability, plus the institution's own written conclusion on support | Guidance allows credit only for an enforceable guarantee supported in the file; that review is done by the institution's credit staff |
 | Equity timing | Equity contributed before construction disbursements begin | Deferred developer profit, unearned fees, overhead, and accrued land carry are generally not equity |
 
 | Recourse form | What the guarantor owes | Typical use |
@@ -87,7 +84,7 @@ An IO renewal, refinance, or extension on stabilized property, and re-amortizing
 | Loss-recourse carve-out | Lender's actual losses from specified bad acts | The base non-recourse position |
 | Springing full recourse | Entire loan becomes recourse | Voluntary bankruptcy, unpermitted transfer, additional debt, separateness breaches |
 
-Standard carve-out acts include fraud, misrepresentation, voluntary bankruptcy, environmental issues, unapproved liens, waste, prohibited transfers, and diversion of funds. Two items stay case-by-case because no primary source publishes a number: sponsor liquidity and net worth covenant levels (multiples of loan amount or percentages of commitment), and burn-off trigger levels. Document the test, measurement date, and verification method rather than assuming a market standard.
+Standard carve-out acts include fraud, misrepresentation, voluntary bankruptcy, environmental issues, unapproved liens, waste, prohibited transfers, and diversion of funds. Burn-off trigger levels stay case-by-case because no primary source publishes a number. Document the test, measurement date, and verification method rather than assuming a market standard.
 
 ## Reserves, Fees, and Pricing Frames
 
@@ -106,7 +103,7 @@ Supervisory guidance says exceptions should be permitted only on a limited basis
 | Category | Examples | Reporting |
 |---|---|---|
 | Supervisory LTV exception | Origination LTV above the interagency limit for that category | Identified in the records and reported at least quarterly to the board; counted against the 100% and 30% baskets at full balance |
-| Internal policy exception | LTV, DSCR, debt yield, tenor, or amortization outside internal limits; sponsor liquidity, net worth, or global coverage below minimum | Written justification in the permanent loan file; significant exceptions reported individually to the board |
+| Internal policy exception | LTV, DSCR, debt yield, tenor, or amortization outside internal limits; recourse below policy | Written justification in the permanent loan file; significant exceptions reported individually to the board |
 | Structural exception | Recourse below policy, deferred equity, IO on stabilized property, interest reserve outside limits | Same |
 | Documentation exception | Missing or stale financials, appraisals, rent rolls, or covenant certificates | Aged and tracked to clearance |
 | Pricing exception | Coupon or fee below the policy return threshold | Tracked for trend |
@@ -116,7 +113,7 @@ Exceptions should be aged and stratified enough to show trends by volume, loan o
 ## Red Flags
 
 - Sizing to the supervisory LTV limit as though it were a target, treating conformity as evidence of soundness, or clearing DSCR only because the loan is interest-only with no as-if-amortizing test run.
-- Guarantor liquidity taken from an unverified personal financial statement, unpledged guarantor assets counted as project equity, or a guarantor whose obligations to other lenders were never tallied.
+- Guaranty support assumed in the sizing with no written conclusion from the institution's credit staff.
 - Equity deferred past the first construction draw, equity composed of deferred developer profit, unearned fees, or accrued land carry, or an interest reserve repacked with new debt to keep a construction loan current.
 - Recourse burn-off written with no defined test, measurement date, or verification obligation.
 - Exceptions approved but never aged, stratified, or trended, or significant exceptions that never reach the board.

@@ -326,7 +326,7 @@ All 14 department skill packs ship as eight Claude plugins under `plugins/`, gro
 | **Office v1** | `/cre-office` | 8 skills (market / flight-to-quality, rent roll / stacking plan, lease abstract, rollover / occupancy cost, TI/LC underwriting, tenant credit, financing fit, IC memo) | Office Benchmarks, Office Lease Structures, Office TI/LC Economics, Office Lender Criteria |
 | **Capital Markets v1** | `/cre-capital-markets` | 8 skills (maturity diagnostic, refi gap, extension/workout, rescue capital, term sheet comparison, CMBS readiness, lender update, recap IC memo) | Capital Markets Benchmarks, Workout and Extension Structures, Rescue Capital and Preferred Equity, CMBS Servicing and Default Playbook |
 | **Retail v1** | `/cre-retail` | 8 skills (market / trade area, rent roll and tenant mix, lease abstract, co-tenancy and anchor risk, CAM reconciliation, underwriting, financing fit, IC memo) | Retail Benchmarks, Retail Lease Structures, Retail Tenant Sales and Occupancy Cost, Retail Lender Criteria |
-| **Lender / Credit v1** | `/cre-lender-credit` | 8 skills (loan screening and sizing, sponsor and guarantor, appraisal review, credit memo, covenant and watchlist monitoring, annual review and risk rating, problem loan and modification, portfolio concentration and stress test) | Lender Credit Policy Benchmarks, Regulatory Risk Rating and Classification, Credit Memo and Appraisal Review Standards, CRE Concentration and Stress Testing |
+| **Lender / Credit v1** | `/cre-lender-credit` | 7 skills (loan screening and sizing, appraisal review, credit memo, covenant and watchlist monitoring, annual review and risk rating, problem loan and modification, portfolio concentration and stress test) | Lender Credit Policy Benchmarks, Regulatory Risk Rating and Classification, Credit Memo and Appraisal Review Standards, CRE Concentration and Stress Testing |
 | **Development and Construction v1** | `/cre-development` | 8 skills (site and entitlement screen, budget and yield on cost, construction loan sizing, draw and cost-to-complete, GC contract and change order, schedule and delivery risk, lease-up pro forma, IC memo) | Development Benchmarks, Construction Lending Criteria, Construction Contracts and Draw Controls, Entitlement and Site Risk |
 
 ### How to Install
@@ -715,8 +715,8 @@ response = client.messages.create(
 |-------|-------------|
 | [Annual Operating Budget Builder](skills/asset-management/annual-operating-budget-builder.md) | Builds next-year operating budget from T-12 actuals, rent roll, and market assumptions with NOI / NCF split per Fannie Form 4660 convention |
 | [Monthly Variance Analyst](skills/asset-management/monthly-variance-analyst.md) | Monthly and YTD variance analysis classifying each line item as Timing, Permanent, or One-Time with LP-ready commentary |
-| [Rent Collection & Delinquency Manager](skills/asset-management/rent-collection-delinquency-manager.md) | A/R aging analysis, split-aging decision rule, state-specific eviction timelines, bad-debt reserve, and tenant-level collection actions |
-| [Renewal Decision Analyst](skills/asset-management/renewal-decision-analyst.md) | Per-lease retain-vs-replace economics comparing retention cost to turnover cost, with rent-bump elasticity guidance |
+| [Rent Collection & Delinquency Manager](skills/asset-management/rent-collection-delinquency-manager.md) | Property-level A/R aging analysis, bad-debt reserve, class benchmark test, state timelines, and a collection process check |
+| [Renewal Decision Analyst](skills/asset-management/renewal-decision-analyst.md) | Renewal pricing by unit type, comparing retention cost to turnover cost, with rent-bump elasticity guidance |
 | [Lease-Up & Concessions Analyst](skills/asset-management/lease-up-concessions-analyst.md) | Lease-up velocity tracking, concession burn-off mechanics, effective-vs-face rent reconciliation, and stabilization-date reforecasting |
 | [CapEx & Value-Add Execution Tracker](skills/asset-management/capex-value-add-execution-tracker.md) | Capex program tracking vs budget, rent-premium realization %, yield-on-cost, and named failure-mode analysis |
 | [NOI Improvement Analyst](skills/asset-management/noi-improvement-analyst.md) | Prioritized NOI lever library scored by Impact × Difficulty × Time-to-Realize across ancillary income, OpEx reduction, tax appeal, RUBS, and insurance shopping |
@@ -767,7 +767,7 @@ response = client.messages.create(
 | Skill | What It Does |
 |-------|-------------|
 | [Loan Request Screening and Sizing](skills/lender-credit/loan-request-screening-and-sizing.md) | Screens an incoming loan request for product and policy fit, sizes it under every applicable test, names the controlling test, and returns a pursue / structure / decline verdict |
-| [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md) | Analyzes sponsor and guarantor financials, verified liquidity and net worth, contingent liabilities and REO, global cash flow and global DSCR, track record, and guaranty structure |
+| [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md) | Analyzes sponsor and guarantor financials, verified liquidity and net worth, contingent liabilities and REO, global cash flow and global DSCR, track record, and guaranty structure. Standalone file only; not part of the `/cre-lender-credit` plugin |
 | [Appraisal and Valuation Reviewer](skills/lender-credit/appraisal-and-valuation-reviewer.md) | Reviews an appraisal or evaluation for regulatory compliance and analytical reasonableness, reconciles it to underwriting, and issues accept, condition, or reject |
 | [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md) | Drafts a CRE credit approval memorandum that an approval authority, loan review, and an examiner can all read in the same order |
 | [Covenant Compliance and Watchlist Monitor](skills/lender-credit/covenant-compliance-and-watchlist-monitor.md) | Tests a closed loan against covenants, reporting obligations, and structural triggers, then recommends watchlist placement, retention, or removal with an action plan |
@@ -1067,7 +1067,6 @@ Here are the files: [upload rent roll, T-12, offering memo]
 
 ```
 /cre-lender-credit Screen and size this $18M loan request against our policy
-/cre-lender-credit Analyze the sponsor and guarantor, including global cash flow and global DSCR
 /cre-lender-credit Review the appraisal and reconcile it to our underwriting
 /cre-lender-credit Draft the credit approval memo for loan committee
 /cre-lender-credit Test covenant compliance and recommend watchlist treatment

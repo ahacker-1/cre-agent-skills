@@ -35,6 +35,12 @@ REQUIRED_SKILL_HEADINGS = [
 ]
 
 
+# Root skills deliberately left out of the plugins. They stay usable as standalone
+# files, but Anthropic's plugin directory doesn't accept a plugin that takes a
+# person's finances and returns a pass/fail or a grade.
+ROOT_ONLY_SKILLS = {"sponsor-and-guarantor-analyst.md"}
+
+
 def rel(path):
     return os.path.relpath(path, REPO_ROOT)
 
@@ -110,7 +116,11 @@ def main():
         for h in REQUIRED_SKILL_HEADINGS:
             if not has_heading(text, h):
                 errors.append(f"{rel(s)} is missing required heading '## {h}'.")
-        if os.path.basename(s) not in plugin_skill_names:
+        in_plugin = os.path.basename(s) in plugin_skill_names
+        if os.path.basename(s) in ROOT_ONLY_SKILLS:
+            if in_plugin:
+                errors.append(f"{rel(s)} is root-only and must not ship in a plugin.")
+        elif not in_plugin:
             errors.append(f"{rel(s)} has no Claude Code plugin mirror.")
 
     plugins = packs

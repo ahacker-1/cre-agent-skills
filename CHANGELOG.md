@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.5] - Unreleased
+
+### Changed
+
+- Asset Management, Lender and Credit (version 1.8.5). The Anthropic directory refused both for "credit or housing eligibility from a person's profile". The skills now work on properties, lease groups and loans, and return no result about a person.
+- `rent-collection-delinquency-manager`: property totals only. Keeps the aging bands, class overlays, state timelines and bad-debt reserve math. Adds a collectability split and a collection process check. Removes the unit action list, the short-term / chronic / write-off labels and the renewal routing.
+- `renewal-decision-analyst`: one renewal price per unit type and expiration month, applied to every lease in the group. Keeps the Retain-vs-Replace formulas, elasticity bands and seasonal modifiers. Removes tenant tiers and per-lease renew / turn calls. `renewal-economics.md` Section 4 is now lease grouping.
+- Lender skills and knowledge bases: property and loan analysis only. Guaranty form and enforceability are read from the documents; support for a guaranty is cited from the institution's own written conclusion and never computed.
+
+### Removed
+
+- `sponsor-and-guarantor-analyst` from the Lender and Credit plugin, which now ships 7 skills. The standalone file stays in `skills/lender-credit/`. Both validators list it as root-only and fail if it returns to a plugin.
+
 ## [1.8.4] - 2026-12-09
 
 ### Changed

@@ -103,7 +103,7 @@ This is the test that separates a book that is current from a book that is safe.
 
 For every loan maturing inside the horizon, including construction loans reaching completion and IO loans converting: project NOI at maturity under each scenario; re-size proceeds at a stressed constant and stressed exit cap rate as the lesser of stressed LTV, stressed DSCR tested as-if amortizing, and stressed debt yield; compute the gap to the projected balance after amortization; then bucket the ladder into refinances cleanly, refinances with a paydown of stated size, needs restructure, or no exit. Run the ladder both with and without extension options exercised, and separately without any sale or securitization assumption. Portfolio liquidity is a mitigant the 2006 guidance recognizes, but a plan that depends on selling into the same stress that closes those markets is not one.
 
-Loans with no exit go to [Problem Loan and Modification Analyst](skills/lender-credit/problem-loan-and-modification-analyst.md). Loans with a paydown gap and a willing sponsor go to [Covenant Compliance and Watchlist Monitor](skills/lender-credit/covenant-compliance-and-watchlist-monitor.md) for tracking, and the sponsor's ability to fund the gap is sized in [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md).
+Loans with no exit go to [Problem Loan and Modification Analyst](skills/lender-credit/problem-loan-and-modification-analyst.md). Loans with a paydown gap and a willing sponsor go to [Covenant Compliance and Watchlist Monitor](skills/lender-credit/covenant-compliance-and-watchlist-monitor.md) for tracking.
 
 ### Step 6: Estimate Rating Migration and Reserve Pressure
 

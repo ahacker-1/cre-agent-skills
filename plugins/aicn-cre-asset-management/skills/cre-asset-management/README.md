@@ -8,8 +8,8 @@ Claude Code plugin bundling 9 specialist skills for post-acquisition multifamily
 
 1. **annual-operating-budget-builder** — Build next-year operating budget from T-12 + rent roll, with contract-driven escalators and benchmark-calibrated run-rate assumptions.
 2. **monthly-variance-analyst** — Classify every GL line variance as Timing / Permanent / One-Time with reforecast triggers.
-3. **rent-collection-delinquency-manager** — A/R aging, delinquency classification, bad-debt reserve sizing, unit-level action list for manager review.
-4. **renewal-decision-analyst** — Per-lease retain-vs-replace economics using elasticity, tenant tier, turnover-cost math.
+3. **rent-collection-delinquency-manager** — A/R aging totals, bad-debt reserve sizing, class benchmark test, collection process check.
+4. **renewal-decision-analyst** — Retain-vs-replace economics and renewal pricing by unit type, using elasticity and turnover-cost math.
 5. **lease-up-concessions-analyst** — Absorption velocity, concession burn-off, stabilization reforecast.
 6. **capex-value-add-execution-tracker** — Capex execution, rent-premium realization, yield-on-cost, schedule variance.
 7. **noi-improvement-analyst** — NOI lever prioritization on Impact × Difficulty.
