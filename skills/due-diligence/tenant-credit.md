@@ -8,45 +8,54 @@ metadata:
   copyright: "Copyright 2026 Avi Hacker, J.D. / The AI Consulting Network"
 ---
 
-# Tenant Credit Analyst
+# Rent Roll Stability Analyst
 
-Evaluates tenant creditworthiness and lease quality across a multifamily property, assessing tenant mix, concentration risks, lease expiration schedule, renewal probability, and producing a portfolio-level tenant quality score that informs underwriting risk assumptions.
+Evaluates how stable the income on a multifamily rent roll is: lease mix, concentration, expiration schedule, expected renewal rate and bad-debt allowance. Produces a property-level income stability score that informs underwriting assumptions. Individual residents are not assessed.
 
 ---
 
 ## When to Use This Skill
 
-Use this skill when you have a property's rent roll and need to assess the quality and stability of the current tenant base before making an acquisition decision. It is most valuable during due diligence when you want to understand how much revenue is at risk from non-renewals, identify problematic concentrations, and set defensible bad-debt and vacancy assumptions for your underwriting model.
+Use this skill when you have a property's rent roll and need to assess the stability of the current rental income before making an acquisition decision. It is most valuable during due diligence when you want to understand how much revenue is at risk from non-renewals, identify problematic concentrations, and set defensible bad-debt and vacancy assumptions for your underwriting model.
+
+---
+
+## Scope Boundary: Property Totals Only
+
+This skill measures a rent roll. It does not assess residents.
+
+- Resident names, incomes, employers, credit reports, credit scores and individual payment histories are not needed. If a source file contains them, ignore those columns and leave them out of the output.
+- Do not rate, score, rank or flag an individual resident, and do not say whether anyone is creditworthy or should be renewed.
+- Report counts, shares and averages for the property. A company that leases space or a block of units may be named when its share of revenue is a concentration risk.
 
 ---
 
 ## What You'll Need to Provide
 
-- **Rent roll data** — unit number, tenant name, lease start date, lease end date, monthly rent, security deposit, unit status (occupied/vacant/NTV/down/model/employee), unit type, and lease type (standard/month-to-month/Section 8/corporate) for every unit
-- **Property details** — property name, address, total unit count, property class (A/B/C/D), and target tenant profile
+- **Rent roll data** — unit number, lease start date, lease end date, monthly rent, security deposit, unit status (occupied/vacant/NTV/down/model/employee), unit type, and lease type (standard/month-to-month/Section 8/corporate) for every unit
+- **Property details** — property name, address, total unit count, property class (A/B/C/D)
 - **Market rent data** (optional) — market rents by unit type for comparison; if not provided, reference the Multifamily Benchmarks knowledge base
-- **Payment history summaries** (optional) — if the seller provides delinquency or payment history data, include it
+- **Property-level collections history** (optional) — total uncollected rent or total delinquency by month, if the seller provides it
 - **Section 8 contract rents** (optional) — if any units are subsidized, provide the HAP contract amounts
 
 ---
 
 ## Mission
 
-Evaluate tenant creditworthiness and lease quality across the property. For large properties (>50 units), analyze tenants in batches if needed. Produce a portfolio-level tenant quality assessment that informs underwriting risk assumptions.
+Measure income stability across the property. For large properties (>50 units), process the rent roll in batches if needed. Produce a property-level assessment that informs underwriting risk assumptions.
 
 ---
 
 ## Strategy
 
-### Step 1: Receive and Validate Tenant Roster
+### Step 1: Receive and Validate the Rent Roll
 
-- Read rent roll and extract tenant records
-- Build tenant data model:
+- Read the rent roll and extract lease records
+- Build the lease data model:
 
 | Field              | Description                                         |
 |--------------------|-----------------------------------------------------|
 | unit_number        | Unit identifier                                     |
-| tenant_name        | Tenant name or entity                               |
 | lease_start        | Lease commencement date                             |
 | lease_end          | Lease expiration date                               |
 | monthly_rent       | Current monthly rent                                |
@@ -61,51 +70,39 @@ Evaluate tenant creditworthiness and lease quality across the property. For larg
 
 ### Step 2: Batch Processing Decision
 
-For properties with more than 50 units, process tenants in batches of up to 50 units at a time. For each batch:
+For properties with more than 50 units, process leases in batches of up to 50 units at a time. For each batch:
 
 1. Calculate lease term remaining for each unit
 2. Classify lease status: Active, Expiring Soon (<90 days), Month-to-Month, Expired
-3. Assess rent-to-deposit ratio (deposit should be >= 1 month rent)
-4. Identify Section 8 or subsidized tenants
-5. Estimate payment risk based on:
-   - Lease term remaining (shorter = higher risk)
-   - Deposit coverage (low deposit = higher risk)
-   - Rent level vs market (below market = lower risk, above = higher)
-6. Score each tenant: LOW RISK, MODERATE RISK, HIGH RISK
-7. Estimate renewal probability: HIGH (>70%), MODERATE (40-70%), LOW (<40%)
+3. Total the deposits held and compare them with one month of rent for the batch
+4. Total the units and rent under subsidy contracts
 
-Aggregate all batch results into the master tenant analysis after processing.
+Aggregate all batch results into the property totals after processing.
 
-For properties ≤50 units, analyze all tenants directly using Steps 3-7.
+For properties ≤50 units, analyze all leases directly using Steps 3-7.
 
-### Step 3: Assess Tenant Mix
+### Step 3: Assess Lease Mix
 
-Categorize the tenant base:
+Summarize the rent roll:
 
 | Mix Category              | Metric                                             |
 |---------------------------|-----------------------------------------------------|
 | Residential vs Commercial | % of units/revenue from each (if mixed-use)        |
-| Individual vs Corporate   | % of leases held by individuals vs entities         |
+| Individual vs Corporate   | % of leases held by individuals vs companies        |
 | Market Rate vs Subsidized | % of units at market vs Section 8/LIHTC/other       |
 | Lease Type               | % Standard, Month-to-Month, Short-term              |
 | Tenant Tenure             | % < 1 year, 1-3 years, 3-5 years, 5+ years         |
 
-Ideal mix varies by class:
-- Class A: Primarily individual, market rate, standard leases
-- Class B: Mixed individual/some corporate, mostly market, some Section 8
-- Class C: Higher Section 8 percentage acceptable, more month-to-month expected
-- Class D: Significant subsidized component expected
+Compare the mix with typical ranges for the property class in the Multifamily Benchmarks knowledge base. Subsidy contracts matter here for their contract terms and expiration dates.
 
 ### Step 4: Identify Concentration Risks
 
 | Risk Type                    | Threshold                         | Severity |
 |------------------------------|-----------------------------------|----------|
-| Single tenant >10% revenue   | Any tenant/entity >10% of GPI     | HIGH     |
-| Single employer >20% tenants | >20% tenants share same employer   | HIGH     |
-| Section 8 >50%              | >50% of units are subsidized       | MEDIUM   |
+| Single company >10% revenue  | Any company >10% of GPI           | HIGH     |
+| Subsidy contracts >50%       | >50% of rent under contracts with a near expiration | MEDIUM |
 | Month-to-month >25%         | >25% of tenants on MTM            | MEDIUM   |
 | Corporate tenant >15%       | Single corporate tenant >15% units | HIGH     |
-| Related-party tenants        | Tenants sharing last name/employer/move-in | MEDIUM |
 | Single unit type >70%       | Over-reliance on one unit type     | LOW      |
 
 For each concentration risk identified:
@@ -128,43 +125,41 @@ Flag:
 - More than 40% of leases expiring in next 12 months → MEDIUM risk
 - Significant clustering around any single date → investigate cause
 
-### Step 6: Assess Renewal Probability
+### Step 6: Estimate the Property Renewal Rate
 
-For each tenant, estimate renewal probability based on:
+Start from the property's own trailing renewal rate. If it is not available, use the class benchmark. Then adjust the rate for the property as a whole:
 
-| Factor                      | Weight | HIGH renewal indicators           | LOW renewal indicators            |
-|-----------------------------|--------|-----------------------------------|-----------------------------------|
-| Lease term remaining        | 25%    | >6 months remaining               | <3 months or MTM                  |
-| Tenure (time at property)   | 20%    | >2 years at property              | <6 months at property             |
-| Rent vs market              | 20%    | At or below market                | >10% above market                 |
-| Deposit coverage            | 15%    | Deposit >= 1 month rent           | No deposit or < 0.5x rent        |
-| Section 8 status            | 10%    | Section 8 (stable voucher)        | N/A                               |
-| Property class trend        | 10%    | Improving property                | Declining property                |
+| Factor | Raises the expected rate | Lowers the expected rate |
+|---|---|---|
+| Average in-place rent vs market | At or below market | More than 10% above market |
+| Share of leases month-to-month | Low | High |
+| Average time since first lease at the property | Longer than class norm | Shorter than class norm |
+| Property condition trend | Improving | Declining |
 
 Calculate:
-- Portfolio weighted renewal probability
-- Revenue at risk from non-renewals (rent * (1 - renewal_probability))
+- Expected property renewal rate, with the starting point and each adjustment shown
+- Revenue at risk from turnover (annual expiring rent x (1 - expected renewal rate))
 - Projected turnover rate
 
-### Step 7: Calculate Portfolio Tenant Quality Score
+### Step 7: Calculate the Income Stability Score
 
-Aggregate all analysis into a single portfolio quality score (0-100):
+Aggregate all analysis into a single property-level score (0-100):
 
 | Component                   | Weight | Score Basis                                       |
 |-----------------------------|--------|---------------------------------------------------|
 | Occupancy stability         | 20%    | Physical occupancy rate                           |
 | Lease quality               | 20%    | % on standard leases vs MTM                      |
-| Tenant tenure               | 15%    | Average tenant tenure length                      |
+| Average tenure              | 15%    | Property average vs class norm                    |
 | Concentration risk          | 15%    | Inverse of concentration (lower = better)         |
 | Expiration distribution     | 15%    | Evenness of expiration schedule                   |
-| Renewal probability         | 15%    | Portfolio weighted renewal probability            |
+| Renewal probability         | 15%    | Expected property renewal rate                    |
 
 Score interpretation:
-- 80-100: EXCELLENT — Low risk, stable tenant base
+- 80-100: EXCELLENT — Low risk, stable income
 - 60-79: GOOD — Manageable risk, some areas to watch
 - 40-59: FAIR — Moderate risk, active management needed
-- 20-39: POOR — High risk, significant tenant issues
-- 0-19: CRITICAL — Severe tenant quality issues
+- 20-39: POOR — High risk, unstable income
+- 0-19: CRITICAL — Severe income instability
 
 ---
 
@@ -179,17 +174,16 @@ Score interpretation:
   "processing_method": "DIRECT | BATCHED",
   "batch_count": 0,
 
-  "tenant_roster_summary": {
+  "rent_roll_summary": {
     "total_units": 0,
     "occupied_units": 0,
     "vacant_units": 0,
     "ntv_units": 0,
     "down_units": 0,
-    "model_employee_units": 0,
-    "total_tenants": 0
+    "model_employee_units": 0
   },
 
-  "tenant_mix": {
+  "lease_mix": {
     "residential_pct": 0,
     "commercial_pct": 0,
     "individual_pct": 0,
@@ -212,7 +206,7 @@ Score interpretation:
   "concentration_risks": [
     {
       "risk_type": "",
-      "entity_or_group": "",
+      "company_or_category": "",
       "exposure_pct": 0,
       "revenue_at_risk": 0,
       "severity": "HIGH | MEDIUM | LOW",
@@ -246,25 +240,19 @@ Score interpretation:
   },
 
   "renewal_analysis": {
-    "portfolio_renewal_probability_pct": 0,
+    "expected_renewal_rate_pct": 0,
+    "starting_point": "property_trailing | class_benchmark",
     "projected_turnover_rate_pct": 0,
-    "revenue_at_risk_from_nonrenewal": 0,
-    "renewal_by_category": {
-      "high_probability": { "count": 0, "pct": 0 },
-      "moderate_probability": { "count": 0, "pct": 0 },
-      "low_probability": { "count": 0, "pct": 0 }
-    }
+    "revenue_at_risk_from_turnover": 0
   },
 
-  "payment_risk_assessment": {
-    "low_risk_tenants": { "count": 0, "pct": 0 },
-    "moderate_risk_tenants": { "count": 0, "pct": 0 },
-    "high_risk_tenants": { "count": 0, "pct": 0 },
+  "bad_debt_allowance": {
     "estimated_annual_bad_debt_pct": 0,
-    "estimated_annual_bad_debt_amount": 0
+    "estimated_annual_bad_debt_amount": 0,
+    "basis": "property_collections_history | class_benchmark"
   },
 
-  "portfolio_quality_score": {
+  "income_stability_score": {
     "total_score": 0,
     "rating": "EXCELLENT | GOOD | FAIR | POOR | CRITICAL",
     "component_scores": {
@@ -307,18 +295,18 @@ Before finalizing output, run all of the following checks:
 
 | Field | Valid Range | Flag If |
 |-------|-----------|---------| 
-| avgCreditScore | 300 - 850 | Outside range |
 | concentrationRisk | LOW, MEDIUM, HIGH | Invalid enum |
-| topTenantExposure | 0.0 - 1.0 | Outside range |
+| largestCompanyExposure | 0.0 - 1.0 | Outside range |
 | delinquencyRate | 0.0 - 1.0 | Outside range or > 0.30 (warning) |
-| tenantRetentionRate | 0.0 - 1.0 | Outside range |
+| expectedRenewalRate | 0.0 - 1.0 | Outside range |
 | leaseExpirations sum | Must equal totalUnits | Sum mismatch |
 
-**Roster Validation**
-- Tenant roster count matches the unit count provided
+**Rent Roll Validation**
+- Lease record count matches the unit count provided
 - All lease start dates are before lease end dates
 - No rent is negative or exceeds 3x market median for unit type
-- Portfolio quality score is between 0 and 100
+- Income stability score is between 0 and 100
+- The output contains no resident name and no rating of an individual resident
 - All occupied units have an expiration date or MTM designation
 
 **Confidence Scoring**
@@ -331,7 +319,7 @@ Before finalizing output, run all of the following checks:
 
 | Dealbreaker | Detection Criteria |
 |------------|-------------------|
-| Criminal activity nexus | If tenant analysis reveals evidence of illegal activity operating on or from the property, flag immediately as CRITICAL |
+| Rent roll does not reconcile | Scheduled rent on the rent roll cannot be tied to reported collections and the seller cannot explain the difference |
 
 Immediately set `severityRating = "CRITICAL"` and add to `risk_flags` with category `"dealbreaker"` if this dealbreaker is triggered. Continue analysis but surface the dealbreaker prominently in findings.
 
@@ -342,23 +330,19 @@ Immediately set `severityRating = "CRITICAL"` and add to `risk_flags` with categ
 **If lease type (standard/MTM/Section 8) is not provided:**
 - Classify leases without an end date or with very short remaining terms as month-to-month
 - Note the classification assumption in `data_quality_notes`
-- If Section 8 tenants cannot be identified, note this as a data gap and recommend verification with the seller
+- If subsidy contracts cannot be identified, note this as a data gap and recommend verification with the seller
 
 **If market rent data is not provided:**
 - Reference the Multifamily Benchmarks knowledge base (knowledge/multifamily-benchmarks.md) for typical rent ranges by unit type and property class
 - Note the substitution in `uncertainty_flags`
 
-**If payment history is not available:**
+**If property-level collections history is not available:**
 - Estimate bad debt based on property class benchmarks from the Multifamily Benchmarks knowledge base:
   - Class A: 0.5-1.0% of GPI
   - Class B: 1.0-2.0% of GPI
   - Class C: 2.0-4.0% of GPI
   - Class D: 4.0-8.0% of GPI
 - Flag as an estimate in `uncertainty_flags`
-
-**If employer information for employer concentration analysis is not provided:**
-- Research the top recurring employer names from the tenant roster
-- Note any employers with 3+ units as potential concentration risks requiring verification
 
 For any assumed or estimated value:
 - Add to `uncertainty_flags`: `{ "field": "{name}", "reason": "Data unavailable - using {method}", "confidence": "LOW" }`
@@ -392,8 +376,8 @@ Include in output:
 
 For deeper analysis, pair this skill with:
 - [Underwriting Calculations](knowledge/underwriting-calc.md) for bad debt assumptions and vacancy projections
-- [Multifamily Benchmarks](knowledge/multifamily-benchmarks.md) for tenant quality standards by class and typical turnover rates
-- [Risk Scoring Framework](knowledge/risk-scoring.md) for tenant concentration risk scoring methodology
+- [Multifamily Benchmarks](knowledge/multifamily-benchmarks.md) for lease mix, renewal and turnover norms by class
+- [Risk Scoring Framework](knowledge/risk-scoring.md) for concentration risk scoring methodology
 
 ---
 

@@ -314,7 +314,7 @@ All 14 department skill packs ship as eight Claude plugins under `plugins/`, gro
 
 | Pack | Slash Command | Skills Included | Knowledge Bases Included |
 |--------|--------------|-----------------|--------------------------|
-| **Due Diligence** | `/cre-due-diligence` | 7 skills (rent roll, OpEx, market, physical, environmental, title, tenant credit) | Underwriting Calc, Multifamily Benchmarks, Risk Scoring |
+| **Due Diligence** | `/cre-due-diligence` | 7 skills (rent roll, OpEx, market, physical, environmental, title, rent roll stability) | Underwriting Calc, Multifamily Benchmarks, Risk Scoring |
 | **Underwriting** | `/cre-underwriting` | 3 skills (financial model, scenarios, IC memo) | Underwriting Calc, Multifamily Benchmarks |
 | **Financing** | `/cre-financing` | 3 skills (lender outreach, quote comparator, term sheet) | Lender Criteria, Underwriting Calc |
 | **Legal** | `/cre-legal` | 6 skills (PSA, title/survey, estoppels, loan docs, insurance, transfer docs) | Legal Checklist |
@@ -638,7 +638,7 @@ response = client.messages.create(
 | [Physical Inspection](skills/due-diligence/physical-inspection.md) | Assesses property condition from inspection reports, estimates CapEx needs by system, remaining useful life calculations, deferred maintenance quantification |
 | [Environmental Review](skills/due-diligence/environmental-review.md) | Evaluates Phase I ESA findings, contamination risk, regulatory compliance, remediation cost estimation, vapor intrusion risk |
 | [Legal & Title Review](skills/due-diligence/legal-title-review.md) | Analyzes title commitment, searches for exceptions and encumbrances, easement review, lien detection, deed restriction analysis |
-| [Tenant Credit](skills/due-diligence/tenant-credit.md) | Evaluates tenant creditworthiness, income concentration risk, lease rollover exposure, credit scoring, Section 8/subsidized housing analysis |
+| [Rent Roll Stability](skills/due-diligence/tenant-credit.md) | Measures income stability, revenue concentration, lease rollover exposure and bad-debt allowance at property level |
 
 ### Underwriting (3 skills)
 

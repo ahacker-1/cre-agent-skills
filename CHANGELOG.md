@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `renewal-decision-analyst`: one renewal price per unit type and expiration month, applied to every lease in the group. Keeps the Retain-vs-Replace formulas, elasticity bands and seasonal modifiers. Removes tenant tiers and per-lease renew / turn calls. `renewal-economics.md` Section 4 is now lease grouping.
 - Lender skills and knowledge bases: property and loan analysis only. Guaranty form and enforceability are read from the documents; support for a guaranty is cited from the institution's own written conclusion and never computed.
 
+- Acquisitions (version 1.8.5): `tenant-credit` is now Rent Roll Stability. It measures income stability, concentration, rollover and bad debt for the property, and no longer rates individual residents, uses credit scores or employers, or flags shared last names. Output keys changed: `portfolio_quality_score` is `income_stability_score`, `payment_risk_assessment` is `bad_debt_allowance`, `tenant_mix` is `lease_mix`.
+
 ### Removed
 
 - `sponsor-and-guarantor-analyst` from the Lender and Credit plugin, which now ships 7 skills. The standalone file stays in `skills/lender-credit/`. Both validators list it as root-only and fail if it returns to a plugin.

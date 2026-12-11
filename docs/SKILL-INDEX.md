@@ -14,7 +14,7 @@ Find the right skill for your task. Each entry shows what the skill does, what i
 | [Physical Inspection](../skills/due-diligence/physical-inspection.md) | Assess property condition and CapEx needs | Inspection report or property age/condition details | Multifamily Benchmarks |
 | [Environmental Review](../skills/due-diligence/environmental-review.md) | Evaluate environmental risk | Phase I ESA report or property history | Risk Scoring Framework |
 | [Legal & Title Review](../skills/due-diligence/legal-title-review.md) | Analyze title and encumbrances | Title commitment, survey, deed restrictions | Legal Checklist |
-| [Tenant Credit](../skills/due-diligence/tenant-credit.md) | Assess tenant creditworthiness and rollover risk | Rent roll with lease terms, tenant details | Risk Scoring Framework |
+| [Rent Roll Stability](../skills/due-diligence/tenant-credit.md) | Measure income stability, concentration and rollover risk | Rent roll with lease terms | Risk Scoring Framework |
 
 ## Underwriting
 
