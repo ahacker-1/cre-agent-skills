@@ -57,7 +57,7 @@ Read the HVCRE 15% test and cash equity at risk separately. Land contributed at 
 
 - Size the interest reserve to fund interest through anticipated completion and lease-up, sale, or occupancy, using stressed assumptions for rate changes, draw timing, and absorption duration. The OCC handbook is explicit that "the presence of an interest reserve may not accurately reflect a borrower's ability to pay." A funded reserve is not coverage.
 - If the borrower intends to pay interest from its own funds, confirm the lender could still fund it within its LTC and LTV limits if the borrower stops. During lease-up, apply project cash flow to interest first; once cash flow covers interest, reserve draws should stop. Interest reserves are generally inappropriate for stabilized properties or speculative raw land.
-- Refunding or repacking a depleted reserve with new loan proceeds is a credit-deterioration signal, not a routine budget amendment; supporting it appropriately calls for a new appraisal or evaluation and a fresh feasibility review, and FDIC examiners also test guarantor capacity at that point.
+- Refunding or repacking a depleted reserve with new loan proceeds is a credit-deterioration signal, not a routine budget amendment; supporting it appropriately calls for a new appraisal or evaluation and a fresh feasibility review.
 - A carry reserve or carry guaranty for operating expenses, taxes, and insurance during lease-up is separate from the interest reserve. Confirm which the term sheet actually provides.
 
 ---
@@ -72,7 +72,7 @@ Read the HVCRE 15% test and cash equity at risk separately. Land contributed at 
 | Non-recourse carve-out | Fraud, misrepresentation, voluntary or collusive bankruptcy, unapproved liens, waste, prohibited transfers, diversion of funds; some carve-outs trigger full recourse | Effectively performed on repayment; certain acts survive |
 | Environmental indemnity | Environmental conditions and claims | Often a sunset one to three years after repayment or transfer, subject to a clean report and no outstanding claim |
 
-Recourse posture is negotiated, not fixed by rule, but the pattern is consistent: banks generally require sponsor guaranties on construction debt, and non-recourse execution is typically available only at lower leverage and higher pricing. Burn-off levels and percentages are deal-specific; the structures and triggers above are supportable, the numbers are not. The OCC handbook expects the bank to monitor and assess burn-off conditions before releasing a guarantor and to verify guarantor liquidity. Track the tests; an unexercised burn-off leaves the guaranty in place.
+Recourse posture is negotiated, not fixed by rule, but the pattern is consistent: banks generally require sponsor guaranties on construction debt, and non-recourse execution is typically available only at lower leverage and higher pricing. Burn-off levels and percentages are deal-specific; the structures and triggers above are supportable, the numbers are not. The OCC handbook expects the bank to monitor and assess burn-off conditions before releasing a guarantor. Track the tests; an unexercised burn-off leaves the guaranty in place.
 
 ---
 

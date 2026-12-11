@@ -20,6 +20,15 @@ Use this skill when a development deal has to go in front of an investment commi
 
 ---
 
+## Scope Boundary: Property, Loan and Documents Only
+
+This skill works on the property, the loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, net worth, liquidity, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies as a borrower or guarantor. The lender makes that decision in its own process; record only whether the lender has confirmed it in writing.
+
+---
+
 ## What You'll Need to Provide
 
 - Project identity: address, product type, unit or bay count, gross and net rentable area, parking, phasing
@@ -29,7 +38,7 @@ Use this skill when a development deal has to go in front of an investment commi
 - Debt: term sheet or commitment, sizing tests, guaranties, reserves, extension and take-out terms
 - Contract and schedule: delivery method, contract form, GMP or contract sum, contingency, allowances, liquidated damages, milestone dates, float, long-lead items
 - Lease-up plan: absorption curve, concessions, competitive deliveries, pre-leases or build-to-suit commitments
-- Sponsor and partner facts: comparable deliveries, guarantor liquidity and net worth, JV governance and promote
+- Sponsor and partner facts: comparable deliveries, the lender's written position on the guaranties, JV governance and promote
 - Third-party reports: appraisal, market study, cost review, Phase I, geotechnical, survey, title
 - Business question: approve, approve with conditions, defer for diligence, or decline
 
@@ -63,7 +72,7 @@ The thesis is three to five sentences: what is being built, for whom, why here, 
 
 Cover these in order. The sequence follows the narrative structure HUD publishes for new construction applications, one of the few non-anonymous published models of a development decision narrative (HUD MAP Guide, Handbook 4430.G, March 2021, Appendix 4):
 
-1. **Sponsor, general contractor, and partners**: comparable completed deliveries, guarantor liquidity and net worth, and JV governance, including who controls budget increases, scope changes, and capital calls.
+1. **Sponsor, general contractor, and partners**: comparable completed deliveries, guaranty coverage in dollars with the lender's written position, and JV governance, including who controls budget increases, scope changes, and capital calls.
 2. **Site and entitlement**: approval pathway, approvals in hand versus outstanding, conditions of approval priced into hard cost, appeal and referendum windows, offsite obligations, will-serve status, environmental and geotechnical findings. Use [Entitlement and Site Risk](knowledge/entitlement-and-site-risk.md); never treat a rezoning or PUD as by-right.
 3. **Budget and yield on cost**: untrended yield first, trended second with the growth assumption disclosed, spread against a dated submarket cap rate comparable, margin, and residual land value against the contracted land price.
 4. **Capital stack and construction loan**: which sizing test binds, contributed capital and how much is new cash, interest and carry reserves, guaranty burn-off tests, extension conditions, and take-out posture. Test take-out validity, including the take-out lender's capacity, marketability without a take-out, and whether the agreement extends automatically for delays beyond the builder's control (FDIC module). Use [Construction Lending Criteria](knowledge/construction-lending-criteria.md).
@@ -183,7 +192,7 @@ HIGH | MEDIUM | LOW
 - Contributed land at appreciated value carries the equity test while little new cash is at risk, or the interest reserve was sized to a schedule the project has already missed
 - Open allowances, an unset GMP, or a design stage well behind the pricing the budget claims, or delivery landing in the same quarter as competing supply the absorption curve ignores
 - Take-out treated as certain when it is standby, conditioned on rents not yet achieved, or dependent on a lender whose capacity was never tested
-- Guarantor liquidity and net worth asserted without statements, one guarantor supporting several projects with no aggregate exposure shown, or JV governance that leaves budget increases, scope changes, and capital calls undefined
+- Guaranties credited without the lender's written position, or JV governance that leaves budget increases, scope changes, and capital calls undefined
 - Conditions with no owner, no date, or no test, which is a recommendation dressed as a decision
 
 ---
@@ -193,7 +202,7 @@ HIGH | MEDIUM | LOW
 - If the appraisal provides only one value basis, say which one and label the return set incomplete rather than deriving the others; if no market study exists, do not build an absorption curve from national data, state that absorption is unsupported, and run the return at a materially slower lease-up
 - If the cost estimate is below design development, label the output a screening memo, carry contingency at the top of the design-stage range, and claim no precision the estimate cannot support
 - If debt is indicative rather than committed, size it under the quoted terms and under a stressed alternative, and list the term sheet as an open item
-- If guarantor financials are missing, do not credit the guaranty in the risk scoring; if the contract is unexecuted or the GMP unset, treat contract certainty as HIGH risk regardless of the budget number, and if the entitlement outcome is genuinely uncertain, show approved-case and denied-case programs side by side with the sunk pursuit cost rather than assigning an invented probability
+- If the lender has not confirmed the guaranties in writing, do not credit the guaranty in the risk scoring; if the contract is unexecuted or the GMP unset, treat contract certainty as HIGH risk regardless of the budget number, and if the entitlement outcome is genuinely uncertain, show approved-case and denied-case programs side by side with the sunk pursuit cost rather than assigning an invented probability
 - Never substitute a percentage rule of thumb for a missing line; show it unpriced and quantify what it would take to break the deal
 
 ---
@@ -202,9 +211,9 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Entitlements in hand with appeal periods run, an executed GMP or hard bid at design development or later, a committed debt term sheet, an appraisal with all three value bases, dated submarket study and cap rate comparables, and guarantor financials in file |
+| HIGH | Entitlements in hand with appeal periods run, an executed GMP or hard bid at design development or later, a committed debt term sheet, an appraisal with all three value bases, dated submarket study and cap rate comparables, and the lender's written position on the guaranties in file |
 | MEDIUM | Core approvals obtained or clearly probable, a cost consultant estimate short of a GMP, indicative debt terms, an appraisal missing one value basis, or a market study older than six months |
-| LOW | Entitlement outcome unresolved, sponsor-supplied budget with percentage-based soft costs, no committed debt, no third-party appraisal or market study, or missing guarantor financials; treat all returns as directional and the recommendation as provisional |
+| LOW | Entitlement outcome unresolved, sponsor-supplied budget with percentage-based soft costs, no committed debt, no third-party appraisal or market study, or guaranties the lender has not confirmed; treat all returns as directional and the recommendation as provisional |
 
 ---
 

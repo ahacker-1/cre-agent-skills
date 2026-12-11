@@ -43,7 +43,7 @@ If the user says "$ARGUMENTS", use that to determine which skill to load.
 
 **Quote Comparator** — Normalizes: all-in rate, effective rate (with fees), total cost of capital over hold period, monthly/annual debt service, DSCR, cash-on-cash. Scores: Rate (30%), Leverage (20%), Flexibility (15%), Execution (15%), Prepayment (10%), Timeline (10%). Outputs: comparison matrix, top 3 recommendations, risk assessment.
 
-**Term Sheet Builder** — Assembles: complete term sheet with loan amount, rate, term, amortization, IO period, prepayment, reserves, recourse, guarantor requirements, closing costs, conditions precedent. Identifies: negotiation leverage points, non-standard terms, rate lock scenarios.
+**Term Sheet Builder** — Assembles: complete term sheet with loan amount, rate, term, amortization, IO period, prepayment, reserves, recourse, guaranty terms, closing costs, conditions precedent. Identifies: negotiation leverage points, non-standard terms, rate lock scenarios.
 
 ---
 
