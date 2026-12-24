@@ -50,7 +50,7 @@ The QAR Writer is a **meta-synthesizer**: its canonical inputs are the Structure
 - Current rent roll (point-in-time end of quarter) — for occupancy and rent snapshot
 - T-12 and T-3 NOI (computed from actuals; T-12 always, T-3 only when diagnostic per pack convention)
 - Debt schedule — balance, rate, maturity, DSCR, LTV/LTC, debt yield (point-in-time)
-- Capital-account activity — capital calls, distributions, pref accrual, promote status, tier reconciliation (per ILPA Quarterly Reporting Standards)
+- Capital-account activity — capital calls, distributions, pref accrual, promote status, tier reconciliation (per ILPA Reporting Template v2.0 (2025), a reference layout, not a requirement, for real estate)
 - Submarket data — new supply, competing lease-up, rent trends, local economic indicators (1/2 to 1 page of Market Update only)
 - ESG / DEI / resident-retention updates if available (quarterly narrative + YoY trend per `knowledge/asset-management-reporting-standards.md` §ESG/DEI)
 - Operator storm-cost add-back policy (independent of variance One-Time classification per R2 resolution)
@@ -202,12 +202,12 @@ Commentary/table mix: 95% narrative / 5% table.
 
 ### Step 11: Draft Section 9 — Financial Position
 
-One page, tabular. Per ILPA Quarterly Reporting Standards.
+One page, tabular. Per ILPA Reporting Template v2.0 (2025), a reference layout, not a requirement, for real estate.
 
 - **Debt summary:** balance, rate (fixed/floating + spread), maturity date, DSCR (point-in-time + TTM), LTV, LTC, debt yield
 - **Cash position** — operating cash, reserves balance (replacement reserve, tax escrow, insurance escrow)
-- **Capital-call activity in the quarter** — date, amount, purpose (per ILPA standardized capital-call notice template)
-- **Distributions in the quarter** — date, amount, source (per ILPA standardized distribution notice template)
+- **Capital-call activity in the quarter** — date, amount, purpose (per ILPA capital call and distribution template layout)
+- **Distributions in the quarter** — date, amount, source (per ILPA capital call and distribution template layout)
 - **Waterfall transparency** — pref accrual balance (per tranche if multiple), catch-up status, promote status, clawback exposure (footnote if applicable), tier-by-tier distribution reconciliation
 - **Since-inception** — paid-in capital, DPI, RVPI, TVPI, Net IRR, Gross IRR (per ANREV/INREV/NCREIF global definition)
 
@@ -412,10 +412,10 @@ Apply the §Quality Checks list below and run the R9 reviewer-checklist discipli
 | Equity multiple to date | |
 
 **Capital-call activity this quarter:**
-- {date, amount, purpose} — per ILPA standardized notice template
+- {date, amount, purpose} — per the ILPA capital call and distribution template layout
 
 **Distributions this quarter:**
-- {date, amount, source} — per ILPA standardized notice template
+- {date, amount, source} — per the ILPA capital call and distribution template layout
 
 **Waterfall transparency:**
 - Pref accrual: ${} ({% of LP capital})
@@ -470,7 +470,7 @@ HIGH | MEDIUM | LOW
 - **Every material variance in the variance table has a classification label, a 3–8 word plain-English driver, and narrative commentary in the REIT pattern (topic → driver → quantification $ and % → classification → forward-look).**
 - **Normalized NOI bridge present when any One-Time variance exists** in the variance package — strips One-Time items from the reported NOI figure. Storm-cost add-back policy stated; classification as One-Time is independent of the operator's FFO/NOI add-back policy per R2 resolution.
 - **Upstream red_flags surfaced to §8 Risks & Watch Items.** Every HIGH-severity red flag from any of the 8 consumed skill outputs appears in §8 (or is explicitly reclassified as sub-materiality with justification). MEDIUM red flags appear in §8 when they would materially affect the LP's view of the forward quarter.
-- **Capital-call and distribution activity uses ILPA standardized notice formats** (date, amount, purpose / source) per ILPA Quarterly Reporting Standards — even when the narrative is custom.
+- **Capital-call and distribution activity follows the ILPA capital call and distribution template layout where the LP asks for it** (date, amount, purpose / source) per ILPA Reporting Template v2.0 (2025), a reference layout, not a requirement, for real estate — even when the narrative is custom.
 - **ESG / DEI / resident-retention disclosure present** at quarterly narrative level (full metric refresh reserved for Q4 / annual per R9) — omission entirely is out of step with 2026 institutional norms per ILPA Diversity in Action and PRI Real Estate Module.
 
 ---

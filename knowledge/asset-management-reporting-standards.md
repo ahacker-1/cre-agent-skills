@@ -52,7 +52,7 @@ Every institutional multifamily QAR follows a conventional 10-section structure 
 | Value-add / in-business-plan | 15–20 pages | <12 pp = under-disclosure on CapEx and ramp detail | >25 pp = over-disclosure, usually in an underperforming quarter |
 | Lease-up / development | 15–20 pages | <12 pp = under-disclosure | >25 pp = over-disclosure |
 
-These norms are not prescribed by ILPA or NCREIF but are the observable convention across sophisticated GP templates and align with ILPA Quarterly Reporting Standards' emphasis on "clarity and conciseness."
+These norms are not prescribed by ILPA or NCREIF but are the observable convention across sophisticated GP templates and align with ILPA Reporting Template v2.0's emphasis on "clarity and conciseness."
 
 ### Commentary-to-Table Ratio (R9)
 
@@ -106,7 +106,7 @@ The KPIs below are the **mandatory floor** for an institutional multifamily QAR 
 
 ### Supplementary Fund / LP-Level KPIs
 
-Not property-specific, but often consolidated in a multi-asset QAR or reported separately per ILPA Quarterly Reporting Standards (R9):
+Not property-specific, but often consolidated in a multi-asset QAR or reported separately per ILPA Reporting Template v2.0 (R9):
 
 - **Net IRR, Gross IRR** — since-inception
 - **TVPI (Total Value to Paid-In)** — ANREV/INREV/NCREIF global definition
@@ -219,22 +219,22 @@ Long variance narrative is acceptable **when** there is genuinely more to explai
 
 ## Capital Call / Distribution Reporting
 
-Per ILPA Quarterly Reporting Standards (R9), every QAR must include — at the fund or JV level — a capital-account activity section containing:
+Per ILPA Reporting Template v2.0 (R9), every QAR must include — at the fund or JV level — a capital-account activity section containing:
 
 | Field | Cadence | Source Template |
 |---|---|---|
 | Capital commitment (total and per LP) | As-of end of quarter | ILPA Reporting Template |
 | Uncalled capital (remaining commitment) | As-of end of quarter | ILPA Reporting Template |
-| Capital calls in the quarter | Quarter activity | ILPA standardized capital-call notice template |
-| Distributions in the quarter | Quarter activity | ILPA standardized distribution notice template |
+| Capital calls in the quarter | Quarter activity | ILPA capital call and distribution template layout |
+| Distributions in the quarter | Quarter activity | ILPA capital call and distribution template layout |
 | Running paid-in capital, DPI, RVPI, TVPI | Since-inception cumulative | ILPA Reporting Template |
-| Cumulative IRR (net and gross) | Since-inception | ANREV/INREV/NCREIF global definition |
+| Cumulative IRR (net and gross) | Since-inception | NCREIF PREA Reporting Standards (2025) require stating whether the since-inception IRR is gross or net |
 
 **Each capital call entry must include:** date, amount, purpose (CapEx call, operating shortfall, acquisition-closing call, follow-on).
 
 **Each distribution entry must include:** date, amount, source (operating distribution, refinance proceeds, disposition proceeds, promote distribution).
 
-**ILPA template usage rule (R9).** The writer should use ILPA's standardized capital-call and distribution notice templates verbatim where possible. LPs consolidate multiple GP notices, and divergent formats create reconciliation burden. ILPA's position: the GP narrative may be custom, the capital-account data must be standardized.
+**ILPA template usage rule (R9).** ILPA's Capital Call and Distribution Template v2.0 (September 2025) supplements the manager's own notice and is built for closed-end funds, so for a real estate JV or fund it is a reference layout, not a requirement. When an LP asks for ILPA formats, map the capital-account data to the template fields and keep the narrative custom. LPs consolidate notices from many GPs, so a consistent field order reduces reconciliation work.
 
 ---
 
@@ -250,7 +250,7 @@ Institutional LPs now expect quarterly transparency on the promote waterfall, no
 | **Clawback exposure** | If fund documents include a clawback, flag any scenario where realized-to-date promote could be subject to clawback on liquidation. | Narrative footnote — only when applicable |
 | **Tier-by-tier distribution reconciliation** | When a distribution is made, show which waterfall tier it settled against (return of capital, pref, catch-up, promote). | Table — one row per distribution |
 
-**Tier reconciliation convention (R9).** ILPA's template treats tier reconciliation as best-practice. Not universally required, but the standard sophisticated-LP ask. Omission triggers LP follow-up requests and erodes re-up probability.
+**Tier reconciliation convention (R9).** Many institutional LPs ask for it. Whether ILPA's template requires tier reconciliation was not verified, so do not cite ILPA for it. Omission tends to trigger LP follow-up requests.
 
 ---
 

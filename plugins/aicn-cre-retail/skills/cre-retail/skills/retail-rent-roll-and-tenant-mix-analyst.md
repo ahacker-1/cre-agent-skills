@@ -41,7 +41,7 @@ Produce a rent roll that reconciles to GLA, states which occupancy definition ev
 
 ### Step 1: Reconcile the Rent Roll to GLA
 
-- Sum leased plus vacant GLA and tie to the site plan or survey total. Under ANSI/BOMA Z65.5-2020 (ANSI-approved February 11, 2021), GLA is measured to the outside face of walls bordering the unit and to the centerline of shared walls, and the standard accepts a 2% variance between measurements taken by different parties. Treat a gap inside 2% as measurement noise; anything larger needs a source document, not a plug row.
+- Sum leased plus vacant GLA and tie to the site plan or survey total. Under ANSI/BOMA Z65.5 (BOMA lists the 2025 edition as current; the measurement rules and 2% figure here were read from the 2020 edition, so check them against the edition your lease names), GLA is measured to the outside face of walls bordering the unit and to the centerline of shared walls, and the standard accepts a 2% variance between measurements taken by different parties. Treat a gap inside 2% as measurement noise; anything larger needs a source document, not a plug row.
 - Pull non-GLA revenue rows into a separate schedule: storage, kiosk, cart, cell tower, billboard, ATM, parking, and license or specialty leasing agreements. They produce rent without occupying leasable area and will inflate occupancy and deflate ABR PSF if left in.
 - Flag ground-leased pads separately: the tenant owns the building, the square footage field may be land or building or blank, the residual is land, and these must never be blended into shop ABR PSF. State the collateral boundary at the same time - which anchors, pads, and parcels are owned, ground leased, excluded from the loan, or shadow (a traffic-driving box on an adjacent parcel that is not on the rent roll and not controlled).
 - Reconcile rent roll base rent to the trailing 12-month operating statement and to the aged receivables report; a static rent roll cannot show late payment history, landlord-funded rent, or deferral agreements.
@@ -113,7 +113,7 @@ Hand off rather than resolving here. Trade area, competitive supply, and shadow 
 ## Tenant Mix Verdict: HEALTHY | STABLE WITH WATCH ITEMS | WEAK | IMPAIRED
 
 ### GLA Reconciliation
-Rent roll GLA ____ | Site plan / survey GLA ____ | Variance ____ SF / ____% (2% tolerance per ANSI/BOMA Z65.5-2020) | Non-GLA rows excluded ____
+Rent roll GLA ____ | Site plan / survey GLA ____ | Variance ____ SF / ____% (2% tolerance per the 2020 edition of ANSI/BOMA Z65.5; confirm in the edition the lease names) | Non-GLA rows excluded ____
 
 ### Space Mix
 | Band | Leases | GLA | % GLA | ABR | % ABR | ABR PSF |

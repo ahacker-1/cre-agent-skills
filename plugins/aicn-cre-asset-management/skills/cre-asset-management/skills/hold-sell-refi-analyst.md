@@ -129,7 +129,7 @@ For each of Hold, Refi+Hold, Sell-at-Current, Sell-at-Stabilization:
 - Assemble the full inception-to-terminal XIRR series (actual historical cash flows + projected forward cash flows + terminal proceed).
 - Solve XIRR = projected IRR (inception to terminal).
 - Compute projected Equity Multiple = total dollars distributed to LP / total equity contributed.
-- Compute projected nominal cash return to LP = total distributions (pre-tax, pre-waterfall).
+- Compute projected nominal cash return to LP = total cash distributed to the LP after the waterfall (the LP's share, after any promote), pre-tax. If the waterfall is not available, label the figure as project-level, before promote, and not an LP return.
 - Compute DSCR_post-refi for Refi+Hold.
 - Compute net proceeds at disposition for sell scenarios (gross price − commission − closing − prepay − estimated taxes if not 1031'd).
 
@@ -147,8 +147,8 @@ Report the IRR-swing magnitude — a 100 bps exit-cap swing typically moves IRR 
 ### Step 8 — LP vs. GP Alignment Check
 
 - Rank the four scenarios by LP IRR. Rank the four scenarios by LP Equity Multiple. If rankings disagree, flag it explicitly — the disagreement is a direct measure of GP-favorable-but-LP-suboptimal timing.
-- Check: is IRR-sell-today within 50-100 bps of a promote-tier hurdle? Test whether small exit-cap or timing changes push across the hurdle. If yes, disclose the structural incentive.
-- Compute Equity Multiple spread between top-IRR and top-EM scenarios. Spread > 0.15x is a material misalignment signal.
+- Check: is IRR-sell-today within 50-100 bps of a promote-tier hurdle? Measure it the way the agreement defines the hurdle (normally the LP's own IRR on its contributions and distributions up to that tier), not on the project IRR. The 50-100 bps window is an unsourced rule of thumb; widen or narrow it to the deal. Test whether small exit-cap or timing changes push across the hurdle. If yes, disclose the structural incentive.
+- Compute Equity Multiple spread between top-IRR and top-EM scenarios. Spread > 0.15x is a material misalignment signal (an unsourced rule of thumb; state the threshold you used).
 
 ### Step 9 — Recommendation and Rationale
 

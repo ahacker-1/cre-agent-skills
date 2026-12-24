@@ -43,7 +43,7 @@ Evaluate:
 - Minimum multiple
 - Redemption date
 - Waterfall priority
-- Catch-up and participation rights
+- Catch-up (any right to receive missed accrued preferred return before common distributions resume, not the JV promote catch-up defined in `jv-waterfall-mechanics-and-promote-structures.md`) and participation (sharing in upside beyond the stated return); terms vary, so read the document
 - Conversion rights
 - Dilution triggers
 - Major-decision consent rights

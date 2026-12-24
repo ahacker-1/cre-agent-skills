@@ -11,7 +11,7 @@
 
 - Geography: United States. Foreign square footage and rent disclosed by the same issuers (Realty Income U.K. and Europe) is excluded from every figure cited below.
 - Deal type: acquisition, refinancing, and asset review of income-producing U.S. retail. Ground-up development lease-up is out of scope.
-- Measurement: U.S. retail is leased on Gross Leasable Area (GLA), not on a grossed-up rentable area with a load factor. The ANSI/BOMA Z65.5-2020 Retail Standard is the U.S. reference where a measurement standard is named in the lease.
+- Measurement: U.S. retail is leased on Gross Leasable Area (GLA), not on a grossed-up rentable area with a load factor. ANSI/BOMA Z65.5 is the U.S. reference (BOMA's standards page lists the 2025 edition as current as of 2026-12-24; the sources below describe the 2020 edition) where a measurement standard is named in the lease.
 - Legal: percentage rent, exclusive, co-tenancy, radius, and go-dark language is read by counsel. This research supports economic issue spotting only, not legal interpretation.
 - Reporting: REIT portfolio statistics are non-GAAP operating statistics disclosed under issuer-specific definitions. They are reference points for a diversified national portfolio, not targets for a single asset.
 
@@ -37,7 +37,7 @@
 
 ### Measurement and reconciliation
 
-- U.S. retail leases on GLA. Under ANSI/BOMA Z65.5-2020, approved by ANSI on February 11, 2021, GLA is measured to the outside face of walls bordering the retail unit and to the centerline of walls shared with adjoining units, and the standard deliberately avoids grossing up GLA with a load factor for base rent. Exterior space for a single tenant's exclusive use that is part of the retail experience, such as a dining patio, must be shown separately but is still included in GLA.
+- U.S. retail leases on GLA. Under the 2020 edition of ANSI/BOMA Z65.5, approved by ANSI on February 11, 2021, GLA is measured to the outside face of walls bordering the retail unit and to the centerline of walls shared with adjoining units, and the standard deliberately avoids grossing up GLA with a load factor for base rent. Exterior space for a single tenant's exclusive use that is part of the retail experience, such as a dining patio, must be shown separately but is still included in GLA.
 - The same standard accepts a 2% variance between measurements taken by different parties, so a small rent roll versus site plan difference is a measurement issue, not automatically an error.
 - The CREFC Investor Reporting Package defines Current Net Rentable Square Feet as the property's net rentable area as of the determination date and expects it to be populated for retail. Its Property File carries the five largest tenants by square feet, their square footage, and their lease expiration dates, each drawn from the most recent annual lease rollover review.
 
@@ -124,7 +124,7 @@ Case-by-case only, not defaults:
 
 ## Edge Cases and Red Flags
 
-- The rent roll does not reconcile to the site plan or to the survey. Under ANSI/BOMA Z65.5-2020 a 2% variance between measurements by different parties is acceptable; a larger gap needs a source document, not a plug row.
+- The rent roll does not reconcile to the site plan or to the survey. Under the 2020 edition of ANSI/BOMA Z65.5 a 2% variance between measurements by different parties is acceptable; a larger gap needs a source document, not a plug row.
 - Non-GLA revenue rows carried inside the GLA total. Storage, kiosk, cart, cell tower, billboard, parking, ATM, and license agreements produce rent without occupying leasable area and will inflate occupancy and deflate ABR PSF if they are not pulled out.
 - Ground-leased pads. The tenant owns the building, the rent roll square footage may be land area or building area or blank, and the residual is land. These must never be blended into shop ABR PSF.
 - Shadow anchors. A traffic-driving box on an adjacent parcel that is not on the rent roll and not controlled by the owner supports the trade area but cannot be underwritten as controlled tenancy. Confirm ownership and any REA/OEA obligations rather than reading the site plan.
