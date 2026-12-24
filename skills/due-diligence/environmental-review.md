@@ -88,7 +88,7 @@ For each database hit:
 
 | Flood Zone | Description                           | Impact                              |
 |------------|---------------------------------------|--------------------------------------|
-| Zone X     | Minimal flood hazard                  | No flood insurance required         |
+| Zone X     | Minimal flood hazard                  | Hazard rating only; lender sets any requirement |
 | Zone X500  | 0.2% annual chance (500-year flood)   | Low risk, insurance recommended     |
 | Zone A/AE  | 1% annual chance (100-year flood)     | Flood insurance REQUIRED by lenders |
 | Zone V/VE  | Coastal high hazard area              | Flood insurance REQUIRED, high cost |
