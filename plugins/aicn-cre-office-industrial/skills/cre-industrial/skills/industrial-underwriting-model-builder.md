@@ -94,7 +94,7 @@ Model:
 
 - financing assumptions
 - debt service or interest burden
-- exit cap assumption
+- exit cap assumption, applied to forward NOI (the 12 months after the sale date); to cap trailing NOI instead, say so and apply it to every case
 - expected disposition story:
   - stabilized
   - transitional

@@ -200,7 +200,7 @@ Returns at Recommended Terms:
   - DSCR by year: NOI / Debt Service (each year)
   - Cash-on-Cash by year: Net Cash Flow / Total Equity
   - Debt Yield: NOI / Loan Amount
-  - Exit Value: Year 5 NOI / Exit Cap Rate
+  - Exit Value: Year 6 (forward) NOI / Exit Cap Rate. Project one year past the 5-year hold; to cap trailing Year 5 NOI instead, say so in the output
   - Loan Balance at Exit: Remaining principal after amortization
   - Net Proceeds: Exit Value - Loan Balance - Prepayment Cost - Selling Costs
   - IRR: Solved from equity outflow and annual cash flows + net proceeds
@@ -350,7 +350,7 @@ Application to closing: {X} weeks
 | DSCR | X.Xx | X.Xx | X.Xx | X.Xx | X.Xx |
 
 ### Exit Analysis
-- Exit Value (Yr 5 NOI / Exit Cap): $X
+- Exit Value (Yr 6 forward NOI / Exit Cap): $X
 - Loan Balance at Exit: $X
 - Prepayment Cost: $X
 - Selling Costs (X%): $X
