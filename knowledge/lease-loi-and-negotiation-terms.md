@@ -12,7 +12,7 @@ Scope: U.S. commercial lease letters of intent (LOIs), term sheets, proposals, a
 
 - Mohr Partners (2026-10-19), writing for industrial tenants, reported that about three months of free rent on 5 to 7 year deals was increasingly achievable, and suggested pulling expirations forward through early renewals or blend-and-extend. It is one tenant-rep firm's market read.
 - Plante Moran Realpoint (2026-10-05) described blend-and-extend as an early renewal that resets the rate and extends the term, and suggested an organization with four years or less remaining assess it.
-- Oxford Partners' Houston industrial report for Q3 2026 reported renewals receiving less concession than new leases (1.0 month free and $2.28 per SF of TI against 2.4 months and $3.95). One metro, one quarter.
+- Oxford Partners' Houston industrial report (Q3 2026 edition) reported, from its verified comps of 2025 deals, renewals receiving less concession than new leases (1.0 month free and $2.28 per SF of TI against 2.4 months and $3.95). One metro, one year of deals.
 
 ---
 
@@ -24,7 +24,7 @@ What the sources reviewed say, each limited to what it covers:
 
 - Troutman Pepper Locke (2019-11-14): label the LOI non-binding and remove any covenant to negotiate in good faith if non-binding is the intent; confidentiality and exclusivity provisions are typically drafted to bind.
 - Miller Nash (2005-01-01): a "Non-Binding" label does not by itself prevent binding obligations, and the parties' conduct can create them. Older and Pacific Northwest, but the point is general.
-- Weil, Gotshal, Corporate Counsel Business Journal (2012-02-24): preliminary agreements are described as two types, and the article reports that Texas and Massachusetts enforce only the first type while Delaware and New York enforce both. Treat the state list as a 2012 summary and have counsel confirm the current position in the relevant state.
+- Weil, Gotshal, Corporate Counsel Business Journal (2012-02-24), an article about acquisition letters of intent, not leases: preliminary agreements are described as two types, and the article reports that Texas and Massachusetts enforce only the first type while Delaware and New York enforce both. Treat the state list as a 2012 summary and have counsel confirm the current position in the relevant state.
 - GSA's Request for Lease Proposals template R100 (June 2025), paragraph 1.01D, states that no lease is formed until the lease contracting officer executes the lease. A government document, but it shows the drafting convention clearly.
 
 A safe drafting pattern to propose to counsel, not a legal conclusion: a short paragraph at the end of the LOI that says the LOI is a non-binding expression of interest, that no lease exists until a lease is signed and delivered by both parties, and that only named sections (for example confidentiality and any exclusivity period) bind. Counsel should decide the wording.

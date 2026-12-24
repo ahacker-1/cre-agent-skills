@@ -69,7 +69,7 @@ For each proposal, run `tools/leasing/lease_economics.py` with the tenant's own 
 
 ### Step 5: Test the Stay Option
 
-For a renewal, price three cases: renew as-is, renew with blend-and-extend, and relocate. Plante Moran's 2026 article describes blend-and-extend as an early renewal that resets the rate and extends the term. Do not assume a renewal discount. Houston's industrial Q3 2026 report showed smaller concessions on renewals than on new leases in that market, which is local evidence. Check the user's own market.
+For a renewal, price three cases: renew as-is, renew with blend-and-extend, and relocate. Plante Moran's 2026 article describes blend-and-extend as an early renewal that resets the rate and extends the term. Do not assume a renewal discount. A Houston industrial report (Q3 2026 edition, 2025 deal comps) showed smaller concessions on renewals than on new leases in that market, which is local evidence. Check the user's own market.
 
 ### Step 6: Worked Example for Load Factor
 

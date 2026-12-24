@@ -14,7 +14,7 @@ Dated observations. Re-verify before use, and treat none of them as a default fo
 
 - BOMA's standards page, read 2026-12-24, lists ANSI/BOMA Z65.1-2024 for office, Z65.2-2025 for industrial, Z65.3-2024 for gross areas, Z65.5-2025 for retail, and Z65.6-2026 for mixed-use. Cite the full number and year in a lease or a model, not "the latest BOMA".
 - CBRE Econometric Advisors' effective rent series uses a net present value approach with a discount rate tied to the long-run NCREIF office return, and counts free rent, tenant improvements, and escalations. Their 2024-03-08 article put national office effective rent about 40% below asking and about 33% below their modeled taking rent. Those are CBRE's own figures from their own series, not a rule of thumb for a deal.
-- Mohr Partners (2026-10-19) wrote that about three months of free rent on 5 to 7 year industrial deals was increasingly achievable. Oxford Partners' Houston industrial report for Q3 2026 reported new-lease averages of 2.4 months free and $3.95 per SF of TI against 1.0 month and $2.28 per SF for renewals. The Oxford numbers are one metro and one quarter.
+- Mohr Partners (2026-10-19) wrote that about three months of free rent on 5 to 7 year industrial deals was increasingly achievable. Oxford Partners' Houston industrial report (Q3 2026 edition) reported, from its verified comps of 2025 deals, new-lease averages of 2.4 months free and $3.95 per SF of TI against 1.0 month and $2.28 per SF for renewals. The Oxford numbers are one metro and one year of deals.
 - OMB Memorandum M-26-09 (2026-03-06) lists nominal Treasury discount rates for 2026 from 3.4% (3-year) to 4.1% (30-year). They exist for federal cost-effectiveness analysis and are a risk-free reference, not a landlord's or tenant's required return.
 
 ---
@@ -62,7 +62,7 @@ Effective occupancy cost = base rent paid + operating expense payments (nothing 
 | Inside | The free months are the first months of a lease whose length is the stated term | Fewer paying months |
 | Outside | The free months come first and the stated term follows, so the lease runs from possession for free months plus term | Same paying months, longer lease |
 
-A check with the calculator on one case: 10,000 RSF, 120 months, $40 flat rent, six free months, no TI or commission, 8% landlord rate. Inside gives straight-line NER $38.00 and discounted $37.19. Outside gives $38.10 and $37.28, because the same paid rent is averaged over 126 months. The quote "six months free" does not say which one is meant, so ask. Also state the scope: free rent usually abates base rent only, and whether it also abates operating expense payments is negotiated.
+A check with the calculator on one case: 10,000 RSF, 120 months, $40 flat rent, six free months, no TI or commission, 8% landlord rate. Inside gives straight-line NER $38.00 and discounted $37.19. Outside gives $38.10 and $37.28, because all 120 term months pay rent and the average runs over 126 months, against 114 paying months over 120 months when the free rent is inside. The quote "six months free" does not say which one is meant, so ask. Also state the scope: free rent usually abates base rent only, and whether it also abates operating expense payments is negotiated.
 
 ### Escalation anchor
 
