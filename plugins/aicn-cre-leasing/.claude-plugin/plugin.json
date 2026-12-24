@@ -1,0 +1,24 @@
+{
+  "name": "aicn-cre-leasing",
+  "displayName": "CRE Leasing",
+  "version": "1.0.0",
+  "description": "Commercial leasing analysis for Claude, landlord and tenant side, across office, industrial and retail: lease LOIs, proposal and counterproposal comparison, net effective rent and occupancy cost, tenant space requirements, and leasing pipeline and renewal negotiation briefs. Plain markdown plus one offline Python calculator.",
+  "author": {
+    "name": "Avi Hacker, J.D.",
+    "url": "https://www.theaiconsultingnetwork.com"
+  },
+  "homepage": "https://github.com/ahacker-1/cre-agent-skills",
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "documentationUrl": "https://github.com/ahacker-1/cre-agent-skills#readme",
+  "supportUrl": "https://github.com/ahacker-1/cre-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/ahacker-1/cre-agent-skills/blob/main/PRIVACY.md",
+  "license": "Apache-2.0",
+  "keywords": [
+    "commercial-real-estate",
+    "cre",
+    "leasing",
+    "net-effective-rent",
+    "lease-loi",
+    "tenant-representation"
+  ]
+}
