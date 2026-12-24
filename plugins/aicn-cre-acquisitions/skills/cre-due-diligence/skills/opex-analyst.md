@@ -73,21 +73,21 @@ Aggregate metrics:
 
 ### Step 3: Benchmark Against Standards
 
-Compare each category to benchmarks from the Multifamily Benchmarks knowledge base (knowledge/multifamily-benchmarks.md):
+Compare each category to benchmarks from the Multifamily Benchmarks knowledge base (knowledge/multifamily-benchmarks.md). The ranges are unsourced screening bands; the NAA column is the 2024 survey average per unit per year, drawn mostly from larger professionally managed properties:
 
-| Category              | Benchmark Range (per unit/year) | Variance Threshold |
-|-----------------------|---------------------------------|--------------------|
-| Property Taxes        | Market-specific                 | +/- 15%            |
-| Insurance             | $400 - $1,200                   | +/- 20%            |
-| Utilities             | $800 - $2,400                   | +/- 20%            |
-| Repairs & Maintenance | $600 - $1,500                   | +/- 25%            |
-| Contract Services     | $200 - $600                     | +/- 25%            |
-| Payroll               | $800 - $2,500                   | +/- 20%            |
-| Management Fee        | 3% - 8% of EGI                 | Must be >= 3%      |
-| Marketing             | $100 - $500                     | +/- 30%            |
-| Administrative         | $200 - $600                     | +/- 25%            |
-| Turnover              | $300 - $1,000                   | +/- 25%            |
-| Capital Reserves      | $250 - $500                     | Must exist         |
+| Category              | Benchmark Range (per unit/year) | NAA 2024 Average | Variance Threshold |
+|-----------------------|---------------------------------|------------------|--------------------|
+| Property Taxes        | Market-specific                 | $2,193           | +/- 15%            |
+| Insurance             | $400 - $1,200                   | $777             | +/- 20%            |
+| Utilities             | $800 - $2,400                   | $1,304           | +/- 20%            |
+| Repairs & Maintenance | $600 - $1,500                   | $1,098           | +/- 25%            |
+| Contract Services     | $200 - $600                     | Not listed       | +/- 25%            |
+| Payroll               | $800 - $2,500                   | $1,826           | +/- 20%            |
+| Management Fee        | Signed agreement or written quote | $620 (2.95% of income) | See Step 4 |
+| Marketing             | $100 - $500                     | $187             | +/- 30%            |
+| Administrative         | $200 - $600                     | $457             | +/- 25%            |
+| Turnover              | $300 - $1,000                   | Not comparable   | +/- 25%            |
+| Capital Reserves      | $250 - $500                     | Not an NAA operating line | Must exist |
 
 Flag categories outside benchmark ranges with direction (ABOVE/BELOW).
 
@@ -96,7 +96,8 @@ Flag categories outside benchmark ranges with direction (ABOVE/BELOW).
 | Anomaly Type                | Detection Rule                                           | Severity |
 |-----------------------------|----------------------------------------------------------|----------|
 | Missing category            | Standard category has $0 or is absent                    | HIGH     |
-| Understated management fee  | Management fee < 3% of EGI                               | HIGH     |
+| Understated management fee  | Fee is absent, or below the signed agreement's rate      | HIGH     |
+| Unsupported management fee  | No agreement provided and fee < 2.95% of EGI (NAA 2024 average); ask for the agreement or a quote | HIGH if the manager is related to the seller or unidentified; otherwise MEDIUM |
 | No replacement reserves     | Reserves = $0 or absent                                  | HIGH     |
 | No turnover budget          | Turnover/make-ready = $0                                 | HIGH     |
 | Expense spike               | Any month >2x the trailing average for that category     | MEDIUM   |
@@ -123,7 +124,7 @@ Common understated items to check:
 
 | Item                     | Check                                                      |
 |--------------------------|-------------------------------------------------------------|
-| Management fee           | Impute at market rate (typically 5-7%) if owner-managed     |
+| Management fee           | If owner-managed, impute a written third-party quote. With no quote, use 5% of revenue (OCC handbook lender convention) and label it an assumption |
 | Property taxes           | Recalculate at expected reassessed value                    |
 | Insurance                | Verify adequate coverage; check for rate increases          |
 | Payroll                  | Verify staffing levels match property size                  |
@@ -283,8 +284,8 @@ Before finalizing output, run all of the following checks:
 | Expense Ratio (opExRatio) | ≤ 0.40 | ≤ 0.45 | ≤ 0.50 | > 0.55 |
 
 Additional validation:
-- Total expense ratio should be 35–65% for typical multifamily
-- Management fee floor: adjusted management fee must be at least 3% of EGI
+- Total expense ratio is usually 35–65% for multifamily (rule of thumb; the NAA 2024 average is 41.2%, before reserves)
+- Management fee: the adjusted fee must equal the signed agreement, a written quote, or a labeled assumption
 - Reserve requirement: capital reserves included at minimum $250/unit/year
 - Tax verification: reported taxes within 20% of calculated taxes from mill rate
 

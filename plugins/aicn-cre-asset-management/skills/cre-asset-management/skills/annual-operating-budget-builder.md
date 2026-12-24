@@ -68,7 +68,7 @@ Rebuild the T-12 into a normalized run-rate by:
 3. **Other Income:** forecast per category (RUBS recovery, pet rent, parking, storage, tech package, admin/late fees) using the rent-roll penetration and the portfolio lift ranges in `knowledge/asset-management-benchmarks.md` §9 as a top-down sanity cap. Do NOT stack more than 15% of EGI in ancillary for Class B / 20% for Class A per that KB's aggregate cap rule.
 4. **Vacancy Loss:** physical vacancy assumption per `knowledge/multifamily-benchmarks.md` §Physical Occupancy Benchmarks for class and market.
 5. **Concessions:** apply `_taxonomy-seed.md` §2 sign convention (concessions REDUCE effective rent — subtractive) and §4 Effective Rent formula. Depth per `knowledge/asset-management-benchmarks.md` §6 by market condition.
-6. **Bad Debt:** `Bad Debt = GPI × Bad Debt Rate` per `knowledge/underwriting-calc.md`. Rate by class per `knowledge/asset-management-benchmarks.md` §7 (Class A 0.5–1.0%, Class B 1.0–1.5%, Class C 1.5–2.5%).
+6. **Bad Debt:** `Bad Debt = GPI × Bad Debt Rate` per `knowledge/underwriting-calc.md`. Rate by class per `knowledge/asset-management-benchmarks.md` §7 (Class A 0.5–1.0%, Class B 1.0–1.5%, Class C 1.5–2.5%). Start from the property's own trailing collections: these class ranges are planning conventions, and NAA's 2024 average is 0.35% of rent.
 
 Compute EGI using `underwriting-calc.md` §EGI formula: `EGI = GPI − Vacancy − Credit Loss − Concessions`.
 
@@ -85,7 +85,7 @@ Order lines from most contract-driven to most judgment-driven. **Never apply a b
 7. **Turnover / Make-Ready** — explicit bottoms-up: assume turnover rate (pack default 47.5% per `knowledge/asset-management-benchmarks.md` §4 Turnover Rate Benchmarks) × per-turn direct cost from `knowledge/multifamily-benchmarks.md` ($1,500–$3,000/turn direct). Wide-definition cost ($3,500–$4,500 blended, Class B baseline per §4 of AM benchmarks KB) is used for sanity-checking the aggregate turnover economic impact but the BUDGET line uses direct cost only; the vacancy/marketing/concession components of the wide definition flow to the appropriate other lines per §4's Budget Allocation Rule.
 8. **Marketing / Advertising** — T-12 × 2.5–3.5% unless a specific ILS, signage, or digital campaign is planned. Range check: $100–$500/unit/yr per `_taxonomy-seed.md` §1.
 9. **Administrative + Professional Fees + Communications** — T-12 × 2.5–3.5%. Range check: Admin $200–$600/unit; Professional $50–$200; Communications $30–$120 per `_taxonomy-seed.md` §1.
-10. **Management Fee** — % of EGI per the management contract. Per `knowledge/underwriting-calc.md` §Management Fee and `_taxonomy-seed.md` §1: typical 4–8% of EGI; 3% institutional floor (500+ units); flag any rate below 3% or above 8% as a misalignment with the IREM benchmark.
+10. **Management Fee** — % of EGI per the management contract. Per `knowledge/underwriting-calc.md` §Management Fee and `_taxonomy-seed.md` §1: the contract rate controls. NAA's 2024 average is about 2.95% of income ($620/unit/yr), so a rate near 3% is normal for a large property. Flag a budgeted rate that differs from the contract, or any rate above 8%.
 11. **Contingency** — add a 2–3% contingency reserve on total OpEx for unforecasted items, per research note methodology Step 5. Separate from Replacement Reserves.
 
 ### Step 4: Apply Seasonality Curve (Monthly Allocation)
@@ -168,7 +168,7 @@ The skill produces a human-readable Markdown report followed by the Structured O
 | R&M | $ | $ | $ | % | T-12 × 2.5–3.5% + turnover spillover | $800–$1,400 per `_taxonomy-seed.md` §1 |
 | Turnover / Make-Ready | $ | $ | $ | % | {rate}% × ${per-turn direct} × units | Direct $1,500–$3,000/turn per `multifamily-benchmarks.md` |
 | Contract Services | $ | $ | $ | % | Contract schedule | $200–$600 per `_taxonomy-seed.md` §1 |
-| Management Fee | $ | $ | $ | % | {%} of EGI | 4–8% per `underwriting-calc.md` |
+| Management Fee | $ | $ | $ | % | {%} of EGI | Contract rate; NAA 2024 average about 2.95% per `multifamily-benchmarks.md` |
 | Payroll | $ | $ | $ | % | Staffing × grid + 3.5–4.0% | $500–$2,500 per `_taxonomy-seed.md` §1 |
 | Administrative | $ | $ | $ | % | T-12 × 2.5–3.5% | $200–$600 per `_taxonomy-seed.md` §1 |
 | Marketing | $ | $ | $ | % | T-12 × 2.5–3.5% | $100–$500 per `_taxonomy-seed.md` §1 |
@@ -222,7 +222,7 @@ Before declaring the budget COMPLETE, verify ALL of the following:
 - **OpEx sums to total:** Sum of all OpEx lines equals the Total OpEx figure, and every line has a cross-reference to `knowledge/asset-management-benchmarks.md` or `knowledge/multifamily-benchmarks.md` for a sanity-check range.
 - **No blanket escalator applied:** No single inflation factor applied uniformly across lines (would violate research note Red Flag 1). Each line has its own escalator basis documented.
 - **Concession sign convention honored:** Concessions REDUCE effective rent; any computed Effective Rent > Face Rent is a build error per `_taxonomy-seed.md` §4 adversarial check.
-- **Management fee percentage check:** Management fee ÷ EGI is between 3% and 8% inclusive; otherwise flag per `_taxonomy-seed.md` §1 IREM benchmark.
+- **Management fee percentage check:** Management fee ÷ EGI equals the contract rate. Flag any difference, a missing contract, or a rate above 8%.
 
 ---
 
@@ -232,12 +232,12 @@ Each flag is specific, thresholded, and cites the source. The skill MUST surface
 
 - **Insurance under $400/unit/yr in T-12** — stale policy, imminent renewal shock. Below the lower-bound base range in `_taxonomy-seed.md` §1 ($400–$1,500). Action: obtain broker renewal quote before finalizing budget; assume +25% if quote lagging.
 - **T-12 property taxes < market-cap reassessment estimate for a recently-acquired asset** — imminent reassessment shock. Applies if this is the first budget year post-acquisition AND prior-year tax / (purchase price × reassessment % × local mill rate) < 0.80. Action: apply the Property Tax Reassessment Stress Test from `research/asset-management/annual-operating-budget-builder-research.md`.
-- **Management fee < 3% of EGI or > 8% of EGI** — misalignment with IREM benchmark per `_taxonomy-seed.md` §1. Below 3% signals related-party mis-pricing, unsustainable institutional concession, or self-management leakage into Payroll. Above 8% signals small-property / specialized-service premium — acceptable only with explicit justification.
+- **Management fee below the contract rate, unsupported by a contract, or > 8% of EGI** — a fee near 3% is normal for a large property (NAA 2024 average about 2.95%). A lower fee with no contract behind it can mean related-party pricing, a temporary concession, or self-management cost sitting in Payroll: ask for the agreement. Above 8% signals small-property / specialized-service premium — acceptable only with explicit justification.
 - **Total OpEx budget > $11,000/unit/yr for non-Gateway, non-coastal Class B property** — management-inefficiency or aged-property signal per `knowledge/multifamily-benchmarks.md` §Red Flags and research note Red Flag 2. Review operating model.
 - **Total OpEx budget < $4,500/unit/yr for any conventional stabilized property** — under-budgeting; signals deferred maintenance, owner neglect, or expense misclassification per research note Red Flag 3. Reconcile against benchmark floor.
 - **Insurance increase > 15% YoY without cat-event or material property change** — claims history, loss-control failure, or insured-specific market hardening per research note Red Flag 4. Trigger broker-market check before accepting.
 - **Blanket CPI escalator applied across all lines** — the single most common budget error per NAA 2024 guidance and research note Red Flag 1. Reject the budget and rebuild line-by-line.
-- **Bad-debt rate set below class baseline** (e.g., < 0.5% Class A; < 1.0% Class B; < 1.5% Class C) — optimistic by historical class baseline per `knowledge/asset-management-benchmarks.md` §7. Justify or reset to class typical.
+- **Bad-debt rate set below the property's own trailing 12-month rate** — optimistic without a documented collections change. With no history, a rate below the class range in `knowledge/asset-management-benchmarks.md` §7 (0.5% Class A; 1.0% Class B; 1.5% Class C) needs a stated reason; NAA's 2024 average of 0.35% of rent shows lower rates do occur.
 
 ---
 

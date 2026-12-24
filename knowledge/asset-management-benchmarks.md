@@ -302,6 +302,8 @@ Extends the `multifamily-benchmarks.md` KPI table (Bad Debt Ratio: <1% strong / 
 | Class C | < 1.5% | 1.5 – 2.5% | > 2.5% | per research/asset-management/rent-collection-delinquency-manager-research.md (NAA 2024 I/E) |
 | Affordable / Workforce (unsubsidized) | < 2.0% | 2.0 – 3.0% | > 3.0% (approaching 3.5%) | per research/asset-management/rent-collection-delinquency-manager-research.md |
 
+**Check against NAA 2024:** the survey average is $75/unit/yr, 0.35% of rent (see `multifamily-benchmarks.md`), below every class range above. Treat the ranges as conservative planning conventions and start from the property's own collections history.
+
 ### Regional Overlay (AM-Specific)
 
 Apply as a spread on top of the class baseline above.

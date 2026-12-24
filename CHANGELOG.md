@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9.1] - 2026-12-24
+
+### Fixed
+
+- Older skills now agree with the sourced figures added in v1.9.0. `knowledge/underwriting-calc.md`: management fee, LTV, DSCR, debt yield, other income, bad debt, expense ratio, payroll and reserve guidance cites NAA 2024, Fannie Mae, Freddie Mac, HUD, the OCC handbook or CREFC where a source exists, and is labeled an unsourced rule of thumb where none does. The acquisition screen's minimum DSCR is 1.25x (was 1.20x).
+- `knowledge/underwriting-calc.md`, lease-up edge case: a stabilized 1.20x DSCR was marked as meeting the agency minimum. It is below 1.25x; the example now says so and shows the loan that does meet it (about $21.52M).
+- `opex-analyst` and `annual-operating-budget-builder` no longer flag a management fee only because it is under 3% of EGI. They check it against the signed agreement; NAA's 2024 average is about 2.95%. Bad debt is checked against the property's own collections first.
+- `quote-comparator` and `term-sheet-builder` no longer fail every loan above 75% LTV. They test the buyer's own limit or, if none, the lender program's maximum. `lender-outreach` uses the lender's stated debt yield minimum.
+
+### Changed
+
+- The eleven plugins whose files changed get a patch bump.
+
 ## [1.9.0] - 2026-12-24
 
 ### Added

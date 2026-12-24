@@ -46,7 +46,7 @@ If the user says "$ARGUMENTS", use that to determine which skill to load and wha
 
 **Rent Roll Analyst** — Validates: unit mix, in-place vs market rents, loss-to-lease (SIGNIFICANT >10%, MODERATE 5-10%, MINIMAL <5%), physical vs economic occupancy, tenant concentration (flag >10% single tenant), anomalies (below-market >15%, long vacancy >90 days, same-day leases, MTM >15%)
 
-**OpEx Analyst** — Validates: per-unit expenses by category vs Class A/B/C benchmarks, management fee (typically 3-5%), tax reassessment risk, utility trends, insurance adequacy, total OpEx ratio
+**OpEx Analyst** — Validates: per-unit expenses by category vs Class A/B/C benchmarks, management fee vs the signed agreement (NAA 2024 average about 2.95%), tax reassessment risk, utility trends, insurance adequacy, total OpEx ratio
 
 **Market Study** — Researches: submarket demographics, employment drivers, construction pipeline, absorption rates, rent comps from 3+ sources, competitive set within 3-mile radius
 

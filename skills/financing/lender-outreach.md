@@ -48,7 +48,7 @@ Use the Lender Criteria knowledge base and the table below to understand qualifi
 | Category | Key Criteria |
 |----------|-------------|
 | **Agency (Fannie/Freddie)** | Stabilized property, >90% occupancy, 5+ units, standard construction, no major deferred maintenance |
-| **CMBS** | Minimum debt yield (typically 8-10%), loan size $2M+, stabilized or near-stabilized, diverse tenant base |
+| **CMBS** | Minimum debt yield set by the lender (8-10% is a rule of thumb; multifamily-only pools average 8.1%), loan size $2M+, stabilized or near-stabilized, diverse tenant base |
 | **Bank/Credit Union** | Relationship opportunity, local/regional market presence, lower leverage tolerance, recourse acceptable |
 | **Bridge/Debt Fund** | Value-add play, renovation component, transitional asset, higher leverage available, shorter term |
 
@@ -70,7 +70,7 @@ FOR each lender_category:
     → QUALIFIED / DISQUALIFIED (with reasons)
 
   CMBS Qualification:
-    - Debt yield > 8%? YES/NO
+    - Debt yield at or above the lender's stated minimum (use 8% as a screen if unknown)? YES/NO
     - Loan amount > $2M? YES/NO
     - Stabilized or near-stabilized? YES/NO
     - Single-asset or portfolio eligible? YES/NO

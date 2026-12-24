@@ -1,7 +1,7 @@
 {
   "name": "aicn-cre-market-data",
   "displayName": "CRE Market Data (live public data)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Optional live-data pack for Claude: pulls free public U.S. data for a property location (Census geography and permits, BLS labor and CPI, FEMA flood zone, HUD fair market rents, Treasury and SOFR rates, SEC filings). Runs a small Python script that calls federal websites. Distributed through the CRE Agent Skills GitHub marketplace only.",
   "author": {
     "name": "Avi Hacker, J.D.",
