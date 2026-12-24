@@ -1,6 +1,6 @@
 # CRE Acquisitions: Due Diligence and Underwriting
 
-Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and tenant credit due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums.
+Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and rent roll stability due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums.
 
 This plugin is one of eight from [CRE Agent Skills](https://github.com/ahacker-1/cre-agent-skills), an open-source library of commercial real estate skills by The AI Consulting Network. Each skill pack below has an entry skill that reads your request and routes it to the right specialist. The specialist instructions and the reference knowledge bases they cite ship inside the pack.
 
@@ -8,7 +8,7 @@ This plugin is one of eight from [CRE Agent Skills](https://github.com/ahacker-1
 
 | Skill | What it covers |
 |---|---|
-| `cre-due-diligence` | Rent roll, operating expenses, market, physical, environmental, title, tenant credit |
+| `cre-due-diligence` | Rent roll, operating expenses, market, physical, environmental, title, rent roll stability |
 | `cre-underwriting` | 5-year pro forma, 27-scenario sensitivity, investment committee memo |
 | `cre-document-ingestion` | Document classification and rent roll, financial statement and OM parsing |
 

@@ -26,7 +26,7 @@ Use this skill when an owner needs to communicate with an existing lender, prosp
 - Existing loan terms, maturity, payoff, and lender ask
 - T-12, budget, rent roll, occupancy, leasing pipeline, and capex plan
 - NOI bridge from underwriting or prior lender update to today
-- Sponsor contribution and liquidity
+- Sponsor contribution: cash committed to this deal, with its source and timing
 - Requested relief, refinance, or capital structure
 - Timeline and decision deadline
 
@@ -139,7 +139,7 @@ Deliver a lender-ready structure and list missing exhibits.
 - [ ] Leasing pipeline
 - [ ] Capex plan
 - [ ] Valuation support
-- [ ] Sponsor financials
+- [ ] Borrowing-entity financials
 
 ### Open Questions
 - ...
@@ -167,7 +167,7 @@ HIGH | MEDIUM | LOW
 - Financials are stale or inconsistent
 - NOI bridge does not reconcile
 - Maturity deadline is hidden
-- Sponsor liquidity is omitted when lender will require it
+- The lender's own sponsor package is not mentioned when the lender will require it; the sponsor sends it directly to the lender
 - Requested decision requires consent from an unidentified party
 
 ---
@@ -177,7 +177,7 @@ HIGH | MEDIUM | LOW
 - If financials are missing, create a package skeleton and list required exhibits
 - If audience is unclear, produce variants by lender type
 - If the ask is unclear, recommend the most lender-credible ask and alternatives
-- If sponsor financials are unavailable, flag as likely lender request
+- If borrowing-entity financials are unavailable, flag as likely lender request
 
 ---
 
@@ -185,8 +185,8 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Current financials, rent roll, loan data, business plan, sponsor data, and requested decision are available |
-| MEDIUM | Core property and loan data are available, but exhibits or sponsor support are incomplete |
+| HIGH | Current financials, rent roll, loan data, business plan, borrowing-entity financials, and requested decision are available |
+| MEDIUM | Core property and loan data are available, but exhibits or borrowing-entity financials are incomplete |
 | LOW | Narrative only; no reliable financial package |
 
 ---

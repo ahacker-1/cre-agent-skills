@@ -1,6 +1,6 @@
 ---
 name: cre-due-diligence
-description: "CRE Due Diligence analysis suite — 7 specialist skills for multifamily property analysis including rent roll validation, expense benchmarking, market study, physical inspection, environmental review, title review, and tenant credit assessment."
+description: "CRE Due Diligence analysis suite — 7 specialist skills for multifamily property analysis including rent roll validation, expense benchmarking, market study, physical inspection, environmental review, title review, and rent roll stability."
 argument-hint: "[task-description]"
 license: Apache-2.0
 metadata:

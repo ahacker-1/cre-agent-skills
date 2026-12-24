@@ -220,8 +220,9 @@ Items needed to submit loan packages:
 - [ ] 5-year pro forma
 - [ ] Property photos
 - [ ] Market overview
-- [ ] Sponsor financial statement
-- [ ] Sponsor track record / deal history
+- [ ] Borrowing-entity financial statements
+- [ ] Completed comparable projects
+- [ ] Lender's own sponsor package: the sponsor sends it directly to the lender; do not collect or review it here
 - [ ] Purchase contract
 - [ ] Title report
 - [ ] Environmental report (Phase I)

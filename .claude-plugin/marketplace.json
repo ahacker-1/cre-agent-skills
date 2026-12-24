@@ -11,7 +11,7 @@
     {
       "name": "aicn-cre-acquisitions",
       "source": "./plugins/aicn-cre-acquisitions",
-      "description": "Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and tenant credit due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums. Plain markdown, no external services.",
+      "description": "Multifamily acquisition analysis for Claude: rent roll, operating expense, market, physical, environmental, title and rent roll stability due diligence, 5-year pro forma underwriting with 27-scenario stress tests, IC memos, and parsing of rent rolls, T-12s and offering memorandums. Plain markdown, no external services.",
       "category": "productivity"
     },
     {

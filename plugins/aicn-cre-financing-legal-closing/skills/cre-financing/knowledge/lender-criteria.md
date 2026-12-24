@@ -169,7 +169,7 @@ Local and regional banks and credit unions provide flexible, relationship-driven
 ### Key Characteristics
 
 - **Relationship-driven**: Existing deposit and business relationships can improve terms significantly
-- **Flexible underwriting**: Can consider factors that agency/CMBS cannot (borrower character, business plan, cross-collateralization)
+- **Flexible underwriting**: Can consider factors that agency/CMBS cannot (business plan, cross-collateralization)
 - **Faster execution**: 30-45 day closings are achievable with cooperative borrowers
 - **Portfolio lenders**: Hold loans on balance sheet, no secondary market constraints
 - **Recourse**: Primary disadvantage. Personal guarantees expose borrower's personal assets.
