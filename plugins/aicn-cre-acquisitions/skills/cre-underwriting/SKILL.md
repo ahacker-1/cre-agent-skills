@@ -20,7 +20,7 @@ You have access to 3 specialist underwriting skills for commercial real estate m
 | Skill | File | Use When |
 |-------|------|----------|
 | Financial Model Builder | `skills/financial-model-builder.md` | User needs a 5-year pro forma with NOI, debt service, cash flow, reversion, and return metrics (IRR, equity multiple, CoC) |
-| Scenario Analyst | `skills/scenario-analyst.md` | User wants to stress-test a deal across 27 scenarios varying rent growth, vacancy, and exit cap rate |
+| Scenario Analyst | `skills/scenario-analyst.md` | User wants to stress-test a deal across 27 scenarios varying rent growth, expense growth, and exit cap rate |
 | IC Memo Writer | `skills/ic-memo-writer.md` | User needs to synthesize all analysis into a structured investment committee memorandum with go/no-go recommendation |
 
 ## How to Use
@@ -35,13 +35,15 @@ For deeper analysis, load knowledge bases:
 - `knowledge/underwriting-calc.md` — every CRE financial formula
 - `knowledge/multifamily-benchmarks.md` — industry benchmarks by property class and region
 
+**Calculator.** The repository's `scripts/cre_calc.py` (github.com/ahacker-1/cre-agent-skills; not bundled in this pack, which stays under the plugin size limit) is a standard-library Python calculator (no network access) for debt service, loan balance, DSCR, debt yield, cash-on-cash, exit value, IRR, equity multiple and the 27-scenario grid. When code can run and you have the script, use it (`python3 scripts/cre_calc.py --help`) and say the figures were calculated with it. Otherwise compute by hand with the formulas in `knowledge/underwriting-calc.md` and say the figures were computed by hand.
+
 If the user says "$ARGUMENTS", use that to determine which skill to load.
 
 ## Quick Reference
 
-**Financial Model Builder** — Builds: 5-year pro forma (GPI → Vacancy → EGI → OpEx → NOI → Debt Service → Cash Flow → Reversion). Calculates: IRR, equity multiple, cash-on-cash, cap rate, debt yield, DSCR. Models: stabilization, renovation impact, refinancing.
+**Financial Model Builder** — Builds: 5-year pro forma (GPI → Vacancy → EGI → OpEx → NOI → Debt Service → Cash Flow → Reversion). Calculates: IRR, equity multiple, cash-on-cash, cap rate, debt yield, DSCR. Models: stabilization, renovation impact (each capital dollar counted once), refinancing. Exit value uses forward NOI (the year after the hold) by default.
 
-**Scenario Analyst** — Runs: 27 scenarios (3×3×3 matrix) across rent growth (low/base/high), vacancy (low/base/high), and exit cap rate (low/base/high). Outputs: sensitivity tables, break-even analysis, probability-weighted returns, downside risk quantification.
+**Scenario Analyst** — Runs: 27 scenarios (3×3×3 matrix) across rent growth (low/base/high), expense growth (low/base/high), and exit cap rate (low/base/high); vacancy is held at the base case. Outputs: sensitivity tables, probability-weighted returns, downside risk quantification.
 
 **IC Memo Writer** — Produces: 11-section investment committee memo with executive summary, market overview, property description, financial analysis, risk assessment, and go/no-go recommendation. Includes: 3 appendices (pro forma, scenario matrix, comparable sales).
 

@@ -12,6 +12,12 @@ metadata:
 
 Run 27 scenario permutations on a base case financial model to stress-test returns, identify probability-weighted outcomes, and rank variable sensitivities for a multifamily CRE acquisition.
 
+**The 27 scenarios flex three variables: rent growth, expense growth and exit cap rate (3 x 3 x 3). They do not flex vacancy.** Vacancy, rate and capex stresses are separate overlays on the base case; if the user wants one, run it as its own stress test and label it, not as part of the 27.
+
+**Calculator.** If you can run code, run the 27-scenario grid with `scripts/cre_calc.py scenarios <deal.json>` (standard library only; in `scripts/` of the repository at github.com/ahacker-1/cre-agent-skills; not bundled in the plugin packs). It returns every scenario, probability-weighted returns, key cases, stress failures and the sensitivity swings. If code cannot run, compute by hand with the [Underwriting Calculations](knowledge/underwriting-calc.md) formulas and state in the output that the figures were computed by hand and not machine-checked.
+
+**Exit convention (same as the Financial Model Builder).** Exit value uses **forward NOI**: the NOI of the year after the hold (Year 6 for a 5-year hold) divided by the scenario exit cap rate. Each scenario grows revenue and expenses one more year to get that Year 6 NOI. To use trailing Year 5 NOI instead, say so and use it in the base case and all 27 scenarios.
+
 ---
 
 ## When to Use This Skill
@@ -22,9 +28,9 @@ Use this skill after a base case financial model has been built. It systematical
 
 ## What You'll Need to Provide
 
-- **Base case financial model**: The complete 5-year pro forma with Year 1–5 NOI, CapEx schedule, and debt service (output from the Financial Model Builder skill, or equivalent data)
+- **Base case financial model**: The complete 5-year pro forma with Year 1–5 NOI (plus the Year 6 forward NOI), EGI and OpEx by year, CapEx schedule, and debt service (output from the Financial Model Builder skill, or equivalent data)
 - **Deal terms**: Purchase price, total equity invested, loan amount, interest rate, loan term, amortization period, interest-only period (if any), hold period
-- **Base case assumptions**: The rent growth rate, expense growth rate, and exit cap rate used in the base case model
+- **Base case assumptions**: The rent growth rate, expense growth rate, and exit cap rate used in the base case model. These are the BASE column below; the +3% and +3% shown are defaults for a base case that used them
 - **Investment thresholds** (optional): Minimum DSCR, IRR, equity multiple, and cash-on-cash targets; if not provided, standard defaults are applied
 - **Property name** for output labeling
 
@@ -57,6 +63,8 @@ Example: S-DOWN-BASE-UP = Downside rent, Base expense, Upside exit cap
 States: DOWN, BASE, UP
 ```
 
+The DOWN and UP states are fixed offsets from the base case: rent growth -5 and +2 points from a 3% base as shown, expense growth +2 and -1 points, exit cap +50 and -25 bps. If the base case uses other rates, keep the same offsets from them unless the user supplies ranges.
+
 Note: If the user provides different variable states or ranges (e.g., a market-specific rent growth forecast), use those values instead of the defaults above. Document any substitutions clearly.
 
 ### Step 2: Generate All 27 Permutations
@@ -79,9 +87,9 @@ FOR rent_state IN [DOWN, BASE, UP]:
 
 For each scenario, recalculate using the base case pro forma as the starting point:
 
-1. **Years 1–5 NOI** — apply scenario rent growth and expense growth rates instead of base case rates
-2. **Exit value** — Year 5 NOI / scenario exit cap rate
-3. **IRR (5-year)** — with scenario-specific cash flows and exit proceeds
+1. **Years 1–6 NOI** — apply scenario rent growth to EGI and expense growth to OpEx instead of base case rates (Year 1 is unchanged; growth starts in Year 2). Year 6 is the forward year used only for the exit
+2. **Exit value** — Year 6 (forward) NOI / scenario exit cap rate; net sale proceeds = exit value - disposition costs - loan balance at exit
+3. **IRR (5-year)** — with scenario-specific cash flows (after the base case CapEx schedule) and exit proceeds
 4. **Equity Multiple** — (total cash flow over hold + net sale proceeds) / total equity
 5. **Cash-on-Cash** — (NOI - debt service) / equity, for each year
 6. **DSCR** — NOI / annual debt service, for each year
@@ -93,11 +101,11 @@ Process all 27 scenarios systematically. If working computationally, process in 
 
 Organize all 27 results into a readable matrix:
 
-| Scenario ID | Rent Growth | Expense Growth | Exit Cap | Year 1 NOI | Year 5 NOI | IRR | Equity Multiple | Avg CoC | Min DSCR |
+| Scenario ID | Rent Growth | Expense Growth | Exit Cap | Year 1 NOI | Year 5 NOI | Year 6 NOI | IRR | Equity Multiple | Avg CoC | Min DSCR |
 |-------------|-------------|----------------|----------|------------|------------|-----|-----------------|---------|----------|
-| S-DOWN-DOWN-DOWN | -2% | +5% | +50bps | ... | ... | ... | ... | ... | ... |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| S-UP-UP-UP | +5% | +2% | -25bps | ... | ... | ... | ... | ... | ... |
+| S-DOWN-DOWN-DOWN | -2% | +5% | +50bps | ... | ... | ... | ... | ... | ... | ... |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| S-UP-UP-UP | +5% | +2% | -25bps | ... | ... | ... | ... | ... | ... | ... |
 
 ### Step 5: Identify Key Cases
 
@@ -180,16 +188,17 @@ Also calculate:
 ```markdown
 # Scenario Analysis: {Property Name}
 ## Generated: {date}
-## Scenarios Run: 27
+## Scenarios Run: 27 (rent growth x expense growth x exit cap; vacancy is not flexed)
+## Exit basis: forward (Year 6) NOI | Calculation method: calculator run or computed by hand
 ## Overall Assessment: {STRONG | ACCEPTABLE | MARGINAL | WEAK}
 
 ### Scenario Matrix (27 Permutations)
 
-| # | Scenario ID | Rent | Expense | Exit Cap | Yr1 NOI | Yr5 NOI | IRR | EM | Avg CoC | Min DSCR | Prob |
-|---|------------|------|---------|----------|---------|---------|-----|----|---------|----------|------|
-| 1 | S-DOWN-DOWN-DOWN | -2% | +5% | +50bps | $X | $X | X% | X.Xx | X% | X.Xx | X% |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| 27 | S-UP-UP-UP | +5% | +2% | -25bps | $X | $X | X% | X.Xx | X% | X.Xx | X% |
+| # | Scenario ID | Rent | Expense | Exit Cap | Yr1 NOI | Yr5 NOI | Yr6 NOI | IRR | EM | Avg CoC | Min DSCR | Prob |
+|---|------------|------|---------|----------|---------|---------|---------|-----|----|---------|----------|------|
+| 1 | S-DOWN-DOWN-DOWN | -2% | +5% | +50bps | $X | $X | $X | X% | X.Xx | X% | X.Xx | X% |
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+| 27 | S-UP-UP-UP | +5% | +2% | -25bps | $X | $X | $X | X% | X.Xx | X% | X.Xx | X% |
 
 ### Key Case Summary
 
@@ -258,7 +267,8 @@ Before finalizing results, run all of the following checks:
 | Each scenario DSCR | 0.5 – 5.0 | Outside range |
 
 **Logical Consistency**
-- S-BASE-BASE-BASE must match the base case financial model output — flag any discrepancy
+- S-BASE-BASE-BASE must match the base case financial model output (same exit basis, same growth rates, same exit cap) — flag any discrepancy
+- Exit value in every scenario uses the same NOI basis as the base case (forward Year 6 unless the base case stated trailing)
 - Upside scenario metrics must be better than base; downside must be worse (flag inversions)
 - Sensitivity analysis: upside > base > downside for each variable individually (flag inversions)
 - Monotonicity check: better assumptions should consistently yield better returns

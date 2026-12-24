@@ -12,6 +12,12 @@ metadata:
 
 Build a complete 5-year pro forma and return metrics analysis for a multifamily CRE acquisition from due diligence data.
 
+**Calculator.** If you can run code, run the arithmetic with `scripts/cre_calc.py` (standard library only; in `scripts/` of the repository at github.com/ahacker-1/cre-agent-skills; not bundled in the plugin packs): debt service, loan balance, DSCR, debt yield, cash-on-cash, forward-NOI exit value, IRR and equity multiple. If code cannot run, compute by hand with the [Underwriting Calculations](knowledge/underwriting-calc.md) formulas and state in the output that the figures were computed by hand and not machine-checked.
+
+**Conventions this skill states in every output:**
+- Exit value uses **forward NOI**: Year 6 NOI (the year after the 5-year hold) divided by the exit cap rate. To use trailing Year 5 NOI instead, say so in the output and apply the same basis to every scenario.
+- Replacement reserves are in OpEx (so NOI is after reserves). Capital funded at closing is in total equity. Capital scheduled after closing is deducted from cash flow in the year spent. Each capital dollar is counted once (Step 6).
+
 ---
 
 ## When to Use This Skill
@@ -26,7 +32,7 @@ Use this skill when you have completed due diligence on a multifamily property a
 - **Operating expense data**: Validated/adjusted expense line items by category (taxes, insurance, management, payroll, maintenance, utilities, G&A, reserves), stated on a per-unit or total annual basis
 - **Physical inspection findings**: CapEx schedule by year, deferred maintenance items, major systems remaining useful life
 - **Market data**: Market rents, submarket vacancy rate, rent growth projections (or acknowledge if not available)
-- **Deal terms**: Purchase price, loan amount or LTV, interest rate, loan term, amortization period, any interest-only period, hold period (typically 5 years), target exit cap rate
+- **Deal terms**: Purchase price, closing costs (quoted, or an assumed percentage of price flagged as an assumption), loan amount or LTV, interest rate, loan term, amortization period, any interest-only period, hold period (typically 5 years), target exit cap rate, disposition cost percentage
 - **Investment thresholds** (optional but recommended): Your minimum DSCR, IRR, equity multiple, cap rate, cash-on-cash, LTV, and debt yield targets
 - **Value-add plan** (if applicable): Renovation cost per unit, number of units to renovate per year, expected rent premium per renovated unit
 
@@ -44,15 +50,18 @@ Build the base case financial model (5-year pro forma) from due diligence data. 
 
 Construct the full income waterfall from validated due diligence data:
 
-```
-Gross Potential Rent (GPR)
-  Source: rent roll data (in-place rents + loss-to-lease capture)
-  - Use validated unit count and in-place rent per unit
-  - Annualize: monthly rent x 12 x total units
+Pick ONE basis for GPR and loss-to-lease. Using both counts the same gap twice.
 
-(-) Loss to Lease Adjustment
-  - Current gap between in-place rents and market rents
-  - Capture schedule: X% recaptured in Year 1 (from deal terms or default 50%)
+```
+Gross Potential Rent (GPR), market basis (default for this pro forma)
+  Source: unit count x market rent x 12
+  - Use validated unit count and market rent per unit
+
+(-) Loss to Lease
+  - Gap between market rent and in-place rent, summed across units, x 12
+  - Deduct only the part not yet captured. Capture schedule: X% recaptured
+    by the end of Year 1 (from deal terms; 50% is an unsourced placeholder default)
+    and the rest on the schedule from Step 4. The deduction shrinks each year.
 
 (-) Vacancy & Credit Loss
   - Physical vacancy: from market study occupancy data
@@ -67,11 +76,15 @@ Gross Potential Rent (GPR)
   - Laundry revenue
   - Parking revenue
   - Pet rent / pet deposits (amortized)
-  - RUBS (Ratio Utility Billing System) income
+  - RUBS (Ratio Utility Billing System) income (the only place utility recoveries appear)
   - Late fees, application fees, other ancillary
 
 = Effective Gross Income (EGI)
 ```
+
+Alternative basis: build GPR on in-place rents and leave out the Loss to Lease line. The gap to market then arrives as rent growth in Step 4 and is not deducted anywhere. Never show a Loss to Lease deduction on an in-place GPR.
+
+Vacancy and credit loss apply to GPR; Other Income is added after the loss line. If you apply the loss rate to Other Income as well, say so.
 
 ### Step 2: Build Year 1 Expense Schedule
 
@@ -98,13 +111,15 @@ Turnover Costs
   - Per-turn cost x expected annual turns (from occupancy/lease data)
 
 Utilities (owner-paid portion)
-  - Net of RUBS recovery
+  - Gross owner-paid utility cost. Do NOT net RUBS recovery here: it is already
+    in Other Income, and netting it as well would count it twice
 
 General & Administrative
   - Marketing, legal, accounting, misc
 
 Replacement Reserves
-  - Per unit per year (from physical inspection CapEx schedule)
+  - Per unit per year (physical inspection or lender requirement)
+  - Inside OpEx, so NOI, DSCR, cap rate and exit value are after reserves
 
 = Total Operating Expenses
 ```
@@ -139,11 +154,14 @@ Apply growth assumptions to build multi-year pro forma:
 - Payroll: 3% default
 - Reserves: flat or per physical inspection schedule
 
-**Capital Expenditures:**
+**Capital Expenditures** (listed in the CapEx table; where each one enters returns is set in Step 6):
 - From physical inspection CapEx schedule
 - Interior renovations: per-unit cost x units renovated per year
 - Exterior/common area: scheduled by year
 - Deferred maintenance: front-loaded in Years 1–2
+- Routine replacement that the OpEx reserve already funds stays out of this table
+
+**Year 6 (forward year):** project one more year of revenue and expenses with the Year 5 growth rates. Year 6 NOI feeds the exit value only; it carries no debt service or cash flow.
 
 ### Step 5: Calculate Debt Service
 
@@ -157,10 +175,25 @@ Monthly Payment = Loan Amount x [rate/12 x (1+rate/12)^(amort_months)] / [(1+rat
   If IO period: Monthly Payment = Loan Amount x rate / 12 (during IO)
 
 Annual Debt Service = Monthly Payment x 12
-Loan Balance at Exit = remaining principal at Year 5
+Loan Balance at Exit = remaining principal after 60 monthly payments (5-year hold)
 ```
 
 ### Step 6: Build Returns Analysis
+
+**Capital rule (each dollar once).** Total equity and closing costs are defined in the Underwriting Calculations knowledge base ("Total Equity, Closing Costs and Capital Spending").
+
+```
+Total Equity at Closing = Purchase Price + Closing Costs
+                          + Capital Funded at Closing + Funded Reserves - Loan Proceeds
+```
+
+| Capital item | Enters returns as | Never also in |
+|---|---|---|
+| Recurring replacement reserves | OpEx (Step 2), so inside NOI | CapEx table |
+| Capital funded at closing | Total Equity at Closing (Year 0) | Year 1+ cash flow |
+| Capital scheduled after closing | Deducted in the year spent: Cash Flow After CapEx = NOI - Debt Service - CapEx | Total equity; NOI |
+
+A negative Cash Flow After CapEx is a capital call: it is a negative flow in the IRR and counts as equity contributed in the equity multiple. Closing costs are acquisition-side costs (lender fees, title and escrow, recording, buyer legal, third-party reports, any acquisition fee), not the future broker commission, which is a disposition cost. Show a Sources and Uses table that ties to Total Equity.
 
 Reference the Underwriting Calculations knowledge base for exact formulas:
 
@@ -169,12 +202,12 @@ Reference the Underwriting Calculations knowledge base for exact formulas:
 | **In-Place Cap Rate** | Year 1 NOI / Purchase Price |
 | **Stabilized Cap Rate** | Stabilized NOI / Purchase Price |
 | **DSCR (by year)** | NOI / Annual Debt Service |
-| **Cash-on-Cash (by year)** | (NOI - Debt Service) / Total Equity |
+| **Cash-on-Cash (by year)** | Cash Flow After CapEx / Total Equity at Closing |
 | **Debt Yield** | NOI / Loan Amount |
-| **Exit Value** | Year 5 NOI / Exit Cap Rate |
-| **Sale Proceeds** | Exit Value - Loan Balance - Closing Costs |
-| **IRR (5-year)** | Solve for discount rate: -Equity + Sum(CF/(1+r)^t) + Proceeds/(1+r)^5 = 0 |
-| **Equity Multiple** | (Total Cash Flow + Sale Proceeds) / Total Equity |
+| **Exit Value** | Year 6 (forward) NOI / Exit Cap Rate |
+| **Net Sale Proceeds** | Exit Value - Disposition Costs - Loan Balance at Exit |
+| **IRR (5-year)** | Solve for discount rate: -Total Equity + Sum(Cash Flow After CapEx / (1+r)^t) + Net Sale Proceeds/(1+r)^5 = 0 |
+| **Equity Multiple** | Total Distributions / Total Equity Contributed (closing equity plus any capital calls) |
 
 ### Step 7: Compare Against Investment Thresholds
 
@@ -206,25 +239,39 @@ Overall verdict:
 - Purchase Price: $X
 - Financing: X% LTV, X% rate, X-year term, X-year amort, X-year IO
 - Hold Period: X years
-- Exit Cap Rate: X%
+- Exit Cap Rate: X% on forward (Year 6) NOI [or trailing Year 5 NOI, if you switched]
+- Disposition Costs: X% of sale price
+- Closing Costs: $X (or X% of price); reserves treated as OpEx
 - Rent Growth: X% per year
 - Expense Growth: X% per year
 - Value-Add: {yes/no}, $X/unit, X units/year
 
+### Sources and Uses at Closing
+
+| Uses | $ | Sources | $ |
+|------|---|---------|---|
+| Purchase Price | | Loan | |
+| Closing Costs | | Equity (Total Equity at Closing) | |
+| Capital Funded at Closing | | | |
+| Funded Reserves | | | |
+| Total | | Total | |
+
 ### 5-Year Pro Forma
 
-| Line Item | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
-|-----------|--------|--------|--------|--------|--------|
-| Gross Potential Rent | | | | | |
-| (-) Loss to Lease | | | | | |
-| (-) Vacancy & Credit Loss | | | | | |
-| (-) Concessions | | | | | |
-| (+) Other Income | | | | | |
-| = Effective Gross Income | | | | | |
-| (-) Total Operating Expenses | | | | | |
-| = Net Operating Income | | | | | |
-| (-) Debt Service | | | | | |
-| = Cash Flow Before Tax | | | | | |
+| Line Item | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Year 6 (exit only) |
+|-----------|--------|--------|--------|--------|--------|--------|
+| Gross Potential Rent | | | | | | |
+| (-) Loss to Lease (market-basis GPR only) | | | | | | |
+| (-) Vacancy & Credit Loss | | | | | | |
+| (-) Concessions | | | | | | |
+| (+) Other Income | | | | | | |
+| = Effective Gross Income | | | | | | |
+| (-) Total Operating Expenses (includes reserves) | | | | | | |
+| = Net Operating Income | | | | | | |
+| (-) Debt Service | | | | | | n/a |
+| = Cash Flow Before CapEx | | | | | | n/a |
+| (-) Scheduled CapEx (after closing) | | | | | | n/a |
+| = Cash Flow After CapEx | | | | | | n/a |
 
 ### Operating Expense Detail
 
@@ -236,19 +283,21 @@ Overall verdict:
 | Payroll | | | | | |
 | Maintenance | | | | | |
 | Turnover | | | | | |
-| Utilities | | | | | |
+| Utilities (gross of RUBS) | | | | | |
 | G&A | | | | | |
 | Reserves | | | | | |
 | Total OpEx | | | | | |
 
 ### CapEx Schedule
 
-| Item | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Total |
-|------|--------|--------|--------|--------|--------|-------|
-| Interior Renovations | | | | | | |
-| Exterior/Common Area | | | | | | |
-| Deferred Maintenance | | | | | | |
-| Total CapEx | | | | | | |
+Year 0 shows capital funded at closing (it is in Total Equity). Years 1-5 show capital paid after closing (it is deducted in the year spent). Reserves are not repeated here.
+
+| Item | Year 0 (funded at closing) | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Total |
+|------|--------|--------|--------|--------|--------|--------|-------|
+| Interior Renovations | | | | | | | |
+| Exterior/Common Area | | | | | | | |
+| Deferred Maintenance | | | | | | | |
+| Total CapEx | | | | | | | |
 
 ### Returns Summary
 
@@ -263,12 +312,14 @@ Overall verdict:
 | Equity Multiple | X.Xx | X.Xx | PASS/FAIL |
 
 ### Exit Analysis
-- Exit Value (Year 5 NOI / Exit Cap): $X
+- Exit Value (Year 6 forward NOI / Exit Cap): $X
+- Disposition Costs: $X
 - Loan Balance at Exit: $X
 - Net Sale Proceeds: $X
-- Total Equity Invested: $X
-- Total Cash Distributions (Years 1–5): $X
+- Total Equity at Closing: $X (plus capital calls, if any: $X)
+- Total Cash Distributions (Years 1–5 after CapEx, plus net sale proceeds): $X
 - Total Return: $X
+- Calculation method: calculator run (`scripts/cre_calc.py`) or computed by hand
 
 ### Key Sensitivities Identified
 - [List variables with highest impact on returns]
@@ -305,6 +356,8 @@ Before finalizing the model, run all of the following checks:
 | reversion cap rate | >= going-in cap rate | Reversion < going-in |
 | NOI | Must equal EGI - OpEx | Arithmetic mismatch |
 | DSCR | Must equal NOI / debt service | Arithmetic mismatch |
+| Exit value | Must equal Year 6 NOI / exit cap (or Year 5 if the trailing basis was stated) | Basis not stated or mismatch |
+| Total equity | Must equal price + closing costs + capital funded at closing + funded reserves - loan | Does not tie to Sources and Uses |
 
 **Cross-Reference Validation**
 - Year 1 NOI is within 15% of seller's stated NOI (flag variance if outside)
@@ -314,6 +367,10 @@ Before finalizing the model, run all of the following checks:
 - IRR is between -10% and 40% (flag if outside range, check inputs)
 - EGI - OpEx = NOI in every year (recalculate if mismatch)
 - Every estimated or assumed value is documented in uncertainty_flags
+- Each capital dollar appears once: reserves in OpEx, closing-funded capital in Total Equity, later capital in the CapEx deduction (never two of these)
+- Year 0 IRR flow equals minus Total Equity at Closing, and each later flow equals Cash Flow After CapEx, with net sale proceeds added in Year 5
+- A Loss to Lease line appears only when GPR is on a market basis
+- RUBS recovery appears once, in Other Income; Utilities are gross
 
 ## Confidence Scoring
 
