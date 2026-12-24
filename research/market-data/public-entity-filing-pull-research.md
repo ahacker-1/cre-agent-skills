@@ -18,7 +18,7 @@
 | Source | Publisher | URL | Publish Date | Access Date | Source Type | Notes |
 |---|---|---|---|---|---|---|
 | EDGAR Application Programming Interfaces | U.S. Securities and Exchange Commission | https://www.sec.gov/edgar/sec-api-documentation | 2025-04-08 | 2026-12-24 | Primary government | Submissions, company concept, company facts and frames endpoints; no key; update timing |
-| Accessing EDGAR Data | U.S. Securities and Exchange Commission | https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data | 2026-11-20 | 2026-12-24 | Primary government | 10 requests a second; declared User-Agent with company name and contact; blocks for non-compliance; ticker file not guaranteed accurate |
+| Accessing EDGAR Data | U.S. Securities and Exchange Commission | https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data | 2026-11-20 | 2026-12-24 | Primary government | 10 requests a second; declared User-Agent with company name and contact; non-compliant requests may be limited; ticker file not guaranteed accurate |
 
 ## Key Findings
 

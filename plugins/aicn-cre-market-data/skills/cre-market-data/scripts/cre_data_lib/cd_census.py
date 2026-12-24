@@ -163,6 +163,10 @@ def fetch_permits(state_fips, county_fips, county_name, today_year):
                                  BPS_SOURCE, url, geo, period, "units", resp.retrieved_at)
             continue
         units = {k: v["units"] for k, v in row["with_imputation"].items()}
+        if all(u is None for u in units.values()):
+            figs[key] = null_fig("County %s%s is listed in %s but every unit count is blank, so no total is reported."
+                                 % (state_fips, county_fips, fname), BPS_SOURCE, url, geo, period, "units", resp.retrieved_at)
+            continue
         total = sum(u for u in units.values() if u is not None)
         figs[key] = fig(total, BPS_SOURCE, url, geo, period, "housing units authorized by permit (all types)",
                         resp.retrieved_at, by_type=row["with_imputation"], reported_only_by_type=row["reported_only"],

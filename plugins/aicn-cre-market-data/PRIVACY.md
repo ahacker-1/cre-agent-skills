@@ -6,7 +6,7 @@ This statement covers only the `aicn-cre-market-data` plugin. The other plugins 
 
 ## What this plugin does with data
 
-When you ask a question that needs live public data, the plugin's Python script runs on your own computer and sends requests to the U.S. government and Federal Reserve websites listed below. The plugin's authors run no server and receive nothing. We do not collect, store, sell or share your data, and the script writes nothing to disk.
+When you ask a question that needs live public data, the plugin's Python script runs on your own computer and sends requests to the U.S. government and Federal Reserve websites listed below, plus Esri's ArcGIS Online service, which hosts HUD's public rent layer. The plugin's authors run no server and receive nothing. We do not collect, store, sell or share your data, and the script writes nothing to disk.
 
 ## What is sent, and to whom
 
@@ -14,7 +14,7 @@ When you ask a question that needs live public data, the plugin's Python script 
 |---|---|---|
 | geocoding.geo.census.gov (U.S. Census Bureau) | The street address or coordinates you give | Any location-based command |
 | hazards.fema.gov (FEMA) | Latitude and longitude of the property point | Flood screen and snapshot |
-| services.arcgis.com (HUD) | Latitude and longitude of the property point | Rent benchmark and snapshot |
+| services.arcgis.com (Esri's ArcGIS Online, which hosts HUD's public rent layer) | Latitude and longitude of the property point | Rent benchmark and snapshot |
 | api.bls.gov (U.S. Bureau of Labor Statistics) | County labor series IDs and a CPI series ID derived from the county code | Snapshot |
 | www2.census.gov (U.S. Census Bureau) | A request for a public county permit file | Snapshot |
 | api.census.gov (U.S. Census Bureau) | State, county and tract codes, and your Census key if you set one | ACS, only if you set a key |
@@ -32,7 +32,7 @@ Run `python3 scripts/cre_data.py egress` in the pack folder to print this table 
 
 - No analytics, no telemetry, no tracking, no accounts.
 - No keys stored. Keys are read from environment variables you set, are removed from any URL the plugin shows, and are never printed.
-- No data written to disk, no cookies, and no hosts beyond the allowlist above (the code refuses any other).
+- No data written to disk, no cookies, and no hosts beyond the allowlist above (the code refuses any other host, any non-https address, and any redirect to either).
 
 ## Your conversation
 

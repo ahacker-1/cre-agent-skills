@@ -39,7 +39,7 @@ SECRET_PARAMS = frozenset(["key", "api_key", "apikey", "registrationkey", "token
 
 
 class FetchError(Exception):
-    """kind is one of: host_blocked, network, timeout, http, parse, api."""
+    """kind is one of: host_blocked, network, timeout, http, parse, api, no_match, no_data."""
 
     def __init__(self, kind, message, status=None, url=None):
         Exception.__init__(self, message)
@@ -110,6 +110,28 @@ def redact_text(text, secrets=()):
 _last_call = {}
 
 
+class _GuardedRedirect(urllib.request.HTTPRedirectHandler):
+    """Re-applies the allowlist and https-only rule to every redirect target.
+
+    The stock handler follows a redirect to any host or scheme and forwards the Authorization
+    header with it. This one refuses a target that is not https on an allowed host, and drops
+    Authorization if the redirect moves to a different host.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parts = urllib.parse.urlsplit(newurl)
+        if parts.scheme != "https" or (parts.hostname or "") not in ALLOWED_HOSTS:
+            raise FetchError("host_blocked", "Redirect to %s refused: not https on an allowed host." %
+                             (parts.hostname or "an unknown host"), url=redact_url(newurl))
+        new = urllib.request.HTTPRedirectHandler.redirect_request(self, req, fp, code, msg, headers, newurl)
+        if new is not None and parts.hostname != (urllib.parse.urlsplit(req.full_url).hostname or ""):
+            new.remove_header("Authorization")
+        return new
+
+
+_OPENER = urllib.request.build_opener(_GuardedRedirect)
+
+
 def http_get(url, params=None, headers=None, ua=None, timeout=None, retries=None,
              min_interval=0.0, json_body=None, bearer=None, ok_statuses=(), secrets=()):
     """GET (or POST when json_body is given). Returns Response. Raises FetchError.
@@ -119,8 +141,11 @@ def http_get(url, params=None, headers=None, ua=None, timeout=None, retries=None
     """
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
-    host = urllib.parse.urlsplit(url).hostname or ""
+    split = urllib.parse.urlsplit(url)
+    host = split.hostname or ""
     shown = redact_url(url)
+    if split.scheme != "https":
+        raise FetchError("host_blocked", "Only https URLs are fetched.", url=shown)
     if host not in ALLOWED_HOSTS:
         raise FetchError("host_blocked", "Host %s is not on this tool's allowlist." % host, url=shown)
     timeout = timeout if timeout is not None else _env_float("CRE_DATA_TIMEOUT", 20)
@@ -144,7 +169,7 @@ def http_get(url, params=None, headers=None, ua=None, timeout=None, retries=None
         _last_call[host] = time.time()
         req = urllib.request.Request(url, data=data, headers=hdrs)
         try:
-            r = urllib.request.urlopen(req, timeout=timeout)
+            r = _OPENER.open(req, timeout=timeout)
             body = r.read()
             return Response(r.status, body, r.geturl(), dict(r.headers.items()), utc_now())
         except urllib.error.HTTPError as e:

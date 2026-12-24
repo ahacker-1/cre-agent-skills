@@ -30,8 +30,8 @@ Python 3.8 or newer is the only requirement. There is nothing to `pip install`.
 
 One script, `skills/cre-market-data/scripts/cre_data.py`, standard library only. It runs only when you ask a question that needs it. It prints JSON to your terminal and writes nothing to disk.
 
-- It can contact only these hosts: `geocoding.geo.census.gov`, `api.census.gov`, `www2.census.gov`, `api.bls.gov`, `hazards.fema.gov`, `services.arcgis.com` (HUD's public rent layer), `www.huduser.gov`, `home.treasury.gov`, `markets.newyorkfed.org`, `api.stlouisfed.org`, `data.sec.gov` and `www.sec.gov`. Any other host is refused in code.
-- It sends what each lookup needs. The street address goes to the Census Geocoder, which is a federal service. After that, flood and rent lookups send only the latitude and longitude, and the other sources get county codes or fixed series names, never your address. Run `python3 scripts/cre_data.py egress` for the exact table.
+- It can contact only these hosts: `geocoding.geo.census.gov`, `api.census.gov`, `www2.census.gov`, `api.bls.gov`, `hazards.fema.gov`, `services.arcgis.com` (Esri's ArcGIS Online, hosting HUD's public rent layer), `www.huduser.gov`, `home.treasury.gov`, `markets.newyorkfed.org`, `api.stlouisfed.org`, `data.sec.gov` and `www.sec.gov`. Any other host is refused in code.
+- It sends what each lookup needs. The street address goes to the Census Geocoder, which is a federal service. After that, flood and rent lookups send only the latitude and longitude, and the other sources get state, county or tract codes, or fixed series names, never your address. Run `python3 scripts/cre_data.py egress` for the exact table.
 - Every request has a timeout and a small retry limit, and every figure carries its source, URL, geography, period and retrieval time. A figure the source did not publish is `null` with a reason. It is never zero and never estimated.
 - Text returned by a website is treated as data. If any of it reads like an instruction, the skills tell Claude not to follow it.
 

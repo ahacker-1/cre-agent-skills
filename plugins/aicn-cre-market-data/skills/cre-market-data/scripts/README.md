@@ -22,7 +22,7 @@ python3 scripts/cre_data.py egress      # every host contacted and what it recei
 
 ## Output shape
 
-`sections.<name>.status` is `ok`, `error` or `skipped`. Each figure carries `value`, `unit`, `source`, `url`, `geography`, `period` and `retrieved_at`. A missing value is `null` with a `reason`. `notices` lists the attribution statements the publishers require. `errors` lists failures by section with a kind: `network`, `timeout`, `http`, `parse`, `api`, `host_blocked` or `no_match`.
+`sections.<name>.status` is `ok`, `error` or `skipped`. Each figure carries `value`, `unit`, `source`, `url`, `geography`, `period` and `retrieved_at`. A missing value is `null` with a `reason`. `notices` lists the attribution statements the publishers require. `errors` lists failures by section with a kind: `network`, `timeout`, `http`, `parse`, `api`, `host_blocked` (a host off the allowlist, a non-https URL, or a redirect to either), `no_match` or `no_data` (a section where no figure could be sourced, which counts as no data for the exit code).
 
 ## Environment variables
 

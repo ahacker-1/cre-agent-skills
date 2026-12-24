@@ -20,7 +20,7 @@
 | Geocoding Services API | U.S. Census Bureau | https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html | 2026-02 | 2026-12-24 | Primary government | Keyless; batch limit; interpolation |
 | Building Permits Survey and county file layout | U.S. Census Bureau | https://www.census.gov/construction/bps/ ; https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf | n.d.; 2022-02-09 | 2026-12-24 | Primary government | Scope, file names, layout |
 | Census API Terms of Service | U.S. Census Bureau | https://www.census.gov/data/developers/about/terms-of-service.html | n.d. | 2026-12-24 | Primary government | Notice; no identifying entities |
-| Query Limits | U.S. Census Bureau | https://www.census.gov/data/developers/guidance/api-user-guide.Query_Limits.html | 2026-05-21 | 2026-12-24 | Primary government | Key required; 50 variables |
+| Query Limits | U.S. Census Bureau | https://www.census.gov/data/developers/guidance/api-user-guide.Query_Limits.html | 2026-05-14 | 2026-12-24 | Primary government | Key required; 50 variables |
 | Key signup | U.S. Census Bureau | https://api.census.gov/data/key_signup.html | n.d. | 2026-12-24 | Primary government | Where a free key is requested (page reachable; form not used) |
 | BLS API FAQs | U.S. Bureau of Labor Statistics | https://www.bls.gov/developers/api_faqs.htm | 2023-08-30 | 2026-12-24 | Primary government | v1 and v2 limits |
 | BLS API Terms of Service | U.S. Bureau of Labor Statistics | https://www.bls.gov/developers/termsOfService.htm | n.d. | 2026-12-24 | Primary government | Statement and conduct terms |

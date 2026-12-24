@@ -36,7 +36,7 @@ def user_agent():
 
 def ua_warning(ua):
     if not re.search(r"\S+@\S+\.\S+", ua):
-        return "SEC_USER_AGENT has no contact email. The SEC asks for company name and contact details and may block requests without them."
+        return "SEC_USER_AGENT has no contact email. The SEC asks for company name and contact details and may refuse requests without them."
     return None
 
 

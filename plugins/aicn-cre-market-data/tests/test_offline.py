@@ -75,12 +75,39 @@ class CommonTests(unittest.TestCase):
 
     def test_error_message_never_holds_key(self):
         with mock.patch.dict(os.environ, {"CRE_DATA_RETRIES": "0", "CENSUS_API_KEY": "TOPSECRETKEY"}):
-            with mock.patch("urllib.request.urlopen", side_effect=OSError("boom TOPSECRETKEY")):
+            with mock.patch.object(cd_common._OPENER, "open", side_effect=OSError("boom TOPSECRETKEY")):
                 with self.assertRaises(FetchError) as c:
                     cd_common.http_get("https://api.census.gov/data/2024/acs/acs5", params={"key": "TOPSECRETKEY"},
                                        secrets=("TOPSECRETKEY",))
         self.assertNotIn("TOPSECRETKEY", json.dumps(c.exception.as_dict()))
         self.assertNotIn("TOPSECRETKEY", c.exception.url or "")
+
+    def test_http_scheme_refused(self):
+        with self.assertRaises(FetchError) as c:
+            cd_common.http_get("http://api.census.gov/data")
+        self.assertEqual(c.exception.kind, "host_blocked")
+
+    def _redirect(self, req_url, new_url, headers=None):
+        import urllib.request
+        req = urllib.request.Request(req_url, headers=headers or {})
+        h = cd_common._GuardedRedirect()
+        return h.redirect_request(req, None, 302, "Found", {}, new_url)
+
+    def test_redirect_to_unlisted_host_or_http_refused(self):
+        for target in ("https://evil.example/x?key=SECRET", "http://api.census.gov/x"):
+            with self.assertRaises(FetchError) as c:
+                self._redirect("https://api.census.gov/data", target)
+            self.assertEqual(c.exception.kind, "host_blocked")
+            self.assertNotIn("SECRET", c.exception.url or "")
+
+    def test_redirect_same_host_allowed_and_cross_host_drops_authorization(self):
+        same = self._redirect("https://api.census.gov/data", "https://api.census.gov/data/missing_key.html",
+                              {"Authorization": "Bearer T"})
+        self.assertIsNotNone(same)
+        self.assertTrue(same.has_header("Authorization"))
+        cross = self._redirect("https://www.huduser.gov/a", "https://api.census.gov/b",
+                               {"Authorization": "Bearer T"})
+        self.assertFalse(cross.has_header("Authorization"))
 
 
 class GeoTests(unittest.TestCase):
@@ -135,6 +162,15 @@ class CensusTests(unittest.TestCase):
         total = sum(v["units"] for v in row["with_imputation"].values())
         self.assertEqual(total, 1 + 2 + 0 + 2981)
         self.assertIsNone(cd_census.parse_bps(text, "99", "999"))
+
+    def test_blank_permit_cells_are_null_not_zero(self):
+        line = "2025,36,061,1,2,Blank County" + ",".join([""] * 25) + "\n"
+        listing = Response(200, b'<a href="co2611y.txt">x</a>', "u", {}, "t")
+        body = Response(200, line.encode(), "u", {}, "t")
+        with mock.patch.object(cd_census, "http_get", side_effect=lambda url, *a, **k: listing if url.endswith("/") else body):
+            figs, _ = cd_census.fetch_permits("36", "061", "Blank County", 2026)
+        for f in figs.values():
+            self.assertIsNone(f["value"])
 
     def test_latest_ytd_file(self):
         html = '<a href="co2611y.txt">x</a><a href="co2610y.txt">y</a><a href="co2611c.txt">z</a>'
@@ -281,6 +317,18 @@ class CliTests(unittest.TestCase):
         self.assertEqual(rc, 3)
         self.assertFalse(d["any_data"])
         self.assertEqual({e["section"] for e in d["errors"]}, {"treasury", "sofr"})
+
+    def test_all_null_section_is_an_error_and_exit_3(self):
+        empty = Response(200, b"<feed></feed>", "u", {}, "t")
+        buf = io.StringIO()
+        with mock.patch.object(cd_rates, "http_get", return_value=empty), redirect_stdout(buf):
+            os.environ.pop("FRED_API_KEY", None)
+            with mock.patch.object(cd_rates, "fetch_sofr", side_effect=FetchError("network", "down", None, "u")):
+                rc = cd_cli.main(["rates"])
+        d = json.loads(buf.getvalue())
+        self.assertEqual(rc, 3)
+        self.assertEqual(d["sections"]["treasury"]["status"], "error")
+        self.assertIn("no_data", {e["kind"] for e in d["errors"] if e["section"] == "treasury"})
 
     def test_usage_error(self):
         with mock.patch("sys.stderr", new=io.StringIO()):

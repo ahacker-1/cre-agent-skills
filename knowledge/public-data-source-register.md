@@ -90,7 +90,7 @@ Scope: the free U.S. public data sources used by the Market Data pack. For each 
 ## SEC EDGAR
 
 - Pages: sec.gov/edgar/sec-api-documentation and sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data.
-- `data.sec.gov` submissions and XBRL APIs need no key. Fair access: a maximum of 10 requests per second, and every automated request must declare a User-Agent with an organization name and contact details. The SEC may block IP addresses that do not comply.
+- `data.sec.gov` submissions and XBRL APIs need no key. Fair access: a maximum of 10 requests per second, and every automated request must declare a User-Agent with an organization name and contact details. Requests that do not follow this policy may be limited by the SEC.
 - Traps: the ticker-to-CIK file on `www.sec.gov` answered HTTP 403 to a generic agent with no contact detail, so a ticker lookup needs a declared agent; the ticker file is not guaranteed accurate; XBRL tags vary by filer, so a missing tag does not mean a missing figure; amounts are as reported and consolidated; filing text is third-party content.
 
 ---

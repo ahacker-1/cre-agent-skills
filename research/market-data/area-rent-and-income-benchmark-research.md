@@ -24,7 +24,7 @@
 | Understanding and Using ACS Data, ch. 7 | U.S. Census Bureau | https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020_ch07.pdf | 2020-09 | 2026-12-24 | Primary government | 90 percent confidence; standard error = margin / 1.645 |
 | Notes on ACS Estimate and Annotation Values | U.S. Census Bureau | https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html | 2026-07-20 | 2026-12-24 | Primary government | Sentinel values |
 | Census API Terms of Service | U.S. Census Bureau | https://www.census.gov/data/developers/about/terms-of-service.html | n.d. | 2026-12-24 | Primary government | Required notice; no identifying individuals or households |
-| Query Limits | U.S. Census Bureau | https://www.census.gov/data/developers/guidance/api-user-guide.Query_Limits.html | 2026-05-21 | 2026-12-24 | Primary government | Key required; 50 variables per query |
+| Query Limits | U.S. Census Bureau | https://www.census.gov/data/developers/guidance/api-user-guide.Query_Limits.html | 2026-05-14 | 2026-12-24 | Primary government | Key required; 50 variables per query |
 
 ## Key Findings
 

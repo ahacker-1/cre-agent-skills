@@ -41,10 +41,35 @@ def _locate(args):
     return None, "Give --address, or --lat and --lon."
 
 
+def _figures(x):
+    """Yield every figure dict (has value and retrieved_at) inside a nested result."""
+    if isinstance(x, dict):
+        if "value" in x and "retrieved_at" in x:
+            yield x
+        else:
+            for v in x.values():
+                for f in _figures(v):
+                    yield f
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            for f in _figures(v):
+                yield f
+
+
 def _section(out, name, fn):
-    """Run one fetcher. A failure fills an error entry and never stops the other sections."""
+    """Run one fetcher. A failure fills an error entry and never stops the other sections.
+
+    A section whose figures are all null did not return data: it is marked error (kind no_data),
+    so a run where every source came back empty exits 3, not 0.
+    """
     try:
         res = fn()
+        figs = list(_figures(res))
+        if figs and all(f["value"] is None for f in figs):
+            msg = "No figure in this section could be sourced; see each figure's reason."
+            out["sections"][name] = {"status": "error", "reason": msg, "figures": res}
+            out["errors"].append({"section": name, "kind": "no_data", "message": msg})
+            return None
         out["sections"][name] = {"status": "ok", "figures": res}
         return res
     except FetchError as e:
@@ -120,9 +145,6 @@ def cmd_flood(args):
     res = _section(out, "flood", run)
     out["notices"].append("This is a screening read of FEMA's current effective flood data, not a flood zone determination. "
                           + cd_fema.HOW_TO)
-    if res and all(v.get("value") is None for v in res.values()):
-        out["sections"]["flood"]["status"] = "error"
-        out["sections"]["flood"]["reason"] = "No flood layer returned a value."
     return _finish(out)
 
 
