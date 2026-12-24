@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- README and `docs/HOW-TO-USE.md`: Cursor is now Grok Build, and the setup steps copy a whole pack into `.agents/skills/` or `.grok/skills/`. The old step copied one `.md` file into `.cursor/rules/`, which the Grok Build desktop app ignores.
+
 ## [1.9.1] - 2026-12-24
 
 ### Fixed

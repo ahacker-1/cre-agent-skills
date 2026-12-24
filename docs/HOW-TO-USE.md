@@ -147,16 +147,23 @@ Copy-Item -Recurse .\plugins\aicn-cre-development\skills\cre-development "$HOME\
 
 ---
 
-## Cursor / Windsurf / AI Code Editors
+## Grok Build, Codex and Gemini CLI
 
-### As Rules Files
+Cursor became Grok Build on November 30, 2026.
 
-1. Copy the `.md` skill file into your project's rules directory (e.g., `.cursor/rules/` or `.windsurfrules/`)
-2. The AI assistant will automatically reference the skill when relevant
+### As Skill Packs
+
+1. Pick a pack folder under `plugins/<plugin>/skills/` (for example, `plugins/aicn-cre-acquisitions/skills/cre-due-diligence`)
+2. Copy the whole folder into your project's `.agents/skills/` (Codex, Gemini CLI, Grok Build desktop app) or `.grok/skills/` (Grok Build in the terminal)
+3. The assistant can load the pack when your request matches it
+
+Don't copy a single `.md` skill file into `.cursor/rules/`. The Grok Build desktop app ignores plain `.md` files there.
+
+Grok Build in the terminal loads a project's skills only after you trust that folder, so say yes when it asks.
 
 ### As Context Files
 
-1. Open the skill file in your editor
+1. Open or attach a single skill file
 2. Reference it in your prompt: "Following the instructions in rent-roll-analyst.md, analyze this data..."
 
 ---

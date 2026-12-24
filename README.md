@@ -20,7 +20,7 @@ The all-in-one AI platform pitch is a bad fit for how CRE work actually moves. D
 
 So I pulled every skill out.
 
-Made each one a clean, standalone file you drop into your own setup — Claude Code, Claude Projects, ChatGPT, Cursor, or any LLM-powered tool.
+Made each one a clean, standalone file you drop into your own setup — Claude Code, Codex, Grok, Gemini, Muse, ChatGPT, or any other AI tool.
 
 Then I kept going.
 
@@ -311,13 +311,13 @@ Copy-Item -Recurse .\plugins\aicn-cre-development\skills\cre-development "$HOME\
 
 1. Browse the [Skill Index](#skill-index) below
 2. Open the `.md` file for the task you need
-3. Copy its content into Claude Projects, ChatGPT Custom Instructions, Cursor rules, or any LLM system prompt
+3. Copy its content into Claude Projects, ChatGPT Custom Instructions, or any LLM system prompt
 4. Provide the inputs listed in "What You'll Need to Provide"
 5. Get structured, expert-level analysis back
 
 ### Option 3: Point an AI Agent at This Repo
 
-If you're using an AI coding agent (Claude Code, Cursor, Windsurf, etc.), you can point it at this repo and ask it to set things up for you:
+If you're using an AI coding agent (Claude Code, Codex, Grok Build, Gemini CLI, etc.), you can point it at this repo and ask it to set things up for you:
 
 ```bash
 git clone https://github.com/ahacker-1/cre-agent-skills.git
@@ -647,16 +647,23 @@ See [Claude Plugin](#claude-plugin-recommended) above for the full setup guide. 
 3. Upload knowledge base files as the GPT's "Knowledge" documents
 4. Save and use the GPT for that specific analysis task
 
-### Cursor / Windsurf / AI Code Editors
+### Grok Build, Codex and Gemini CLI
 
-Copy skill files into your editor's rules directory:
+Cursor became Grok Build on November 30, 2026. Copy a whole pack folder (it holds a `SKILL.md`, the skills and their knowledge bases) into your project's skills directory:
 
 ```bash
-# Cursor
-cp skills/due-diligence/rent-roll-analyst.md .cursor/rules/
+# Run from your project folder. Codex, Gemini CLI and the Grok Build desktop app
+mkdir -p .agents/skills
+cp -r /path/to/cre-agent-skills/plugins/aicn-cre-acquisitions/skills/cre-due-diligence .agents/skills/
 
-# Or reference via --add-dir in Cursor's Claude Code integration
+# Grok Build in the terminal
+mkdir -p .grok/skills
+cp -r /path/to/cre-agent-skills/plugins/aicn-cre-acquisitions/skills/cre-due-diligence .grok/skills/
 ```
+
+Don't copy a single `.md` skill file into `.cursor/rules/`. The Grok Build desktop app ignores plain `.md` files there. To use one skill, attach the file or paste it into your prompt.
+
+Grok Build in the terminal loads a project's skills only after you trust that folder, so say yes when it asks.
 
 ### Any LLM (API Usage)
 
