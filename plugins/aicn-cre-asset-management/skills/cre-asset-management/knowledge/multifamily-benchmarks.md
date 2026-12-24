@@ -3,24 +3,24 @@
 > **What this is:** A comprehensive reference of industry benchmarks for multifamily operating expenses, rents, occupancy standards, cap rates, per-unit valuations, financing parameters, and performance KPIs with regional adjustments and submarket calibration guidance.
 > **How to use it:** Load this knowledge base alongside any skill file that references it, or use it as a standalone reference for validating underwriting assumptions, benchmarking property performance, and conducting comparative market analysis.
 
-A comprehensive reference for underwriting, evaluating, and benchmarking multifamily investment opportunities. Figures are labelled by evidence level (see below) and should be adjusted for local market conditions, property vintage, and cycle position.
+A comprehensive reference for underwriting, evaluating, and benchmarking multifamily investment opportunities. Adjust figures for local market conditions, property vintage, and cycle position.
 
-**Sourcing (updated 2026-12-24).** A bracketed key such as [NAA24] marks a figure checked against the cited source. Anything labelled "unsourced rule of thumb" has no primary or institutional source behind it and is a screening heuristic only. Full source tables, access dates and conflicts are in `research/multifamily/multifamily-benchmarks-research.md`. Rates and spreads carry an as-of date.
+> **Evidence legend.** [U] = unsourced rule of thumb (screening only; replace with local comps or a live quote). Keys such as [NAA24] mark figures checked against the cited source. Rates and spreads carry as-of dates. Detail: `research/multifamily/`.
 
 | Key | Source |
 |---|---|
-| [NAA24] | NAA Income/Expense IQ 2024 same-store national summary (about 1,000 properties, 22 metros), published Dec 22, 2025, and its Table 1. https://naahq.org/momentum-management-navigating-elevated-costs-constrained-operating-environment |
-| [LINC25] | Lincoln Institute of Land Policy, 50-State Property Tax Comparison Study, 2025 tax year, as reported by NMHC. https://www.nmhc.org/research-insight/research-notes/2026/what-do-apartments-pay-in-taxes/ |
-| [FNM-GUIDE] | Fannie Mae Multifamily Guide, Replacement Reserve minimum (sec. 105.01). https://mfguide.fanniemae.com/node/3416 |
-| [FEMA-NFIP] | FEMA, Flood Insurance and the NFIP (Jun 14, 2021); CRS IF10988 (updated Nov 4, 2024). https://www.fema.gov/print/pdf/node/620897 |
-| [CA-BOE] | California BOE information sheet on Proposition 13 assessments. https://boe.ca.gov/pdf/pub800-10.pdf |
-| [TX-CPA] | Texas Comptroller, Report of the Texas Economic Development Act 2025 (Chapter 313 expired Dec 31, 2022). https://comptroller.texas.gov/economy/development/prop-tax/ch313/reports/96-1359-2025.php |
-| [NYC-485X] | RegWatch NYC summary of RPTL sec. 485-x (replaces expired 421-a(16)). https://regwatch.nyc/regulations/nyc-dof-485x |
-| [IRS-OZ] | IRS IR-2026-45, Apr 6, 2026 (Opportunity Zone incentive made permanent). https://www.irs.gov/newsroom/treasury-irs-provide-guidance-to-states-for-nominating-census-tracts-as-qualified-opportunity-zones-under-the-one-big-beautiful-bill |
-| [FRED] | FRED DGS10 and SOFR series, St. Louis Fed. https://fred.stlouisfed.org/series/DGS10 |
-| [CBRE-H1] | CBRE U.S. Cap Rate Survey H1 2026 (Aug 12, 2026; class and market tables are gated). https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026 |
-| [NMQ] | Northmarq rates and spreads sheet dated Dec 18, 2026. https://www.northmarq.com/insights/rates-spreads |
-| [FRE-FR] [FRE-SM] [FNM-CONV] [FNM-SMALL] [HUD-ML] [CREFC] [IRELS] | Agency, HUD, CREFC and interagency lending sources used in the financing section; full URLs are in `knowledge/lender-criteria.md` and `research/multifamily/lender-criteria-research.md`. |
+| [NAA24] | NAA, Income/Expense IQ 2024 summary, Dec 22, 2025. https://naahq.org/momentum-management-navigating-elevated-costs-constrained-operating-environment |
+| [LINC25] | Lincoln Institute 50-State Study (2025) via NMHC, 2026. https://www.nmhc.org/research-insight/research-notes/2026/what-do-apartments-pay-in-taxes/ |
+| [FNM-GUIDE] | Fannie Mae Guide sec. 105.01, n.d. https://mfguide.fanniemae.com/node/3416 |
+| [FEMA-NFIP] | FEMA, Flood Insurance and the NFIP, Jun 14, 2021 (CRS IF10988, Nov 4, 2024). https://www.fema.gov/print/pdf/node/620897 |
+| [CA-BOE] | California BOE, Prop 13 information sheet, 2025. https://boe.ca.gov/pdf/pub800-10.pdf |
+| [TX-CPA] | Texas Comptroller, Ch. 313 report, 2025. https://comptroller.texas.gov/economy/development/prop-tax/ch313/reports/96-1359-2025.php |
+| [NYC-485X] | RegWatch NYC, RPTL 485-x, n.d. https://regwatch.nyc/regulations/nyc-dof-485x |
+| [IRS-OZ] | IRS, IR-2026-45, Apr 6, 2026. https://www.irs.gov/newsroom/treasury-irs-provide-guidance-to-states-for-nominating-census-tracts-as-qualified-opportunity-zones-under-the-one-big-beautiful-bill |
+| [FRED] | St. Louis Fed, DGS10 and SOFR, daily. https://fred.stlouisfed.org/series/DGS10 |
+| [CBRE-H1] | CBRE Cap Rate Survey H1 2026, Aug 12, 2026 (tables gated). https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026 |
+| [NMQ] | Northmarq rate sheet, Dec 18, 2026. https://www.northmarq.com/insights/rates-spreads |
+| [FRE-FR] [FRE-SM] [FNM-CONV] [FNM-SMALL] [HUD-ML] [CREFC] [IRELS] | Financing sources; details and URLs in `knowledge/lender-criteria.md`. |
 
 ---
 
@@ -30,29 +30,27 @@ Operating expenses are the single largest controllable factor in multifamily NOI
 
 ### By Property Class
 
-> **Status (2026-12-24):** The "NAA24 average" column is cited and applies to all classes together (same-store, about 1,000 properties). The Class A/B/C columns are unsourced rules of thumb; NAA's national summary does not split by class. Where a rule-of-thumb band conflicted with NAA24 it was corrected or replaced, as noted.
+> Evidence: NAA24 column cited (all classes, same-store); Class A/B/C columns [U].
 
 | Expense Category | NAA24 avg ($/unit/yr) | Class A | Class B | Class C |
 |---|---|---|---|---|
 | Insurance | $777 (up 10.8% yoy, after about +25% in 2023) [NAA24] | Get a quote; class split unsourced | Get a quote | Get a quote |
 | Property Taxes | $2,193 [NAA24] | Market dependent | Market dependent | Market dependent |
 | Maintenance & Repairs | $1,098 [NAA24] | $800 - $1,000 | $900 - $1,200 | $1,000 - $1,400 |
-| Management Fee | $620/yr, about $52/unit/mo, about 2.95% of income [NAA24] | $52 - $90/unit/mo (rule of thumb; earlier $80-100 band conflicted with NAA24) | $50 - $75/unit/mo | $45 - $65/unit/mo |
-| Turnover Cost (per turn) | NAA reports only a $28/unit/yr turnover line, not a cost per turn | $2,000 - $3,000 | $1,500 - $2,500 | $1,200 - $2,000 |
-| CapEx Reserves | Not an NAA operating line. Fannie Mae minimum Replacement Reserve is the greater of its calculation or $250/unit/yr [FNM-GUIDE] | $350 - $500 | $300 - $450 | $250 - $400 |
+| Management Fee | $620/yr, about $52/unit/mo, about 2.95% of income [NAA24] | $52 - $90/unit/mo [U] | $50 - $75/unit/mo | $45 - $65/unit/mo |
+| Turnover Cost (per turn) | NAA reports only a $28/unit/yr turnover line | $2,000 - $3,000 | $1,500 - $2,500 | $1,200 - $2,000 |
+| CapEx Reserves | Not an NAA operating line; Fannie Mae minimum reserve is the greater of its calculation or $250/unit/yr [FNM-GUIDE] | $350 - $500 | $300 - $450 | $250 - $400 |
 | Utilities (owner-paid) | $1,304 (water/sewer $485) [NAA24] | $1,200 - $2,000 | $1,000 - $1,800 | $800 - $1,500 |
 | Payroll / On-site Staff | $1,826 [NAA24] | $1,200 - $2,000 | $800 - $1,500 | $500 - $1,000 |
 | Marketing / Advertising | $187 advertising; $292 total leasing [NAA24] | $200 - $400 | $150 - $350 | $100 - $250 |
 | Administrative / G&A | $457 [NAA24] | $300 - $500 | $250 - $400 | $200 - $350 |
 | Landscaping / Grounds | $168 [NAA24] | $200 - $400 | $150 - $350 | $100 - $250 |
 | Contract Services | Not separately reported in the NAA summary | $300 - $600 | $250 - $500 | $200 - $400 |
-| **Total OpEx** | **$8,657 including $2,998 of taxes and insurance (about $5,659 excluding them, derived)** [NAA24] | Unsourced; stated before without saying whether taxes are included | Unsourced | Unsourced |
-
-NAA24 context: total income $21,017, NOI $12,361 per unit per year (NOI margin about 58.8%, opex ratio about 41.2%).
+| **Total OpEx** | **$8,657 including $2,998 taxes and insurance (about $5,659 excluding, derived)** [NAA24] | [U]; whether taxes are included is not stated | [U] | Unsourced |
 
 ### By Region
 
-> **Status (2026-12-24): unsourced rule of thumb.** Regional totals have no cited source; compare them with the NAA24 national average of $8,657 per unit including taxes and insurance, and replace with local data.
+> Evidence: [U]; NAA24 national is $8,657 per unit including taxes and insurance.
 
 | Region | Avg OpEx ($/unit/yr) | Key Cost Drivers |
 |---|---|---|
@@ -64,9 +62,9 @@ NAA24 context: total income $21,017, NOI $12,361 per unit per year (NOI margin a
 
 ### Property Taxes: What a Source Supports
 
-> **Status (2026-12-24):** The earlier "top 10 states by effective rate" table and the "low-tax states" list had no source and were removed. State-level ranges for multifamily cannot be read from a single published table; underwrite from the actual tax bill, the assessor's methodology and any pending reassessment.
+> Evidence: no single state-level source; underwrite from the actual tax bill. Model rates below.
 
-Cited reference points ([LINC25], a hypothetical apartment valued at $600,000 plus $30,000 of fixtures, located in each state's largest city, 2025 tax year):
+Model rates [LINC25]: hypothetical $600,000 apartment plus $30,000 fixtures in each state's largest city, 2025 tax year:
 
 | City | Effective apartment tax rate | Note |
 |---|---|---|
@@ -78,11 +76,11 @@ Cited reference points ([LINC25], a hypothetical apartment valued at $600,000 pl
 | Denver, CO | 0.459% | 0.642% in 2019 |
 | Honolulu, HI | 0.33% | Lowest in the 2025 study |
 
-Apartments faced an effective rate on average 46% above the median owner-occupied house in 2025, the highest ratio since 2008 [LINC25]. These are model rates for one city per state, not state averages and not underwriting rates for a specific asset. NAA24 reports real estate taxes of $2,193 per unit per year for same-store properties.
+Apartments paid on average 46% more than the median owner-occupied house in 2025, the highest ratio since 2008 [LINC25]. Model rates, not state averages. NAA24 real estate taxes: $2,193 per unit per year.
 
 ### By Unit Count (Economies of Scale)
 
-> **Status (2026-12-24): unsourced rule of thumb, partly conflicting with NAA24.** NAA24 reports an average management fee of about 2.95% of income (about $52/unit/mo) for large same-store properties. The fee bands below, especially 8-10% for small properties, are not supported by a cited source; confirm with actual management agreements.
+> Evidence: [U]. NAA24 average fee is about 2.95% of income (about $52/unit/mo), so these bands are not supported for large properties.
 
 | Property Size | Mgmt Fee (% of EGI) | Mgmt Fee ($/unit/mo) | Staffing Model | Total OpEx Impact |
 |---|---|---|---|---|
@@ -94,26 +92,24 @@ Apartments faced an effective rate on average 46% above the median owner-occupie
 
 ### Insurance Deep Dive
 
-Insurance costs escalated sharply after 2022 and deserve special attention in underwriting.
-
 - **National average**: $777 per unit per year in NAA24, up 10.8% in 2024 after about 25% in 2023 [NAA24].
-- **Base property insurance (non-coastal)**: $400 - $600/unit/year. Unsourced rule of thumb; sits below the NAA24 average, so treat it as a floor, not a budget.
-- **Coastal / hurricane zones**: $800 - $1,500/unit/year. Unsourced rule of thumb.
-- **Earthquake zones**: Add $100 - $300/unit/year. Unsourced rule of thumb.
-- **Flood zones (FEMA)**: Add $200 - $800/unit/year depending on zone. Unsourced rule of thumb.
-- **Liability / umbrella**: $50 - $150/unit/year. Unsourced rule of thumb.
-- **Trend**: The earlier "10-25% annually since 2020" claim was replaced by the NAA24 datapoints above (about +25% in 2023, +10.8% in 2024).
-- **Underwriting practice**: Use an actual quote. As a stress case, test a further increase of 10-25%; the 5-10% minimum escalation used previously is an unsourced rule of thumb and is below the last two NAA24 years.
+- **Base property insurance (non-coastal)**: $400 - $600/unit/year. [U]; below the NAA24 average, so a floor, not a budget.
+- **Coastal / hurricane zones**: $800 - $1,500/unit/year. [U].
+- **Earthquake zones**: Add $100 - $300/unit/year. [U].
+- **Flood zones (FEMA)**: Add $200 - $800/unit/year depending on zone. [U].
+- **Liability / umbrella**: $50 - $150/unit/year. [U].
+- **Trend**: about +25% in 2023 and +10.8% in 2024 [NAA24].
+- **Underwriting practice**: Use an actual quote. As a stress case, test a further increase of 10-25%; a 5-10% minimum escalation is [U] and is below the last two NAA24 years.
 
 ### Management Fee Structures
 
-> **Status (2026-12-24):** Percentage ranges below are unsourced rules of thumb except where marked. NAA24 reports about 2.95% of income, about $52/unit/mo, as the same-store average [NAA24], so a 5-8% "standard" is not supported for large properties.
+> Evidence: [U] except as marked. NAA24 average is about 2.95% of income [NAA24], so 5-8% is not supported for large properties.
 
-- **Percentage of EGI**: Most common structure. Roughly 3% for large institutional properties up to 10% for small, intensive properties (unsourced rule of thumb).
-- **Per-unit fee**: Alternative structure, $50 - $100/unit/month (unsourced rule of thumb; NAA24 average is about $52).
+- **Percentage of EGI**: Most common structure. Roughly 3% for large institutional properties up to 10% for small, intensive properties [U].
+- **Per-unit fee**: Alternative structure, $50 - $100/unit/month [U]; NAA24 average is about $52.
 - **Hybrid**: Base percentage plus incentive fees for occupancy or NOI targets.
-- **Self-management**: Viable at 50+ units for experienced operators. Savings of 2-4% of EGI are an unsourced rule of thumb and exceed the NAA24 average fee of about 2.95%, so verify.
-- **Additional fees to watch**: Lease-up fees, construction management fees, acquisition/disposition fees. Typical levels (one month's fee per lease, 5-10% of project cost, 0.5-1% of price) are unsourced rules of thumb.
+- **Self-management**: Viable at 50+ units for experienced operators. Savings of 2-4% of EGI [U] exceed the NAA24 average fee of about 2.95%, so verify.
+- **Additional fees to watch**: Lease-up fees, construction management fees, acquisition/disposition fees. Typical levels (one month's fee per lease, 5-10% of project cost, 0.5-1% of price) [U].
 
 ---
 
@@ -121,7 +117,7 @@ Insurance costs escalated sharply after 2022 and deserve special attention in un
 
 ### Average Monthly Rents by Unit Type and Class
 
-> **Status (2026-12-24): unsourced rule of thumb.** Rent levels and growth rates date to early 2026 or earlier and have no cited source. Replace with current rent comps, Census ACS median gross rent for the tract, or a cited market report.
+> Evidence: [U], likely stale; use current comps or Census ACS.
 
 | Unit Type | Class A | Class B | Class C |
 |---|---|---|---|
@@ -134,7 +130,7 @@ Insurance costs escalated sharply after 2022 and deserve special attention in un
 
 ### Rent per Square Foot Benchmarks
 
-> **Status (2026-12-24): unsourced rule of thumb.** Rent levels and growth rates date to early 2026 or earlier and have no cited source. Replace with current rent comps, Census ACS median gross rent for the tract, or a cited market report.
+> Evidence: [U], likely stale; use current comps or Census ACS.
 
 | Market Tier | Class A ($/SF/mo) | Class B ($/SF/mo) | Class C ($/SF/mo) |
 |---|---|---|---|
@@ -145,7 +141,7 @@ Insurance costs escalated sharply after 2022 and deserve special attention in un
 
 ### Rent Growth Rates by Market Tier
 
-> **Status (2026-12-24): unsourced rule of thumb.** Rent levels and growth rates date to early 2026 or earlier and have no cited source. Replace with current rent comps, Census ACS median gross rent for the tract, or a cited market report.
+> Evidence: [U], likely stale; use current comps or Census ACS.
 
 | Market Tier | Annual Growth (Stabilized) | Peak Cycle Growth | Downturn Expectation | Recovery Speed |
 |---|---|---|---|---|
@@ -163,7 +159,7 @@ Insurance costs escalated sharply after 2022 and deserve special attention in un
 
 ### Rent-to-Income Ratios
 
-> **Status (2026-12-24): widely used convention, not independently cited here.** The 30% of income affordability benchmark is a common standard, but no source was opened for this update; the bands below it are unsourced rules of thumb.
+> Evidence: 30% is a common convention, not cited here; bands [U].
 
 - **Target**: 30% of median household income (widely accepted standard)
 - **Affordable threshold**: 25-30% (strong demand, low default risk)
@@ -175,7 +171,7 @@ Insurance costs escalated sharply after 2022 and deserve special attention in un
 
 ### Loss-to-Lease Analysis
 
-> **Status (2026-12-24):** The bands are an unsourced rule of thumb. For reference, NAA24 reports loss to lease of $835 per unit per year against rent of $21,502, about 3.9% [NAA24].
+> Evidence: bands [U]. NAA24: loss to lease $835/unit/yr, about 3.9% of rent of $21,502 [NAA24].
 
 Loss-to-lease measures the difference between current in-place rents and achievable market rents.
 
@@ -193,7 +189,7 @@ Loss-to-lease measures the difference between current in-place rents and achieva
 
 ### Ancillary Income Benchmarks
 
-> **Status (2026-12-24):** Individual line items below are unsourced rules of thumb. NAA24 reports total other income of $1,482 per unit per year, about $124/unit/mo and about 7.1% of total income [NAA24]. The earlier "total ancillary $150-400/mo, 8-15% of revenue" row conflicted with that and was replaced.
+> Evidence: line items [U]. NAA24: other income $1,482/unit/yr, about $124/mo, 7.1% of income [NAA24].
 
 | Revenue Source | Typical $/unit/mo | Implementation Notes |
 |---|---|---|
@@ -206,7 +202,7 @@ Loss-to-lease measures the difference between current in-place rents and achieva
 | Cable/internet bulk | $10 - $30 | Bulk contract with provider, mark up to tenant. |
 | Application fees | $5 - $15 (amortized) | $50-100 per application, allocated across units. |
 | Late fees | $10 - $25 (amortized) | 3-5% of tenants pay late each month. |
-| **Total ancillary** | **NAA24 same-store average about $124/unit/mo, about 7.1% of total income [NAA24]. Premium or value-add properties can exceed it (unsourced).** | **Replaces the earlier $150 - $400 and 8-15% claim** |
+| **Total ancillary** | **NAA24 average about $124/unit/mo, 7.1% of income [NAA24]; premium properties can exceed it [U]** | **Line items below [U]** |
 
 ---
 
@@ -214,7 +210,7 @@ Loss-to-lease measures the difference between current in-place rents and achieva
 
 ### Physical Occupancy Benchmarks
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Occupancy Level | Rating | Interpretation | Action |
 |---|---|---|---|
@@ -228,7 +224,7 @@ Loss-to-lease measures the difference between current in-place rents and achieva
 
 ### Economic Occupancy vs Physical Occupancy
 
-> **Status (2026-12-24):** The thresholds are unsourced rules of thumb. NAA24 reference points per unit per year: vacancy loss $1,323 (about 6.2% of rent of $21,502), concessions $82, bad debt $75 (about 0.35% of rent), loss to lease $835 [NAA24].
+> Evidence: thresholds [U]. NAA24 per unit/yr: vacancy loss $1,323 (6.2% of rent of $21,502), concessions $82, bad debt $75 (0.35%), loss to lease $835 [NAA24].
 
 Economic occupancy is the more meaningful metric because it captures actual revenue collection.
 
@@ -245,7 +241,7 @@ Economic occupancy is the more meaningful metric because it captures actual reve
 
 ### Seasonal Occupancy Patterns
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Season | Typical Impact | Notes |
 |---|---|---|
@@ -258,7 +254,7 @@ Economic occupancy is the more meaningful metric because it captures actual reve
 
 ### Lease Renewal Metrics
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Metric | Strong | Average | Weak |
 |---|---|---|---|
@@ -276,7 +272,7 @@ Economic occupancy is the more meaningful metric because it captures actual reve
 
 ### By Market Tier
 
-> **Status (2026-12-24): unsourced rule of thumb, likely stale.** These ranges were set in January 2026 with no source. CBRE's H1 2026 survey (Aug 12, 2026) reports cap rates broadly flat, but its class and market tables are gated, so no replacement figures could be cited [CBRE-H1]. Pull current figures from a cap rate survey or recent comps.
+> Evidence: [U], likely stale. CBRE H1 2026: cap rates broadly flat; class tables gated [CBRE-H1].
 
 | Market Tier | Class A | Class B | Class C | Value-Add |
 |---|---|---|---|---|
@@ -287,7 +283,7 @@ Economic occupancy is the more meaningful metric because it captures actual reve
 
 ### By Property Vintage / Strategy
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Strategy | Typical Cap Rate Spread | Description |
 |---|---|---|
@@ -299,20 +295,18 @@ Economic occupancy is the more meaningful metric because it captures actual reve
 
 ### Cap Rate Spread Over Treasuries
 
-> **Status (2026-12-24):** The spread bands and the "historical average" were unsourced and are marked so. They are not valid in the current rate regime: the 10-year Treasury yield was 5.02% on Dec 22, 2026 [FRED], so a spread of 150-200 bps would require cap rates of about 6.5-7%. Compute the spread from a current, sourced cap rate and the current 10-year yield before using any band.
+> Evidence: bands and historical average [U]; not valid at today's rates (10-year Treasury 5.02% on Dec 22, 2026 [FRED]). Compute it from a current sourced cap rate.
 
-| Spread Level | Interpretation (unsourced rule of thumb, calibrated to lower-rate periods) |
+| Spread Level | Interpretation [U], calibrated to lower-rate periods |
 |---|---|
 | 200+ bps | Historically wide. Attractive entry point for buyers. |
 | 150-200 bps | Normal / fair value range. |
 | 100-150 bps | Tight. |
 | Below 100 bps | Very tight. Limited margin of safety. |
 
-A near-zero or negative spread means debt costs more than the going-in yield (negative leverage). Test it directly with the DSCR and debt yield checks in the Financing Standards section.
-
 ### Cap Rate Compression/Expansion Factors
 
-> **Status (2026-12-24): qualitative directional factors, not figures.** No source needed beyond general market logic.
+> Evidence: qualitative, no figures.
 
 | Factor | Effect on Cap Rates |
 |---|---|
@@ -331,7 +325,7 @@ A near-zero or negative spread means debt costs more than the going-in yield (ne
 
 ### Price Per Unit by Market Tier
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Market Tier | Class A ($/unit) | Class B ($/unit) | Class C ($/unit) |
 |---|---|---|---|
@@ -342,7 +336,7 @@ A near-zero or negative spread means debt costs more than the going-in yield (ne
 
 ### Replacement Cost Analysis
 
-> **Status (2026-12-24): unsourced rule of thumb.** Construction cost ranges vary widely by market and year; replace with a current cost estimate from a contractor or a cited cost index.
+> Evidence: [U]. Use a current cost estimate.
 
 Replacement cost provides a floor for property valuation in strong markets.
 
@@ -359,7 +353,7 @@ Replacement cost provides a floor for property valuation in strong markets.
 
 ### Price Per Square Foot
 
-> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and replace with local comps or a cited survey before relying on them.
+> Evidence: [U].
 
 | Market Tier | Class A ($/SF) | Class B ($/SF) | Class C ($/SF) |
 |---|---|---|---|
@@ -372,29 +366,29 @@ Replacement cost provides a floor for property valuation in strong markets.
 
 ## Financing Standards
 
-> **Status (2026-12-24):** Agency, HUD and regulatory figures below were checked against the program documents named in each row. CMBS figures are observed pool averages (CREFC, data through Oct 9, 2026), not underwriting limits. Cells marked "unsourced" have no cited source and are screening heuristics. Rates carry an as-of date. Detail and URLs: `knowledge/lender-criteria.md`.
+> Evidence: cells with a key are cited; CMBS cells are pool averages (CREFC, data to Oct 9, 2026), not limits; [U] = unsourced. Rates as of Dec 18, 2026.
 
 ### Typical Loan Parameters by Source
 
 | Parameter | Agency (Fannie/Freddie) | HUD 223(f) | CMBS | Bank | Bridge | Life Co |
 |---|---|---|---|---|---|---|
-| Max LTV | Freddie fixed-rate: 75% (5 to under 7 yr), 80% (7 yr and over) [FRE-FR]. Fannie conventional: up to 80% [FNM-CONV] | 87% market-rate; 90% affordable [HUD-ML] | Observed average, multifamily-only conduits: 69.1% [CREFC] | Supervisory limit 85% for completed property, 80% for multifamily construction [IRELS]; own policy 65-70% (unsourced) | 70% - 80% (unsourced) | 55% - 65% (unsourced) |
-| Min DSCR | 1.25x [FRE-FR][FNM-CONV] | 1.15x market-rate; 1.11x affordable [HUD-ML] | 1.25x - 1.35x (unsourced) | 1.20x - 1.30x (unsourced) | 1.0x on I/O (unsourced) | 1.40x+ (unsourced) |
-| Debt Yield | Not stated in the Freddie or Fannie term sheets read; the earlier 7-8% figure is unsourced | Not a HUD sizing test in ML 2025-03 | Observed average, multifamily-only conduits: 8.1% [CREFC]; other conduit pools 12-16% | N/A | N/A | 9% - 10% (unsourced) |
+| Max LTV | Freddie fixed-rate 75% (5 to <7 yr), 80% (7+ yr) [FRE-FR]; Fannie up to 80% [FNM-CONV] | 87% market-rate; 90% affordable [HUD-ML] | Pool average, multifamily-only conduits: 69.1% [CREFC] | Supervisory limit 85% completed, 80% construction [IRELS]; policy 65-70% [U] | 70% - 80% [U] | 55% - 65% [U] |
+| Min DSCR | 1.25x [FRE-FR][FNM-CONV] | 1.15x market-rate; 1.11x affordable [HUD-ML] | 1.25x - 1.35x [U] | 1.20x - 1.30x [U] | 1.0x on I/O [U] | 1.40x+ [U] |
+| Debt Yield | Not in the agency term sheets read; 7-8% is [U] | Not a HUD sizing test in ML 2025-03 | Pool average, multifamily-only conduits: 8.1% [CREFC]; other conduit pools 12-16% | N/A | N/A | 9% - 10% [U] |
 | Rate Type | Fixed or floating | Fixed | Fixed | Fixed or floating | Floating | Fixed |
-| Term | Freddie fixed 5-10 yr (up to 30 if not securitized) [FRE-FR]; Fannie 5-30 yr [FNM-CONV] | 35 yr fully amortizing (see lender-criteria) | 5, 7, 10 yr | 3 - 7 yr (unsourced) | 1 - 3 yr (unsourced) | 10 - 30 yr (unsourced) |
-| Amortization | Up to 30 yr [FRE-FR][FNM-CONV] | 35 yr | 30 yr (unsourced) | 25 yr (unsourced) | Interest only | 25 - 30 yr (unsourced) |
-| Recourse | Non-recourse with carve-outs [FRE-FR]; Fannie non-recourse for most loans over $750K [FNM-CONV] | Non-recourse typical | Non-recourse (carve-outs) | Often full recourse (unsourced) | Varies | Non-recourse |
-| Loan Size | Freddie fixed-rate min $10M [FRE-FR]; Freddie Conventional Small about $2M-$10M [FRE-SM]; Fannie Small Mortgage up to $9M [FNM-SMALL] | See lender-criteria | $2M+ (unsourced) | $500K - $25M (unsourced) | $1M - $50M+ (unsourced) | $5M+ (unsourced) |
-| Occupancy at close | Freddie: at least 90% of units occupied for the three months before closing [FRE-GUIDE]; Fannie: stabilized, typically 90% for 90 days [FNM-CONV] | See lender-criteria | Lender-specific | Lender-specific | N/A | Lender-specific |
-| Prepayment | Fannie: yield maintenance (fixed); Freddie: 2-year lockout after securitization, then defeasance [FRE-FR] | Declining premium (see lender-criteria) | Defeasance | Minimal (unsourced) | None or 1% (unsourced) | Yield maintenance (unsourced) |
-| Timeline | 45 - 60 days (unsourced) | Longer (unsourced) | 60 - 90 days (unsourced) | 30 - 45 days (unsourced) | 14 - 30 days (unsourced) | 60 - 90 days (unsourced) |
+| Term | Freddie 5-10 yr (up to 30 if not securitized) [FRE-FR]; Fannie 5-30 yr [FNM-CONV] | 35 yr fully amortizing (see lender-criteria) | 5, 7, 10 yr | 3 - 7 yr [U] | 1 - 3 yr [U] | 10 - 30 yr [U] |
+| Amortization | Up to 30 yr [FRE-FR][FNM-CONV] | 35 yr | 30 yr [U] | 25 yr [U] | Interest only | 25 - 30 yr [U] |
+| Recourse | Non-recourse with carve-outs [FRE-FR]; Fannie non-recourse for most loans over $750K [FNM-CONV] | Non-recourse typical | Non-recourse (carve-outs) | Often full recourse [U] | Varies | Non-recourse |
+| Loan Size | Freddie fixed-rate min $10M [FRE-FR]; Freddie Conventional Small about $2M-$10M [FRE-SM]; Fannie Small up to $9M [FNM-SMALL] | See lender-criteria | $2M+ [U] | $500K - $25M [U] | $1M - $50M+ [U] | $5M+ [U] |
+| Occupancy at close | Freddie: 90% of units occupied for 3 months before closing [FRE-GUIDE]; Fannie: typically 90% for 90 days [FNM-CONV] | See lender-criteria | Lender-specific | Lender-specific | N/A | Lender-specific |
+| Prepayment | Fannie: yield maintenance (fixed); Freddie: 2-year lockout, then defeasance [FRE-FR] | Declining premium (see lender-criteria) | Defeasance | Minimal [U] | None or 1% [U] | Yield maintenance [U] |
+| Timeline | 45 - 60 days [U] | Longer [U] | 60 - 90 days [U] | 30 - 45 days [U] | 14 - 30 days [U] | 60 - 90 days [U] |
 
 ### DSCR Calculation
 
 **DSCR** = Net Operating Income / Annual Debt Service
 
-> The 1.25x agency threshold is cited above; the other interpretation bands are unsourced rules of thumb.
+> Evidence: 1.25x agency threshold cited above; other bands [U].
 
 | DSCR Level | Interpretation | Lender Comfort |
 |---|---|---|
@@ -402,38 +396,38 @@ Replacement cost provides a floor for property valuation in strong markets.
 | 1.35x - 1.50x | Strong | Comfortable for all lender types |
 | 1.25x - 1.35x | Adequate | Meets the Freddie and Fannie 1.25x minimums [FRE-FR][FNM-CONV] |
 | 1.15x - 1.25x | Thin | HUD market-rate minimum is 1.15x [HUD-ML]; banks may require additional collateral |
-| 1.00x - 1.15x | Marginal | Bridge/transitional only (unsourced) |
+| 1.00x - 1.15x | Marginal | Bridge/transitional only [U] |
 | Below 1.00x | Negative leverage | Cash flow does not cover debt service |
 
 ### Debt Yield Calculation
 
 **Debt Yield** = Net Operating Income / Loan Amount x 100
 
-> Status: unsourced rule of thumb. The agency "7%-8%" label was removed because neither agency term sheet read states a debt yield minimum. CMBS pool averages are in the table above [CREFC].
+> Evidence: [U]; CMBS pool averages above [CREFC].
 
 | Debt Yield | Interpretation |
 |---|---|
 | 10%+ | Strong. Conservative leverage. |
-| 8% - 10% | Adequate. In line with multifamily-only conduit pool averages (8.1%) [CREFC]. |
+| 8% - 10% | Adequate. Multifamily-only conduit pool average 8.1% [CREFC]. |
 | 7% - 8% | Moderate. |
 | Below 7% | Aggressive leverage. Limited lender options. |
 
 ### Rate Benchmarks (Typical Spreads)
 
-> **As of Dec 18, 2026** (Northmarq rate sheet [NMQ]: 5-year Treasury 4.82%, 10-year Treasury 4.98%, 30-day average SOFR 4.00%). FRED shows the 10-year Treasury at 5.02% on Dec 22, 2026 and SOFR at 4.19% on Dec 23, 2026 [FRED]. Spreads move with the market; verify with a current quote.
+> **As of Dec 18, 2026** [NMQ]: 5-year Treasury 4.82%, 10-year 4.98%, 30-day average SOFR 4.00%. FRED: 10-year 5.02% on Dec 22, 2026; SOFR 4.19% on Dec 23, 2026 [FRED].
 
 | Loan Type | Benchmark | Spread (as of Dec 18, 2026) | All-In Rate Range |
 |---|---|---|---|
 | Fannie Mae, 10-year fixed | 10yr Treasury | +100 - 160 bps by leverage tier (55% to 80% LTV) [NMQ] | 5.98% - 6.58% [NMQ] |
-| Freddie Mac CME, 10-year fixed | 10yr Treasury | +95 - 135 bps by leverage tier [NMQ] | About 5.9% - 6.3% (derived from spread and 4.98% Treasury) |
+| Freddie Mac CME, 10-year fixed | 10yr Treasury | +95 - 135 bps by leverage tier [NMQ] | About 5.9% - 6.3% (derived) |
 | CMBS, 10-year | 10yr Treasury / Swaps | +175 - 225 bps [NMQ] | 6.73% - 7.23% [NMQ] |
 | Life Company, 10-year | 10yr Treasury | +115 - 170 bps by leverage tier [NMQ] | About 6.1% - 6.7% (derived) |
-| Bank (fixed) | 5yr Treasury / Swaps | Unsourced; earlier +200-300 bps not verified | Not quoted |
-| Bank (floating) | SOFR | Unsourced; earlier +200-350 bps not verified | Not quoted |
-| Bridge | SOFR | Unsourced; earlier +300-600 bps not verified | Not quoted |
-| Mezzanine / Pref Equity | N/A | Unsourced | Earlier 10-15%+ is an unsourced rule of thumb |
+| Bank (fixed) | 5yr Treasury / Swaps | 5yr Treasury/Swaps + 200-300 bps [U] | Not quoted |
+| Bank (floating) | SOFR | SOFR + 200-350 bps [U] | Not quoted |
+| Bridge | SOFR | SOFR + 300-600 bps [U] | Not quoted |
+| Mezzanine / Pref Equity | N/A | [U] | 10-15%+ [U] |
 
-**Correction note**: the earlier January 2026 table showed agency +170-220 bps, CMBS +200-280 bps and life company +150-200 bps. Each was wider than the Dec 18, 2026 quotes above and was replaced. Rates are highly market-dependent; verify with current quotes.
+Rates are highly market-dependent; verify with current quotes.
 
 ---
 
@@ -441,7 +435,7 @@ Replacement cost provides a floor for property valuation in strong markets.
 
 ### Income Statement KPIs
 
-> **Status (2026-12-24):** NAA24 same-store reference points per unit per year: total income $21,017, NOI $12,361 (margin about 58.8%), operating expenses $8,657 (ratio about 41.2%), bad debt $75 (about 0.35% of rent), concessions $82 [NAA24]. The "Average" NOI margin and expense ratio bands are consistent with these. The Strong/Weak bands and the other KPIs in this section (including growth, capital efficiency, operations and investor returns) are unsourced rules of thumb.
+> Evidence: NAA24 per unit/yr: income $21,017, NOI $12,361 (58.8%), opex $8,657 (41.2%), bad debt $75 (0.35% of rent), concessions $82 [NAA24]; "Average" bands consistent. Strong/Weak bands and other KPIs [U].
 
 | KPI | Strong | Average | Weak | Formula |
 |---|---|---|---|---|
@@ -487,7 +481,7 @@ Replacement cost provides a floor for property valuation in strong markets.
 
 ## Quick Reference: Red Flags in Underwriting
 
-> **Status (2026-12-24): unsourced rules of thumb** derived from the benchmarks above. The insurance row is anchored to NAA24: insurance rose about 25% in 2023 and 10.8% in 2024 on average, so a large increase can reflect the market rather than claims history.
+> Evidence: [U]. NAA24: insurance rose about 25% in 2023 and 10.8% in 2024, so a large increase can reflect the market.
 
 | Red Flag | What It May Indicate |
 |---|---|
@@ -514,7 +508,7 @@ The benchmarks throughout this document represent national averages and broad re
 
 ### 1. Cost of Living (COL) Multipliers
 
-> **Status (2026-12-24): unsourced rule of thumb.** The metro tiers and the rent and expense multipliers in this subsection (through the category-specific table) have no cited source. Treat them as adjustment placeholders and calibrate to local comps.
+> Evidence: [U] (tiers and multipliers through the category table); calibrate to local comps.
 
 Metro areas are classified into tiers based on their cost of living index relative to the national average. Apply the appropriate multiplier to adjust national benchmarks to local reality.
 
@@ -574,7 +568,7 @@ Properties located in FEMA-designated flood zones, hurricane-prone coastal areas
 
 #### Flood Zone Adjustments (FEMA Designations)
 
-> **Status (2026-12-24):** The NFIP limits below are cited [FEMA-NFIP]. The zone names and every dollar and percentage adjustment are unsourced rules of thumb; zone naming follows older FEMA maps, so confirm the current designation on the property's FIRM.
+> Evidence: NFIP limits cited [FEMA-NFIP]; zone names follow older FEMA maps (confirm on the FIRM); dollar and percentage adjustments [U].
 
 | FEMA Zone | Description | Insurance Impact | Additional Costs | Underwriting Adjustment |
 |-----------|-------------|-----------------|------------------|------------------------|
@@ -585,14 +579,14 @@ Properties located in FEMA-designated flood zones, hurricane-prone coastal areas
 | **Floodway** | Regulatory floodway, highest risk | +30%+ on property insurance | May be uninsurable through NFIP at standard rates. Private flood market required. | Add $1,500+/unit/year. Verify insurability BEFORE entering PSA. |
 
 **Key considerations**:
-- NFIP coverage limits: for residential buildings of five or more units the maximum is $500,000 building and $100,000 contents; non-residential business buildings $500,000 building and $500,000 contents; one-to-four family $250,000 building [FEMA-NFIP]. Properties exceeding this need excess flood coverage from the private market.
+- NFIP limits [FEMA-NFIP]: residential buildings of 5+ units $500,000 building and $100,000 contents; non-residential $500,000 each; one-to-four family $250,000 building. Properties above these need excess flood coverage from the private market.
 - Flood maps are updated periodically. Check for pending FEMA map revisions (LOMR, CLOMR) that could change the zone designation.
-- Federally regulated lenders generally require flood insurance on improved property in a Special Flood Hazard Area (zones A and V); confirm with the lender (not independently re-verified for this update).
+- Federally regulated lenders generally require flood insurance in a Special Flood Hazard Area (zones A and V); confirm with the lender (not re-verified).
 - Flood insurance costs have increased dramatically under FEMA's Risk Rating 2.0 methodology. Budget conservatively.
 
 #### Hurricane Zone Adjustments (Coastal FL, TX Gulf, Carolinas, Mid-Atlantic)
 
-> **Status (2026-12-24): unsourced rule of thumb.** Geography bands, premium impacts and deductible percentages have no cited source; get insurer quotes and policy terms for the actual property.
+> Evidence: [U]. Get insurer quotes.
 
 | Exposure Level | Geography | Insurance Impact | Wind/Hail Deductible | Underwriting Adjustment |
 |---------------|-----------|-----------------|----------------------|------------------------|
@@ -605,7 +599,7 @@ Properties located in FEMA-designated flood zones, hurricane-prone coastal areas
 
 #### Earthquake Zone Adjustments
 
-> **Status (2026-12-24): unsourced rule of thumb.** Geography bands, premium impacts and deductible percentages have no cited source; get insurer quotes and policy terms for the actual property.
+> Evidence: [U]. Get insurer quotes.
 
 | Seismic Zone | Geography | Insurance Impact | Seismic Retrofit | Underwriting Adjustment |
 |-------------|-----------|-----------------|------------------|------------------------|
@@ -618,7 +612,7 @@ Properties located in FEMA-designated flood zones, hurricane-prone coastal areas
 
 #### Wildfire Zone Adjustments
 
-> **Status (2026-12-24): unsourced rule of thumb.** Geography bands, premium impacts and deductible percentages have no cited source; get insurer quotes and policy terms for the actual property.
+> Evidence: [U]. Get insurer quotes.
 
 | Exposure Level | Geography | Insurance Impact | Defensible Space | Underwriting Adjustment |
 |---------------|-----------|-----------------|------------------|------------------------|
@@ -631,7 +625,7 @@ Properties located in FEMA-designated flood zones, hurricane-prone coastal areas
 
 #### Tornado Alley Adjustments
 
-> **Status (2026-12-24): unsourced rule of thumb.** Geography bands, premium impacts and deductible percentages have no cited source; get insurer quotes and policy terms for the actual property.
+> Evidence: [U]. Get insurer quotes.
 
 | Exposure Level | Geography | Insurance Impact | Additional Costs | Underwriting Adjustment |
 |---------------|-----------|-----------------|------------------|------------------------|
@@ -647,37 +641,37 @@ Property taxes are often the single largest operating expense line item for mult
 
 #### Reassessment Rules by State Type
 
-> **Status (2026-12-24):** California, Michigan and Oregon rules below were checked against the cited sources ([CA-BOE] for California; Michigan and Oregon from secondary summaries, verify with the state). The earlier state list for "full reassessment on transfer" and the "no income tax offset" row were removed as unsourced and unreliable: sale price is evidence of value in most states, but few states reassess to the purchase price automatically on sale.
+> Evidence: CA checked [CA-BOE]; MI and OR secondary (verify with the state); approach column [U].
 
 | Reassessment Type | How It Works | Examples | Underwriting Approach |
 |------------------|-------------|----------|----------------------|
-| **Market-based, periodic or annual** | Assessed value follows market value on the assessor's schedule; a sale supplies evidence, not an automatic reset | Many states (confirm per county) | Model at expected assessed value x local mill rate. Ask the assessor for the revaluation cycle. |
-| **Capped growth with reset on sale** | Annual increase limited by statute; value resets to market on change of ownership | CA Prop 13: annual increase generally limited to 2% [CA-BOE]. MI Proposal A: taxable value growth limited to the lesser of 5% or inflation, uncapped on transfer (secondary source) | Model Year 1 at purchase price x local rate, then the capped growth rate. The prior owner's tax bill understates the buyer's. |
-| **Capped growth, no reset on sale** | Annual increase limited by statute; buyer inherits the seller's capped value | OR Measure 50: 3% annual growth of maximum assessed value; does not reset on sale (secondary source) | Use the existing assessed value with the statutory cap; check for major-improvement resets. |
-| **Classification systems** | Property types taxed at different rates | NYC Class 2 for multifamily is widely described; not independently verified for this update | Verify classification and rate with the assessor. |
+| **Market-based, periodic or annual** | Assessed value follows market value on the assessor's schedule; a sale supplies evidence, not an automatic reset | Many states (confirm per county) | Model assessed value x local mill rate; ask the assessor for the revaluation cycle. |
+| **Capped growth with reset on sale** | Annual increase capped; resets to market on change of ownership | CA Prop 13: annual increase generally limited to 2% [CA-BOE]. MI Proposal A: growth capped at the lesser of 5% or inflation, uncapped on transfer (secondary source) | Model Year 1 at purchase price x local rate, then the capped rate. |
+| **Capped growth, no reset on sale** | Annual increase capped; buyer inherits the seller's capped value | OR Measure 50: 3% annual growth cap; no reset on sale (secondary source) | Use the existing assessed value with the statutory cap; check for major-improvement resets. |
+| **Classification systems** | Property types taxed at different rates | NYC Class 2 for multifamily (not independently verified) | Verify classification and rate with the assessor. |
 
 #### Tax Abatement / PILOT Programs
 
-> **Status (2026-12-24):** Program statuses below were checked: NYC 421-a(16) expired and RPTL sec. 485-x replaced it [NYC-485X]; Texas Chapter 313 expired Dec 31, 2022 [TX-CPA]; the federal Opportunity Zone incentive was made permanent with a first new round of designations effective Jan 1, 2027 [IRS-OZ]. Dollar impacts are unsourced.
+> Evidence: program statuses cited in the table [NYC-485X][TX-CPA][IRS-OZ]; dollar impacts [U].
 
 | Program Type | How It Works | Expiration Risk | Underwriting Approach |
 |-------------|-------------|-----------------|----------------------|
 | **PILOT (Payment In Lieu Of Taxes)** | Negotiated fixed payment to municipality, typically below the market tax rate | Payment steps up over time and eventually reaches the full tax rate | Model the step-up schedule exactly. Budget for full market taxes in the year the PILOT ends. |
-| **Tax abatement (new construction)** | Full or partial exemption for new multifamily. NYC: 421-a(16) covered projects commenced through June 15, 2022; 485-x covers construction commenced after June 15, 2022 and on or before June 15, 2034, with benefits of 10 to 40 years depending on the affordability option [NYC-485X]. Texas Chapter 313 expired Dec 31, 2022 [TX-CPA]. | Abatement expires on its statutory schedule; full assessment follows | Read the actual agreement for the end date. Calculate the "tax cliff" and model post-abatement taxes in the hold-period pro forma. |
-| **Enterprise zone / Opportunity zone** | Tax incentives for investment in designated areas | The federal OZ incentive is now permanent, with designations renewed on a 10-year cycle starting Jan 1, 2027 [IRS-OZ]; the investor benefits changed for investments after 2026 | These are investor-level tax benefits, not property tax relief. Do not add them to NOI. |
+| **Tax abatement (new construction)** | Full or partial exemption for new multifamily. NYC: 421-a(16) covered projects commenced through June 15, 2022; 485-x covers construction commenced after June 15, 2022 through June 15, 2034, for 10 to 40 years [NYC-485X]. Texas Chapter 313 expired Dec 31, 2022 [TX-CPA]. | Abatement expires on its statutory schedule; full assessment follows | Read the actual agreement for the end date. Calculate the "tax cliff" and model post-abatement taxes in the hold-period pro forma. |
+| **Enterprise zone / Opportunity zone** | Tax incentives for investment in designated areas | The federal OZ incentive is permanent, with new designations from Jan 1, 2027 and every 10 years [IRS-OZ] | Investor-level benefit, not property tax relief; do not add to NOI. |
 | **Affordable housing tax incentive** | Reduced assessment or rate for affordable or workforce housing | Compliance requirements; non-compliance can trigger recapture | Budget for compliance monitoring. Model at the incentive rate but stress-test at market rate. |
 
-**Tax cliff example (hypothetical arithmetic, not a benchmark)**: A 150-unit property with an abatement paying $1,200/unit/year. If full taxes of $4,800/unit/year apply after expiry, the increase is $3,600/unit/year x 150 units = $540,000 per year. At a 5.0% to 7.5% cap rate that is roughly $7.2M to $10.8M of value. Always model the tax cliff in the pro forma.
+**Tax cliff example (hypothetical arithmetic, not a benchmark)**: 150 units, abatement paying $1,200/unit/year, full taxes of $4,800/unit/year after expiry: $3,600 x 150 = $540,000 more per year, or roughly $7.2M to $10.8M of value at a 7.5% to 5.0% cap rate. Always model the tax cliff.
 
 #### Effective Tax Rates by Major Metro (Multifamily)
 
-> **Status (2026-12-24):** The earlier 18-metro table had no source and several rows were wrong or stale (for example the Denver note cited the Gallagher Amendment, and the New York City range did not match the Lincoln Institute figure). It was removed. Use the cited model rates in "Property Taxes: What a Source Supports" earlier in this file [LINC25] as a sanity check only, and underwrite from the actual tax bill and the assessor's methodology.
+> Evidence: no sourced metro table; use the model rates above [LINC25] as a sanity check.
 
 ---
 
 ### 4. Vintage / Age Adjustment
 
-> **Status (2026-12-24): unsourced rule of thumb.** The vintage multipliers have no cited source; calibrate to the property's own expense history and condition report.
+> Evidence: [U]. Calibrate to the property's expense history.
 
 Building age materially affects operating expenses, particularly maintenance, insurance, and capital expenditure reserves. Newer buildings have lower routine maintenance but higher finish-quality replacement costs. Older buildings have higher maintenance frequencies but often simpler (less expensive) finish packages.
 
@@ -694,7 +688,7 @@ Building age materially affects operating expenses, particularly maintenance, in
 
 #### Hazardous Material Cost by Vintage
 
-> **Status (2026-12-24): unsourced rule of thumb for all test and abatement costs.** The vintages and the regulatory references are general and were not re-verified against EPA, HUD or CPSC sources for this update; confirm requirements with an environmental consultant.
+> Evidence: [U] for all costs; regulatory references general, not re-verified. Confirm with an environmental consultant.
 
 | Material | Applicable Vintage | Testing Cost | Abatement/Management Cost | Regulatory Requirement |
 |----------|-------------------|-------------|--------------------------|----------------------|
@@ -706,7 +700,7 @@ Building age materially affects operating expenses, particularly maintenance, in
 
 #### System Replacement Cycle by Vintage
 
-> **Status (2026-12-24): unsourced rule of thumb.** Useful-life ranges are typical planning assumptions, not a cited study; use the property condition assessment.
+> Evidence: [U] planning assumptions; use the property condition assessment.
 
 Use this table to estimate when major system replacements will be needed based on building age and system age.
 
@@ -723,9 +717,9 @@ Use this table to estimate when major system replacements will be needed based o
 | **Windows** | 20-30 years | 2nd replacement due (if ever done) | 1st replacement due | Mid-life | New, no action |
 | **Parking lot (asphalt)** | 15-25 years (with sealcoating) | Multiple resurfacings | Resurfacing due | Sealcoat, possible resurface | Under warranty |
 
-**Application example**: Evaluating a 1985-vintage 100-unit Class B property in Atlanta (Tier 3). Start with national benchmark for Class B total OpEx: $6,000-$9,500/unit/year. Apply Tier 3 COL multiplier (0.95x-1.05x): $5,700-$9,975/unit/year. Apply 1970-1990 vintage maintenance multiplier (1.10x-1.20x) to the maintenance & repairs line item: national benchmark $900-$1,200 becomes $990-$1,440. Apply the vintage CapEx reserve multiplier (1.15x-1.25x) to reserves: national benchmark $300-$450 becomes $345-$563. Check for hazardous materials: built in 1985, so lead paint (pre-1978) is not expected, and asbestos-containing materials are most common before 1980 per the table above; a survey is optional unless suspect materials are found. Check system replacement cycle: roof likely on 2nd replacement (budget $2,000-$3,000/unit), HVAC likely needing 2nd replacement ($5,000-$7,000/unit), plumbing is copper (acceptable, mid-life). Total adjusted OpEx estimate: approximately $6,800-$8,500/unit/year with elevated CapEx reserves of $400-$550/unit/year.
+**Application example**: Evaluating a 1985-vintage 100-unit Class B property in Atlanta (Tier 3). Start with national benchmark for Class B total OpEx: $6,000-$9,500/unit/year. Apply Tier 3 COL multiplier (0.95x-1.05x): $5,700-$9,975/unit/year. Apply 1970-1990 vintage maintenance multiplier (1.10x-1.20x) to the maintenance & repairs line item: national benchmark $900-$1,200 becomes $990-$1,440. Apply the vintage CapEx reserve multiplier (1.15x-1.25x) to reserves: national benchmark $300-$450 becomes $345-$563. Check for hazardous materials: built in 1985, so lead paint (pre-1978) is not expected and asbestos (most common before 1980) needs a survey only if suspect materials are found. Check system replacement cycle: roof likely on 2nd replacement (budget $2,000-$3,000/unit), HVAC likely needing 2nd replacement ($5,000-$7,000/unit), plumbing is copper (acceptable, mid-life). Total adjusted OpEx estimate: approximately $6,800-$8,500/unit/year with elevated CapEx reserves of $400-$550/unit/year.
 
 
 ---
 
-*Last updated: 2026-12-24. Cited figures carry a source key defined at the top of this file; everything else is labelled an unsourced rule of thumb. Benchmarks should still be validated against current local market data for each acquisition. Rates and spreads are as of the dates shown.*
+*Last updated: 2026-12-24. Keys are defined at the top; [U] marks unsourced figures. Validate against current local data; rates and spreads carry as-of dates.*
