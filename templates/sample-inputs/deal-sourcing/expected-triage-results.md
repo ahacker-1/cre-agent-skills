@@ -7,7 +7,7 @@ FICTIONAL SAMPLE. These are the answers the Deal Sourcing skills should reach fo
 | Deal | Emails | Lane | Score | Coverage | Main flags |
 |---|---|---|---|---|---|
 | D1 | E01+E02+E06 | ADVANCE TO UNDERWRITING REVIEW | 67.5 | 100% | CONFIRMED duplicate (same normalized address); E06 supersedes E01; price and NOI differ across brokers; occupancy differs |
-| D2 | E03 | ADVANCE TO UNDERWRITING REVIEW | 72.5 | 100% | Stated 7.5% cap does not reconcile with price and NOI (implied 7.00%) |
+| D2 | E03 | REQUEST INFO | 72.5 | 100% | Stated 7.5% cap does not reconcile with price and NOI (implied 7.00%); ask for the NOI basis. The score alone would advance it |
 | D3 | E04 | REQUEST INFO | 68.8 | 40% | Unpriced; call for offers due 2027-02-11; "mid-6s" is commentary, no price derived |
 | D4 | E05 | REQUEST INFO | 75.0 | 70% | NOI missing; cap stated approximately and unverified, so C1 is UNKNOWN; NOI shown only as DERIVED range; cap not reproducible |
 | D5 | E07 | DOES NOT FIT BUY BOX | not scored | 100% | Fails H1 (retail is not in the buy box) |

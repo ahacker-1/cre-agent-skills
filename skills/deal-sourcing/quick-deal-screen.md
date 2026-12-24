@@ -61,7 +61,7 @@ Unknown criteria are excluded from the score and lower the coverage. Never score
 | Lane | Rule |
 |---|---|
 | DOES NOT FIT BUY BOX | A hard filter failed |
-| REQUEST INFO | A hard filter is UNKNOWN, or coverage is below the minimum, or the cap rate cannot be reproduced from stated price and NOI |
+| REQUEST INFO | A hard filter is UNKNOWN, or coverage is below the minimum, or the cap rate cannot be reproduced from stated price and NOI, including a stated cap that does not reconcile with them |
 | ADVANCE TO UNDERWRITING REVIEW | Filters pass, coverage meets the minimum, cap reproduces, score at or above the advance threshold |
 | WATCH | Same as above, score between the watch and advance thresholds |
 | PASS | Same as above, score below the watch threshold |

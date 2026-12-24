@@ -94,7 +94,8 @@ def screen(e):
     # Rule: score uses only the cap computed from stated price and NOI. With no NOI the cap is
     # UNKNOWN: a stated cap is recorded as unverified and is never scored.
     cap_used = imp
-    cap_reproducible = imp is not None
+    # A stated cap that does not tie to price and in-place NOI is an open question, not a pass.
+    cap_reproducible = imp is not None and status != "MISMATCH"
     got = {c: pts(c, e, cap_used) for c in W}
     known = {c: v for c, v in got.items() if v is not None}
     kw = sum(W[c] for c in known)

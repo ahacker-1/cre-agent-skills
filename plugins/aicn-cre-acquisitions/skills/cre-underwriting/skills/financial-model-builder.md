@@ -99,7 +99,7 @@ Insurance
   - From OpEx analysis (validated/adjusted)
 
 Management Fee
-  - % of EGI (from deal terms, typically 5-8%)
+  - % of EGI (from deal terms; the NAA 2024 survey average is about 2.95% of income at large properties, so a higher rate needs the contract or a small-property reason. See knowledge/multifamily-benchmarks.md)
 
 On-Site Payroll
   - From OpEx analysis (staffing model)

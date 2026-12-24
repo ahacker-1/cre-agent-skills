@@ -118,7 +118,7 @@ Lanes are recommendations for a human to decide, not decisions:
 | ADVANCE TO UNDERWRITING REVIEW | Hard filters pass, coverage meets the minimum, the cap rate reproduces from price and NOI, and the score meets the advance threshold |
 | WATCH | Passes filters and coverage, score between the watch and advance thresholds |
 | PASS | Passes filters and coverage, score below the watch threshold; a person may override |
-| REQUEST INFO | A hard filter is UNKNOWN, or coverage is below the minimum, or the cap rate cannot be reproduced |
+| REQUEST INFO | A hard filter is UNKNOWN, or coverage is below the minimum, or the cap rate cannot be reproduced, including a stated cap that does not reconcile with price and NOI |
 | DOES NOT FIT BUY BOX | A hard filter failed |
 | HOLD - VERIFY SENDER | Payment request, signing link or other sender-verification red flag; not screened |
 

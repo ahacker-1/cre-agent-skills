@@ -42,7 +42,7 @@ Source count: 12 listed, of which 6 are primary (government, statute, SEC filing
 ## Benchmark and Formula Decisions
 
 - Score = sum(weight x points) over known criteria / sum(weight) over known criteria; coverage = known weight / total weight. Unknown criteria are excluded, never zero and never average; both choices are conventions to avoid penalizing a deal for missing data and to avoid inventing a value.
-- Verified by Python on the sample buy box: Willow Terrace scores 75.0 (50, 50, 100, 100, 100, 100 on weights 30, 20, 10, 15, 15, 10); with the 7.2% pro forma cap it would score 90.0; Halloran Yards scores 37.5; the flex building 72.5; Fairmont Court versions 67.5 and 75.0.
+- Verified by Python on the sample buy box: Willow Terrace scores 75.0 (50, 50, 100, 100, 100, 100 on weights 30, 20, 10, 15, 15, 10); with the 7.2% pro forma cap it would score 90.0; Halloran Yards scores 37.5; the flex building 72.5 (lane REQUEST INFO, because its stated cap does not reconcile); Fairmont Court versions 67.5 and 75.0.
 - Adjusted NOI example verified by Python: 536,900 - 19,500 - 30,000 = 487,400; adjusted cap 5.356%; loan at a 65% loan-to-value of $9,100,000 = $5,915,000; debt yield 487,400 / 5,915,000 = 8.24%. The $250 per unit, $30,000 and 65% are placeholders.
 - Thresholds (70, 65, 45) are unsourced conventions.
 
