@@ -24,6 +24,15 @@ This skill sits in the borrower's seat. The same request from the institution's 
 
 ---
 
+## Scope Boundary: Property, Loan and Documents Only
+
+This skill works on the property, the loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, net worth, liquidity, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies as a borrower or guarantor. The lender makes that decision in its own process; record only whether the lender has confirmed it in writing.
+
+---
+
 ## What You'll Need to Provide
 
 - Total development budget by line item, with hard costs, soft costs, contingency, developer fee, financing costs, and reserves shown separately
@@ -33,7 +42,7 @@ This skill sits in the borrower's seat. The same request from the institution's 
 - Entitlement status and remaining permit conditions, from [Site and Entitlement Screen](skills/development/site-and-entitlement-screen.md) or equivalent
 - Equity stack: cash equity, land basis and how it was acquired, deferred fees, preferred equity or mezzanine, and when each dollar funds
 - Term sheet or quote if one exists: LTC, LTV, rate and index, term and extensions, reserves, guaranties, covenants, fees
-- Sponsor and guarantor financials: net worth, liquidity, contingent liabilities, and track record on comparable product
+- Sponsor's completed comparable projects, and the lender's written position on the guaranties, if available
 - The construction contract type and whether contractor and borrower are related
 - The business question: how much can we borrow, how much cash do we need, which lender lane, or is this term sheet acceptable
 
@@ -117,7 +126,7 @@ Decision rules:
 
 - For every burn-off, capture the exact metric, who measures it, on what schedule, and whether the lender must test and document it. An untested burn-off leaves the guaranty in place
 - Where multiple guarantors sign, confirm several rather than joint and several liability, and confirm replacement-guarantor standards are stated in the documents rather than left to lender discretion
-- Verify guarantor liquidity and net worth against the completion and carry exposure, not against the loan amount
+- Quantify the completion and carry exposure each guaranty covers, in dollars. Whether a guarantor can support it is the lender's decision; record the lender's written position or show the exposure as open
 - Price the recourse tradeoff explicitly. Practitioner commentary (Commercial Property Executive, 2018-10-17) frames it directionally: a recourse lender might offer 70% loan to cost where a non-recourse lender caps near 50%, at higher pricing. That is a dated characterization, not a quote. Compute both cases against the actual budget and see which the sponsor can fund
 
 ### Step 6: Set the In-Balance Test, Draw Controls, and Retainage
@@ -252,7 +261,7 @@ HIGH | MEDIUM | LOW
 - If the stabilized pro forma is trended only, run the untrended case as the controlling case and show both
 - If the term sheet is absent, size the loan on stated tests and label every threshold as an assumption to be confirmed, not a market standard
 - If the draw schedule is unavailable, model a straight-line and an S-curve draw and report the interest reserve range rather than a point number
-- If guarantor financials are missing, do not credit the guaranty package; flag completion and carry exposure as unsupported
+- If the lender has not confirmed the guaranties in writing, do not credit the guaranty package; flag completion and carry exposure as unsupported
 - If the construction contract type is unknown, do not assume fixed price; test the budget as if overruns are borrower-funded
 - If the lender type is unknown, run the bank case and the non-bank case side by side, because the supervisory and HVCRE constraints apply only to one
 
@@ -262,7 +271,7 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Firm budget, appraisal with as-complete and as-stabilized opinions, executed or draft term sheet, draw schedule, guarantor financials, and a stabilization pro forma with submarket rent evidence |
+| HIGH | Firm budget, appraisal with as-complete and as-stabilized opinions, executed or draft term sheet, draw schedule, the lender's written position on the guaranties, and a stabilization pro forma with submarket rent evidence |
 | MEDIUM | Budget and pro forma available but appraisal, term sheet, or draw schedule is missing, or thresholds are assumed rather than quoted |
 | LOW | Cost or NOI estimated, no valuation support, no lender indication, or a schedule and lease-up plan that has not been tested |
 

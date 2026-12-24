@@ -146,21 +146,21 @@ Indicative ranges from FY 2024 10-Ks — downstream skills should re-pull curren
 
 ---
 
-## Section 4 — Tenant Tier Definitions (Renewal Priority Framework)
+## Section 4 — Lease Grouping for Renewal Pricing
 
-A pack convention for grouping expiring leases by renewal economics, using documented lease and payment facts only and the same written criteria for every unit. A tier informs a recommendation; the asset manager or property manager makes each renewal decision. Synthesized from R4 retention research; used by the Renewal Decision Analyst skill to calibrate the aggressiveness of renewal offers and contingent-renewal logic.
+A pack convention for grouping expiring leases so one pricing decision covers every lease in the group. Grouping uses the unit and the market only, never information about a resident. Used by the Renewal Decision Analyst skill to set renewal rents by unit type.
 
-| Tier | Profile | Treatment | Renewal Posture |
-|---|---|---|---|
-| **Tier A (Priority Retain)** | On-time pay history; tenure 24+ months; low maintenance-ticket volume; no delinquency in trailing 12 months | Offer renewal first, at the lower end of the rent-bump band; consider non-monetary retention levers (appliance upgrade, interior refresh) [R4] | Preserve — avoid turn |
-| **Tier B (Standard Renew)** | On-time pay; tenure 12–24 months; typical maintenance volume; no current delinquency | Offer renewal at market rent-bump band; standard concession structure if any [R4] | Keep at market terms |
-| **Tier C (Conditional Renew)** | Pay history mixed but current; any 31–60 day delinquency events in trailing 12 months; elevated maintenance flags | Offer renewal **contingent on balance cure** and pay-plan compliance; do not default to aggressive rent bumps [R4] | Retain only if cure |
-| **Tier D (Manager Review)** | Current delinquency >60 days, documented lease violations, chronic late pay, or documented property damage claims | Route to manager decision: conditional renewal with performance terms, or non-renewal where the lease and local law allow [R4] | Turn likely; manager decides |
+| Grouping factor | Why it matters | How to use it |
+|---|---|---|
+| **Unit type** | Market rent, turn capex and days vacant differ by type | Primary group |
+| **Expiration month** | Seasonality changes leasing velocity and pricing power (see the seasonality section) | Second group; apply the seasonal modifier |
+| **Loss-to-lease band** | The size of the gap to market sets how far a renewal can move | Split only where in-place rents vary widely within a type |
+| **Planned renovation** | Make-ready is absorbed by the renovation budget | Separate group |
 
 **Application rules:**
-- Never run the standard Retain-vs-Replace financial model on Tier D leases — the expected-value math is distorted by forward default probability.
-- Tier C residents require the renewal to be structured as a **contingent offer** (cure balance by X date; month-to-month bridge otherwise). Don't force voucher-cure residents through the pure-financial renewal model. [R4]
-- Short-tenure renewal (resident on month 10 of first lease) is often declined by operators regardless of tier: high churn risk, minimal forecast data. Flag it for manager review rather than declining it in the model. [R4]
+- Every lease in a group gets the same recommended pricing.
+- Do not group, rank or price by payment history, credit, income, length of residence, voucher status or any personal characteristic.
+- Whether a particular lease is renewed is the property manager's decision under the lease, the written policy and local law. It is outside this framework.
 
 ---
 
@@ -394,10 +394,8 @@ Skills must reference but not opine on:
 
 ### Renewal-Decision Edge Cases [R4]
 
-- **Short-tenure renewal** (first-lease month 10): typically declined; treat conservatively, minimal forecast data.
-- **Long-tenure + large LTL gap** (4+ years, 15%+ LTL): classic anchored-renewal problem. Options: stepped 2-cycle correction, upgrade-concession to justify larger bump, or accept-the-turn. Flag both for operator choice.
-- **Section 8 / voucher residents:** payment standard is PHA-set, not negotiated; resident portion is income-based. Exclude from standard framework unless dedicated voucher logic exists.
-- **Unresolved delinquency:** renewal must be **contingent on balance cure** (Tier C treatment).
+- **Large LTL gap** (15%+): options are a stepped 2-cycle correction, an upgrade concession that supports a larger bump, or a one-cycle increase with higher budgeted turnover. Present them side by side for operator choice.
+- **Program or regulated rents:** the rent is set by the program, not negotiated. Exclude those units from the pricing framework.
 - **Unit scheduled for value-add renovation at next move-out:** only the incremental make-ready-over-renovation capex enters Turn Cost. Skill should branch.
 - **Compressed-spread peak markets** (new-lease > renewal growth): operator may rationally push renewals aggressively — replacement lease more valuable than retention. Requires current new-lease trade-out data.
 - **Winter lease expiration, non-negotiable timing** (job relocation): retention side collapses to zero; only lever is minimizing turn cost, not pushing renewal rent.

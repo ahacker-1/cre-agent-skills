@@ -20,6 +20,15 @@ Use this skill when you have received draft or final loan documents for a CRE ac
 
 ---
 
+## Scope Boundary: Property, Loan and Documents Only
+
+This skill works on the property, the loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, net worth, liquidity, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies as a borrower or guarantor. The lender makes that decision in its own process; record only whether the lender has confirmed it in writing.
+
+---
+
 ## What You'll Need to Provide
 
 - The term sheet or commitment letter (or a summary of agreed loan terms)
@@ -54,7 +63,7 @@ Review all loan documents for the acquisition financing. Ensure alignment with t
   - DSCR maintenance (threshold, calculation methodology, testing frequency)
   - Debt yield test (threshold, calculation)
   - LTV covenant (if applicable, revaluation triggers)
-  - Net worth / liquidity requirements for guarantor
+  - Guarantor covenants: cite the section and note any difference from the term sheet; do not test a person against them
 - **Reporting Requirements**:
   - Annual financials (audited vs. unaudited, delivery deadline)
   - Quarterly operating statements
@@ -100,7 +109,7 @@ Review all loan documents for the acquisition financing. Ensure alignment with t
   - Loss-based carve-outs (waste, misapplication of rents/insurance/condemnation proceeds)
   - Identify which carve-outs are "springing" (full recourse) vs. "loss" (limited to actual loss)
 - **Burn-Off Provisions**: Does guaranty reduce over time? (DSCR achievement, LTV reduction, seasoning)
-- **Guarantor Obligations**: Net worth maintenance, liquidity requirements, financial reporting
+- **Guarantor Obligations**: Section reference, reporting deadlines, default triggers and any difference from the term sheet. Counsel advises the guarantor on whether they can be met
 - **Permitted Guarantor Transfers**: Can guaranty be transferred to replacement guarantor?
 
 ### Step 6: Review Environmental Indemnity
@@ -208,9 +217,9 @@ Review all loan documents for the acquisition financing. Ensure alignment with t
         }
       ],
       "burn_off_provisions": "{description or N/A}",
-      "guarantor_financial_requirements": {
-        "net_worth": "{amount}",
-        "liquidity": "{amount}"
+      "guarantor_covenants": {
+        "section_reference": "{section}",
+        "differs_from_term_sheet": "{description or no}"
       }
     },
     "non_recourse_carve_outs": {

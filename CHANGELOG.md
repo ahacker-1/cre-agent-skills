@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.5] - 2026-12-24
+
+### Changed
+
+- Asset Management, Lender and Credit (version 1.8.5). The Anthropic directory refused both for "credit or housing eligibility from a person's profile". The skills now work on properties, lease groups and loans, and return no result about a person.
+- `rent-collection-delinquency-manager`: property totals only. Keeps the aging bands, class overlays, state timelines and bad-debt reserve math. Adds a collectability split and a collection process check. Removes the unit action list, the short-term / chronic / write-off labels and the renewal routing.
+- `renewal-decision-analyst`: one renewal price per unit type and expiration month, applied to every lease in the group. Keeps the Retain-vs-Replace formulas, elasticity bands and seasonal modifiers. Removes tenant tiers and per-lease renew / turn calls. `renewal-economics.md` Section 4 is now lease grouping.
+- Lender skills and knowledge bases: property and loan analysis only. Guaranty form and enforceability are read from the documents; support for a guaranty is cited from the institution's own written conclusion and never computed.
+- Acquisitions (version 1.8.5): `tenant-credit` is now Rent Roll Stability. It measures income stability, concentration, rollover and bad debt for the property, and no longer rates individual residents, uses credit scores or employers, or flags shared last names. Output keys changed: `portfolio_quality_score` is `income_stability_score`, `payment_risk_assessment` is `bad_debt_allowance`, `tenant_mix` is `lease_mix`. `rent-roll-analyst` now flags seller-affiliated leases from documents instead of inferring related residents from last names and employers.
+- Financing, Legal and Closing; Development (version 1.8.5): removed guarantor net worth and liquidity checks and the minimum credit score line. Skills now record guaranty terms, the dollar exposure each guaranty covers and whether the lender has confirmed its own guarantor approval in writing. In `loan-doc-reviewer`, output key `guarantor_financial_requirements` is now `guarantor_covenants`.
+- Capital Markets (version 1.8.5): workout and maturity material covers guaranty terms, exposure and the lender's written position. It no longer asks whether a guarantor is solvent or cooperative. Sponsor liquidity is replaced by the cash committed to the deal.
+- Document checklists in `lender-outreach`, `lender-update-package-builder` and three Lender and Credit skills ask for borrowing-entity financials instead of sponsor financials. The lender's own sponsor package goes from the sponsor to the lender and is not collected or reviewed.
+- Leftover wording removed: tenant screening in the Asset Management benchmarks, tenant background screening in `closing-coordinator`, tenant quality as an eviction-cost trigger in `opex-analyst`, and borrower character in `lender-criteria.md`. Acquisitions listing text now says rent roll stability instead of tenant credit.
+
+### Removed
+
+- `sponsor-and-guarantor-analyst` from the Lender and Credit plugin, which now ships 7 skills. The standalone file stays in `skills/lender-credit/`. Both validators list it as root-only and fail if it returns to a plugin.
+
 ## [1.8.4] - 2026-12-09
 
 ### Changed

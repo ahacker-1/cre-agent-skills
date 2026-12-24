@@ -30,7 +30,7 @@ For any refinance, recap, acquisition debt, or rescue-capital analysis, calculat
 3. LTV proceeds
 4. LTC proceeds, if acquisition, capex, or redevelopment
 5. Loan-per-unit, loan-per-key, or loan-per-square-foot sanity check
-6. Sponsor liquidity and reserve requirement
+6. Sponsor contribution and reserve requirement
 7. Lender appetite and property-type overlay
 
 The controlling test should be named explicitly. If multiple tests bind, show all.
@@ -95,7 +95,7 @@ Do not present a refinance as solved if the paydown is covered but the reserve a
 - In-place and stabilized pro forma
 - Current valuation support or broker opinion
 - Leasing, capex, and carry budget
-- Sponsor liquidity and willingness to contribute
+- Sponsor contribution: cash committed to this deal
 - Lender type and servicing path
 - Property type, market, tenancy, and risk narrative
 

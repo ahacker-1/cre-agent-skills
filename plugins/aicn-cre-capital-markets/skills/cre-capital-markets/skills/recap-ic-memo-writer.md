@@ -59,7 +59,7 @@ Cover:
 - maturity timeline
 - operating performance
 - valuation
-- sponsor liquidity
+- committed sponsor contribution
 - default or servicing risk
 
 ### Step 3: Present Alternatives

@@ -20,6 +20,15 @@ Use this skill once you have selected a preferred lender and want to formalize t
 
 ---
 
+## Scope Boundary: Property, Loan and Documents Only
+
+This skill works on the property, the loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, net worth, liquidity, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies as a borrower or guarantor. The lender makes that decision in its own process; record only whether the lender has confirmed it in writing.
+
+---
+
 ## What You'll Need to Provide
 
 - **Selected lender quote**: the specific lender and all quoted terms (rate, LTV, term, amortization, IO period, prepayment structure, fees, recourse, reserves)
@@ -121,16 +130,15 @@ Total Monthly Reserves: $X
 Total Initial Reserve Deposit: $X
 ```
 
-#### Recourse and Guarantor
+#### Recourse and Guaranty
 ```
 Recourse: Non-recourse / Partial recourse / Full recourse
   IF partial: Burn-off schedule / amount
 Bad-boy carve-outs: Standard (fraud, environmental, bankruptcy, etc.)
-Guarantor Requirements:
-  - Net worth: $X minimum (typically 1x loan amount)
-  - Liquidity: $X minimum (typically 10% of loan)
-  - Credit score: {minimum}
-  - Experience: {units/deals required}
+Guaranty Terms (from the lender's quote):
+  - Guaranties required: {carve-out, completion, repayment, environmental}
+  - Cap and burn-off test: {terms}
+  - Lender's guarantor approval: confirmed in writing / outstanding
 ```
 
 #### Rate Lock and Closing
@@ -160,7 +168,7 @@ Standard conditions:
   - Clear title
   - Insurance binder
   - Entity formation documents
-  - Guarantor financial package
+  - Lender's written guarantor approval (lender's own review)
   - Property financial statements (trailing 12 months)
 
 Special conditions (lender-specific):
@@ -217,7 +225,7 @@ Deal-breaker scenarios:
   - Appraisal comes in below $X (loan reduction)
   - Environmental Phase I reveals RECs requiring Phase II
   - Rate lock expires before closing
-  - Guarantor does not meet requirements
+  - Lender has not confirmed its guarantor approval in writing
 ```
 
 ---
@@ -277,10 +285,10 @@ Estimated cost at Year {X}: ${X}
 {Non-recourse / Partial / Full}
 {Bad-boy carve-outs: standard}
 
-### Guarantor Requirements
-- Net Worth: $X minimum
-- Liquidity: $X minimum
-- Experience: {requirement}
+### Guaranty Terms
+- Guaranties required: {type}
+- Cap and burn-off: {terms}
+- Lender's guarantor approval: {confirmed in writing / outstanding}
 
 ### Estimated Closing Costs
 | Item | Amount |
@@ -304,7 +312,7 @@ Application to closing: {X} weeks
 3. Clear title and title insurance
 4. Insurance binder
 5. Entity formation
-6. Guarantor financial package
+6. Lender's written guarantor approval
 7. {Lender-specific conditions}
 
 ---
@@ -490,7 +498,7 @@ Every estimated, assumed, or unverified value must have a corresponding entry in
 
 For deeper analysis, pair this skill with:
 - [Underwriting Calculations](knowledge/underwriting-calc.md) — formulas for IRR, equity multiple, DSCR, debt service, and exit value calculations used throughout Step 3
-- [Lender Criteria](knowledge/lender-criteria.md) — qualification standards and typical reserve and guarantor requirements by lender category, useful for filling gaps when lender has not specified all terms
+- [Lender Criteria](knowledge/lender-criteria.md) — qualification standards and typical reserve and recourse terms by lender category, useful for filling gaps when lender has not specified all terms
 - [Multifamily Benchmarks](knowledge/multifamily-benchmarks.md) — market benchmarks for CapEx reserves, closing cost ranges, and typical covenant levels, used when lender-specific data is missing
 - [Legal Checklist](knowledge/legal-checklist.md) — conditions precedent and document requirements that the legal review phase will need once the term sheet is finalized
 

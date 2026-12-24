@@ -49,7 +49,7 @@ Before reading a single comparable, confirm the correct product was ordered.
 - Transaction value is the amount of the loan or extension of credit, not the property value.
 - An evaluation may substitute for an appraisal only where the loan amount is $500,000 or less; the transaction is a business loan of $1 million or less and income from the sale or rental of real estate is not the primary repayment source; the transaction is an existing extension of credit with no new money beyond reasonable closing costs; or it is an existing extension of credit with new money but no obvious and material change in market conditions or the physical property that would threaten collateral adequacy.
 - A state certified appraiser is required at $1 million or more, and for nonresidential transactions of $500,000 or more including one- to four-family construction.
-- The abundance of caution exemption applies only where the credit is well supported by cash flow or other collateral, tested in [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md), and the file documents that knowing the real estate's market value is unnecessary to the decision.
+- The abundance of caution exemption applies only where the credit is well supported by cash flow or other collateral, as documented in the institution's credit file, and the file documents that knowing the real estate's market value is unnecessary to the decision.
 - A conditional approval may precede the valuation; the final credit decision or action must follow receipt, review, and acceptance of it.
 - Record the product obtained, the product required, and any gap. A gap here ends the review; nothing downstream cures it.
 

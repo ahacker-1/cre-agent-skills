@@ -20,12 +20,22 @@ Use this skill on the annual review cycle, at renewal or extension, when a coven
 
 ---
 
+## Scope Boundary: Property and Loan Only
+
+This skill analyzes commercial property, a business-purpose loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, debts, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies, passes a test, or should be approved or declined, and do not grade an individual.
+- Where the loan has a guaranty, record its form and terms from the loan documents. The institution's own credit staff decide what support, if any, the guaranty earns. Cite their written conclusion as an input; do not compute, test or replace it. With no written conclusion in the file, rate the loan on the property alone and say so.
+
+---
+
 ## What You'll Need to Provide
 
 - Loan and prior review: commitment and outstanding balance, note date, maturity, rate, amortization, remaining interest-only, payment and past-due history, prior modifications, extensions and advances; and the last risk rating, classification, effective date, rationale, action plan, and watchlist status
 - Property: trailing 12 and trailing 3 operating statements, current rent roll with lease expirations, budget or forecast, occupancy history, capital plan, and the most recent inspection report
 - Collateral: most recent appraisal or evaluation with value type and effective date, the institution's appraisal review, tax status, insurance status, and any environmental or condition report
-- Sponsor and guarantor: current financial statements, tax returns, verified liquidity, contingent liabilities, schedule of real estate owned, and the guarantee form and any burn-off conditions
+- Guaranty: form, any burn-off conditions, and the institution's current written conclusion on guaranty support, if one exists
 - Compliance: covenant definitions, tests, measurement dates and cure rights, certificates received, and the current documentation exception list
 - Institutional parameters: the internal rating scale and the criteria that map to each grade, watchlist criteria, appraisal re-order policy, review frequency policy, and nonaccrual policy
 
@@ -52,7 +62,7 @@ Produce a documented, defensible conclusion on one existing CRE credit: what the
 | Item | Frequency frame | Status to record |
 |---|---|---|
 | Operating statements, rent roll, expiration schedule | Annual may suffice for stabilized multifamily or few-tenant long-lease property; lease-up and multi-tenant nonresidential warrant monthly, quarterly, or semiannual | Period covered, as-of date, received, analyzed, reconciled |
-| Borrower and guarantor financials, tax returns, covenant certificates | Financials not less than annually; certificates per loan agreement test dates | Period, signed, verified liquidity, test result |
+| Borrowing-entity financials, covenant certificates | Financials not less than annually; certificates per loan agreement test dates | Period, signed, test result |
 | Real estate tax and insurance evidence | Each installment and renewal | Paid to date, coverage in force, lender named |
 | Property inspection | Institution policy; more attention to troubled property or borrower | Date, condition, rent roll and vacancy verified against observation |
 | Appraisal or evaluation and the institution's review | Policy-set, plus event triggers | Effective date, value type, review completed |
@@ -76,11 +86,11 @@ Rebuild the numbers rather than rolling forward last year's model. Formula defin
 - Decide and document: no action, evaluation, or new appraisal. An evaluation may suffice where it updates the original assumptions to current conditions and yields a reasonable fair value estimate; where new money is advanced, the appraisal regulations govern. No interagency source sets a re-order calendar, so the interval is board policy, and the agencies reserve the right to require an appraisal for safety and soundness.
 - Where the facts materially deviate from the appraisal's assumptions, adjust the value for credit analysis and say what was adjusted and why; assumptions from a qualified appraiser differing only in a limited way from norms get deference. Detail belongs to [Appraisal and Valuation Reviewer](skills/lender-credit/appraisal-and-valuation-reviewer.md).
 
-### Step 5: Update Sponsor, Guarantor, and Global Position
+### Step 5: Record Guaranty Status
 
-- Global cash flow across all entities including personal debt service, taxes, and living expenses; verified rather than borrower-asserted liquidity; net worth and its composition; the trend against the prior review; and the total number and dollar amount of guarantees extended to all lenders, not just yours, because a guarantor stretched across other projects cannot support each of them.
-- Guarantee credit in the rating requires three findings under a legally enforceable guarantee: financial ability, demonstrated willingness, and economic incentive. Note whether prior performance was voluntary or the result of enforcement; absent those findings the guarantee does not improve the grade.
-- Burn-off and release: confirm whether any guarantor was released or a guarantee reduced since the last review and whether the release conditions were actually tested. Release of a guarantor critical to the original decision, without offsetting support, is a structural weakness on its own. Depth belongs to [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md).
+- Form and enforceability: the guarantee as written, its term, and any amendment since the last review.
+- Support credited: the institution's current written conclusion and its date. If there is none, or it predates the last review, carry no guaranty support in the grade and list the update as a required action.
+- Burn-off and release: confirm whether a guarantee was reduced or released since the last review and whether the release conditions in the documents were actually tested. A release without offsetting support is a structural weakness on its own.
 
 ### Step 6: Test Covenants, Structure, and Documentation
 
@@ -138,13 +148,12 @@ Then record migration and next steps: prior grade to current grade, direction an
 - Value / type / effective date / age / appraisal review in file:
 - Validity or re-order triggers fired; action: none | evaluation | new appraisal; adjustments made for credit analysis and why:
 
-### Sponsor and Guarantor
+### Guaranty Status
 | Item | Prior | Current | Finding |
 |---|---|---|---|
-| Global cash flow / coverage | | | |
-| Verified liquidity / net worth | | | |
-| Contingent liabilities (all lenders) | | | |
-| Ability / willingness / incentive | | | Credit given in rating: Yes / No |
+| Form / term / enforceability | | | |
+| Burn-off or release since last review | | | |
+| Institution's written conclusion on support (date) | | | On file: Yes / No |
 
 ### Covenants and Exceptions
 | Test or Item | Requirement | Result | Status | Action |
@@ -183,7 +192,7 @@ HIGH | MEDIUM | LOW
 - The grade has not moved in several reviews while NOI, occupancy, coverage, or value deteriorated in each of them
 - A downgrade is proposed solely because a new appraisal came in below the balance, with no identified weakness in repayment capacity or structure, or a well-defined weakness is documented in the narrative while the grade stays pass because the loan is current
 - Special mention is used to avoid the substandard call, doubtful persists across quarters without the pending event resolving, or the grade never enters the migration report at all
-- Guarantor support is credited in the rating with no verified liquidity, no tally of guarantees to other lenders, and no evidence of willingness or incentive, or a critical guarantor was released without offsetting support
+- Guaranty support is credited in the rating with no current written conclusion from the institution, or a guarantee was released without offsetting support
 - Covenants have been waived or redefined repeatedly to accommodate the borrower's failure to meet the original standard, or the prior review's action plan was never executed and no one noticed until this review
 - Real estate taxes are delinquent, insurance has lapsed, or the last inspection is old enough that the rent roll cannot be corroborated
 - Bank classification vocabulary is applied to a debt fund, life company, or CMBS facility not subject to the interagency framework
@@ -194,7 +203,7 @@ HIGH | MEDIUM | LOW
 
 - No current operating statements or rent roll: record a documentation exception, rate on the most recent verified data, state the as-of date, and consider whether the absence of a current financial package is itself a potential weakness supporting special mention
 - No current appraisal: report the existing value, its type, its effective date, and its age; run the validity and re-order checklists; recommend an evaluation or appraisal rather than computing a confident LTV from a stale figure
-- No sponsor or guarantor update: state that the global analysis is unrun, do not credit the guarantee in the rating, and make the update a required action; with no institutional rating scale, report the metrics and the supportable regulatory classification and withhold the internal grade number
+- No current conclusion on guaranty support: do not credit the guarantee in the rating, and make the update a required action; with no institutional rating scale, report the metrics and the supportable regulatory classification and withhold the internal grade number
 - No prior review file: state that migration cannot be computed, treat this as a baseline review, and flag the gap. Where covenant definitions are unavailable, test what the file supports and name the tests that could not be run
 
 ---
@@ -203,7 +212,7 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Current operating statements, rent roll, sponsor and guarantor financials, covenant certificates, a recent inspection, and a current appraisal with the institution's review are all in the file; the prior review and rating scale are available; every metric reconciles |
+| HIGH | Current operating statements, rent roll, borrowing-entity financials, covenant certificates, a recent inspection, and a current appraisal with the institution's review are all in the file; the prior review and rating scale are available; every metric reconciles |
 | MEDIUM | Core property performance is verified but one of appraisal currency, sponsor update, inspection, or covenant certificate is missing or stale; classification is supportable with the gap disclosed |
 | LOW | No current operating data, no verified rent roll, no sponsor update, or no prior review baseline; output is an indication of condition and a documentation exception list, not a rating conclusion |
 

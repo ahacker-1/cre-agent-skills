@@ -71,10 +71,10 @@ Examiners will not criticize an institution for engaging in a workout, even wher
 
 | Workout program element | What it requires |
 |---|---|
-| Well-conceived, documented plan per loan | Updated borrower, project, and guarantor / sponsor financials; current collateral valuation supporting the plan; appropriate term, amortization, covenants, and curtailment or re-margining requirements; appropriate legal analysis and agreements |
-| Global debt service coverage analysis | Realistic cash flow projections inclusive of borrower and guarantor cash flows and their combined obligations, including contingent obligations, plus availability and accessibility of repayment sources |
-| Guarantor cash flow analysis | A legally enforceable guarantee from a guarantor with the financial ability, demonstrated willingness, and incentive to support the credit may preclude or reduce adverse classification |
-| Demonstrated monitoring | Willingness and ability to monitor borrower and guarantor performance under the workout terms |
+| Well-conceived, documented plan per loan | Updated borrowing-entity and project financials; current collateral valuation supporting the plan; appropriate term, amortization, covenants, and curtailment or re-margining requirements; appropriate legal analysis and agreements |
+| Debt service coverage analysis | Realistic cash flow projections and combined obligations, plus availability and accessibility of repayment sources |
+| Guaranty support | A legally enforceable guarantee may preclude or reduce adverse classification where the institution's own review, documented in the file, supports it |
+| Demonstrated monitoring | Willingness and ability to monitor loan performance under the workout terms |
 | Accurate internal ratings | A risk rating system that accurately and consistently reflects the risk actually present in the workout arrangement |
 | GAAP allowance methodology | Timely loss recognition through provision expense and charge-offs, plus an allowance on related off-balance-sheet exposures |
 
@@ -101,7 +101,7 @@ Appraisal assumptions from a qualified appraiser appropriate to the property get
 | Relationship to internal audit | Credit risk review is not intended to be performed by internal audit, and internal audit must retain the ability to independently audit the review function. Outsourcing is permitted but board responsibility remains, and using the external auditor raises added independence questions |
 | Frequency | Significant loans, loan products, or groups of loans are typically reviewed annually, on renewal, or more frequently when internal or external factors signal deterioration |
 | Scope (board-approved annually) | Loans over a set size; samples of smaller, new, and new-product loans; higher-risk indicators and policy exceptions; segments with common risk characteristics; rapidly growing segments; non-lending credit exposures; past due, nonaccrual, renewed, and restructured loans; previously classified and special-attention loans; insider, affiliate, and concentration exposures |
-| Depth | Underwriting soundness, reasonableness of assumptions, guarantor and sponsor creditworthiness, credit and collateral documentation, lien perfection, approvals, covenant adherence, compliance with internal nonaccrual and classification policy, credit loss estimation and charge-off timeliness, and the accuracy and timeliness of officer-assigned ratings |
+| Depth | Underwriting soundness, reasonableness of assumptions, support for any guaranty credited, credit and collateral documentation, lien perfection, approvals, covenant adherence, compliance with internal nonaccrual and classification policy, credit loss estimation and charge-off timeliness, and the accuracy and timeliness of officer-assigned ratings |
 | Rating disputes | Resolved by a pre-arranged process, which may include formal appeals and independent arbitration or may default to the lower-quality rating. Where review sees lower quality than portfolio management, the lower rating typically prevails unless new information changes the reviewer's conclusion |
 | Migration reporting | Results go to the board or board committee quarterly, with comparative trends covering changes in overall portfolio quality, risk rating migration, concentration trends, shifting underwriting standards, policy adherence, and management's response to criticisms; report more often when material adverse trends appear |
 
@@ -113,8 +113,8 @@ Appraisal assumptions from a qualified appraiser appropriate to the property get
 - Special mention is used as a parking space to avoid making the substandard call.
 - A renewed or restructured loan never enters the internal grading system as a modification, so watchlist volume and migration reporting understate the portfolio.
 - The loan is returned to accrual before a sustained payment record exists, or a charged-off amount is rebooked when the borrower recovers.
-- The workout file lacks updated borrower and guarantor financials, a current valuation, or a global debt service coverage analysis, so the classification is unsupported.
-- A guarantee is credited in the rating without evidence of the guarantor's financial ability, willingness, and incentive to perform.
+- The workout file lacks updated borrowing-entity financials, a current valuation, or a debt service coverage analysis, so the classification is unsupported.
+- A guarantee is credited in the rating without a documented conclusion from the institution's credit staff.
 - Credit risk review reports to the chief lending officer, or reviewers rate credits they helped approve.
 - Bank classification vocabulary is applied to a debt fund, life company, CMBS, or credit union facility that is not subject to the interagency framework.
 

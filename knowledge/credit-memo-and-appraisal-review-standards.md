@@ -11,7 +11,7 @@ Scope: U.S. commercial real estate credit approval memoranda and collateral valu
 - The OCC's Spring 2026 Semiannual Risk Perspective release (2026-05-07) said credit conditions and refinancing risk in certain segments of CRE lending warrant ongoing monitoring, which keeps collateral support and exit assumptions under examiner attention.
 - CBRE's H1 2026 U.S. Cap Rate Survey (published 2026-08-12) reported the all-property average cap rate essentially flat, about 60 percent of surveyed professionals expecting no change over the next six months, and the 10-year Treasury peaking at 4.67 percent in the period. Directional only; use it to judge whether an appraisal's rate assumption is stale, not as a benchmark cap rate.
 - The CRE appraisal threshold has been $500,000 since the 2018 joint final rule raised it from $250,000; an evaluation may be used below it. Guidance written before 2018 still shows the old number, and the AVM quality control rule effective 2025-10-01 covers consumer principal dwellings, not CRE.
-- The 2023 interagency Policy Statement on Prudent CRE Loan Accommodations and Workouts sets the valuation and credit file bar for modifications: updated borrower, sponsor, and guarantor financials, current valuations supporting the workout plan, and a documented credit assessment behind the accrual decision. Borrower-side workout mechanics live in [Workout and Extension Structures](knowledge/workout-and-extension-structures.md).
+- The 2023 interagency Policy Statement on Prudent CRE Loan Accommodations and Workouts sets the valuation and credit file bar for modifications: updated financial information, current valuations supporting the workout plan, and a documented credit assessment behind the accrual decision. Borrower-side workout mechanics live in [Workout and Extension Structures](knowledge/workout-and-extension-structures.md).
 
 ---
 
@@ -24,7 +24,7 @@ The OCC expects the loan file to hold an approval memorandum that documents the 
 | Request and recommendation | Amount, facility type, term, amortization, rate, purpose, recourse, and the ask being approved | The recommendation is buried instead of stated up front with conditions |
 | Sources and uses | Total capitalization, hard equity amount, form, source, and timing of the borrower's contribution | Equity that is really a related-party loan, deferred fee, or land appreciation |
 | Property, collateral, and market | Location, type, size, condition, occupancy, rent roll, lease rollover, capital needs, parcel and lien position; submarket supply, competing construction, absorption, effective rents net of concessions | Rollover inside the loan term shown but not carried into the cash flow; market data restated from the appraisal without independent challenge |
-| Sponsor and guarantor | Global cash flow, liquidity, contingent liabilities, track record, other lender relationships | Guarantor net worth quoted with no liquidity or contingent liability analysis |
+| Sponsor and guaranty | Relevant project experience, guarantee form and enforceability, and the institution's written conclusion on support | Guaranty support assumed with no written conclusion in the file |
 | Financial analysis | In-place and stabilized NOI, DSCR, debt yield, LTV, LTC, and the loan-sizing test that binds | Sizing off stabilized NOI only, with no in-place coverage shown |
 | Stress and sensitivity | Sensitivity to interest rates, capitalization rates, vacancy, operating expenses, and absorption; refinance or takeout test | A single base case with no downside and no exit test |
 | Risk rating | Proposed rating, the rationale, and how it maps to the institution's definitions | Rating asserted without tying it to the rating framework |
@@ -39,7 +39,7 @@ The agencies require documentation practices that let the lender make an informe
 
 | Category | Items the OCC lists as typical for a CRE loan file |
 |---|---|
-| Approval and financials | Approval memorandum; signed borrower and guarantor financial statements; property operating statements and rent rolls |
+| Approval and financials | Approval memorandum; signed borrowing-entity financial statements; property operating statements and rent rolls |
 | Title and security | Title insurance policy; recorded mortgage or deed of trust; note; lease assignments; security agreement, with identical property descriptions across mortgage, security agreement, title policy, survey, and tax statement |
 | Leases, insurance, valuation | Leases and executed tenant estoppels; insurance with proof of premium covering hazard, liability, and where appropriate loss of rents and flood; the appraisal or evaluation, the lender's own review of it, the engagement letter, and the appraiser's qualifications |
 | Property and entity | Survey showing improvements, easements, and encroachments; organizational documents, borrowing resolutions, good standing certificates; proof taxes are paid and the collateral has its own parcel identification numbers; environmental reports as warranted |
@@ -51,8 +51,7 @@ Covenant menu for income-producing CRE loans:
 |---|---|---|
 | DSCR | Ongoing performance test on the property or global | Are income and expenses defined in the documents, and does the covenant calculation differ from the underwriting DSCR? |
 | Debt yield, LTV, LTC | Leverage, collateral margin, and cost discipline | Is debt yield measured on in-place NOI? What valuation refreshes LTV, and what is the cure - paydown, additional collateral, or re-margining? |
-| Guarantor net worth and liquidity | Support for recourse and completion | Is liquidity defined net of contingent liabilities and pledged assets? |
-| Reporting | Operating statements, rent rolls, borrower and guarantor financials | Frequency scaled to stability: annual can fit a stabilized, long-leased asset; lease-up or multi-tenant assets can warrant monthly, quarterly, or semiannual |
+| Reporting | Operating statements, rent rolls, borrowing-entity financials | Frequency scaled to stability: annual can fit a stabilized, long-leased asset; lease-up or multi-tenant assets can warrant monthly, quarterly, or semiannual |
 | Construction-specific | Completion, in-balance, curtailment, presale and preleasing, release prices | Are draws tied to verified improvements and a budget that stays in balance? |
 
 Reporting covenants only work if the information is actually collected and analyzed on time; tracking receipt and analysis is part of sound credit administration. No numeric covenant floor is stated here as a default - the agencies require clear and measurable standards but do not publish CRE DSCR or debt yield minimums. See [Lender Credit Policy Benchmarks](knowledge/lender-credit-policy-benchmarks.md) for institution-level benchmarks.
@@ -120,7 +119,7 @@ Validity of an existing appraisal is a facts test, not a calendar test: passage 
 - A reviewer or credit officer overrides the appraiser's value conclusion in a memo instead of ordering a compliant new valuation.
 - An as-stabilized value drives the LTV on an asset with no funded leasing capital, no signed leases, and no stabilization plan, or the value premise was chosen to fit the desired LTV rather than the strategy.
 - Policy exceptions are listed without written justification, quantification, or upward reporting.
-- Reporting covenants exist but the file has no recent operating statements, rent roll, or guarantor financials, and nobody analyzed what did arrive; or the loan documents do not match the approved structure, missing a covenant, reserve, curtailment, or cash management condition promised in the memo.
+- Reporting covenants exist but the file has no recent operating statements, rent roll, or entity financials, and nobody analyzed what did arrive; or the loan documents do not match the approved structure, missing a covenant, reserve, curtailment, or cash management condition promised in the memo.
 - An appraisal is treated as valid because it is under 12 months old, with no assessment of market change; an evaluation is used above the threshold; or a transferred appraisal is accepted without confirming engagement, independence, validity, and conformity.
 
 ---

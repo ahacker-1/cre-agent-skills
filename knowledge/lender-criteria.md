@@ -18,8 +18,6 @@ Agency lending is the backbone of multifamily permanent financing in the United 
 | Property type | 5+ units, multifamily residential | 5+ units, multifamily residential |
 | Occupancy | 90%+ physical occupancy for 90+ consecutive days | 90%+ physical occupancy for 90+ consecutive days |
 | Property condition | Good to excellent physical condition | Good to excellent physical condition |
-| Borrower net worth | Equal to or greater than loan amount | Equal to or greater than loan amount |
-| Borrower liquidity | 9-12 months of debt service in post-closing liquidity | 9-12 months of debt service in post-closing liquidity |
 | Experience | Demonstrated multifamily ownership/management experience | Demonstrated multifamily ownership/management experience |
 | Special purpose entity | Required (single-asset SPE) | Required (single-asset SPE) |
 
@@ -171,7 +169,7 @@ Local and regional banks and credit unions provide flexible, relationship-driven
 ### Key Characteristics
 
 - **Relationship-driven**: Existing deposit and business relationships can improve terms significantly
-- **Flexible underwriting**: Can consider factors that agency/CMBS cannot (borrower character, business plan, cross-collateralization)
+- **Flexible underwriting**: Can consider factors that agency/CMBS cannot (business plan, cross-collateralization)
 - **Faster execution**: 30-45 day closings are achievable with cooperative borrowers
 - **Portfolio lenders**: Hold loans on balance sheet, no secondary market constraints
 - **Recourse**: Primary disadvantage. Personal guarantees expose borrower's personal assets.
@@ -198,7 +196,7 @@ Banks typically require more ongoing reporting than agency or CMBS lenders:
 - Quarterly or annual DSCR certification
 - Insurance certificates
 - Property tax payment confirmation
-- Entity and guarantor financial statement updates
+- Borrowing entity financial statement updates
 
 ### Best For
 
@@ -452,8 +450,8 @@ A complete lender submission package accelerates underwriting and improves terms
 
 | Document | Description | Notes |
 |---|---|---|
-| **Personal financial statement** | Borrower/guarantor net worth and liquidity | Must be current (within 90 days). Standard format. |
-| **Tax returns** | 2-3 years of personal and/or entity tax returns | Verifies income and financial capacity. |
+| **Lender's sponsor package** | The forms the lender requires from its sponsors and guarantors | Goes directly to the lender, which makes its own decision. Not collected or assessed here. |
+| **Entity tax returns** | 2-3 years for the borrowing entity, if it has filed | Verifies property-level income. |
 | **Real estate owned schedule (REO)** | Summary of all properties owned, debt, and performance | Demonstrates experience and portfolio quality. |
 | **Resume / track record** | Borrower's multifamily acquisition and management history | Especially important for first-time agency borrowers. |
 | **Entity documents** | Operating agreement, articles of organization, certificate of good standing | For the borrowing entity (LLC, LP, etc.). |
@@ -764,7 +762,7 @@ Use this quick-reference matrix to map deal characteristics to recommended lende
 ### Decision Tree Usage Notes
 
 1. **Multiple viable paths are normal.** Most deals will have 2-3 viable lender types. Pursue quotes from each to ensure competitive execution.
-2. **Sponsor strength shifts outcomes.** A first-time borrower with limited net worth eliminates Life Company and may limit Agency options. A repeat Agency borrower with strong net worth gets preferred pricing and faster execution.
+2. **Lender relationships shift outcomes.** Each lender sets and applies its own sponsor standards. Ask for them early, because they can remove Life Company or Agency options. A repeat borrower with an existing Agency lender often gets faster execution.
 3. **Market conditions matter.** In tight credit markets, the viable lender pool shrinks. Bridge lender appetite fluctuates with capital markets conditions. Bank appetite fluctuates with regulatory cycle. Agency is the most consistently available source.
 4. **Layer capital when needed.** If no single source provides sufficient leverage, layer senior debt + mezzanine or preferred equity. The Debt Fund / Mezzanine section of this document covers structuring.
 5. **Always verify current market terms.** The rates and parameters in this document are reference ranges. Actual market terms change weekly. Obtain 2-3 live quotes before selecting a lender.

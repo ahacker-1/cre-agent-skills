@@ -20,13 +20,23 @@ Use this skill when a borrower needs more time, cannot refinance at par, is appr
 
 ---
 
+## Scope Boundary: Property, Loan and Documents Only
+
+This skill works on the property, the loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, net worth, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a guarantor is solvent, strong enough or acceptable. The lender makes that decision in its own process; record the guaranty terms and whether the lender has confirmed its position in writing.
+- Sponsor contribution means cash committed to this deal, with its source and timing.
+
+---
+
 ## What You'll Need to Provide
 
 - Loan terms, maturity date, lender type, servicing contact, and default status
 - Current payoff and collateral value
 - Current NOI, rent roll, budget, and business plan
 - Extension options and covenant tests
-- Sponsor liquidity and proposed contribution
+- Proposed sponsor contribution
 - Desired relief and timing
 - Legal or guaranty issues if known
 
@@ -76,7 +86,7 @@ For each requested concession, pair lender protections:
 - cash sweep
 - reporting
 - milestones
-- guarantor support
+- guaranty terms (scope, cap, release test)
 - consent rights
 - deed-in-lieu escrow or release structure, subject to counsel
 
@@ -159,7 +169,7 @@ HIGH | MEDIUM | LOW
 
 - Borrower asks for extension with no paydown, reserve, or milestone plan
 - Property cannot cover taxes, insurance, or life-safety needs
-- Guarantor exposure is ignored
+- Guaranty terms and carveout triggers are ignored
 - Default interest and fees are not modeled
 - Lender consent is assumed for subordinate capital
 - Plan preserves ownership but destroys economic value
@@ -170,7 +180,7 @@ HIGH | MEDIUM | LOW
 
 - If loan documents are missing, frame structures as preliminary
 - If default status is unclear, identify questions for counsel and lender
-- If sponsor liquidity is missing, show alternatives with and without contribution
+- If committed sponsor contribution is missing, show alternatives with and without contribution
 - If value is missing, require valuation support before recommending discounted payoff or deed-in-lieu
 
 ---
@@ -180,7 +190,7 @@ HIGH | MEDIUM | LOW
 | Level | Criteria |
 |---|---|
 | HIGH | Loan documents, default status, payoff, financials, value, and sponsor contribution are known |
-| MEDIUM | Core facts are known, but legal documents or sponsor liquidity are incomplete |
+| MEDIUM | Core facts are known, but legal documents or committed sponsor contribution are incomplete |
 | LOW | Borrower summary only; no documents or current collateral evidence |
 
 ---

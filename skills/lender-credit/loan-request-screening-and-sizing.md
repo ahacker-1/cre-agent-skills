@@ -22,12 +22,22 @@ This is the credit side of the transaction. The borrower-side mirrors live in ot
 
 ---
 
+## Scope Boundary: Property and Loan Only
+
+This skill analyzes commercial property, a business-purpose loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, debts, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies, passes a test, or should be approved or declined, and do not grade an individual.
+- Where the loan has a guaranty, record its form and terms from the loan documents. The institution's own credit staff decide what support, if any, the guaranty earns. Cite their written conclusion as an input; do not compute, test or replace it. With no written conclusion in the file, rate the loan on the property alone and say so.
+
+---
+
 ## What You'll Need to Provide
 
 - The ask: loan amount requested, purpose (acquisition, refinance, cash-out, construction, bridge to stabilization, recapitalization), and requested term, amortization, interest-only period, rate basis, and recourse posture
 - Property and income: type, subtype, market, year built, size (units, square feet, keys), occupancy, condition or capital plan; trailing 12 and trailing 3 operating statements; current rent roll with lease expirations; budget or pro forma
 - Value and cost: purchase price and sources and uses, or existing basis and payoff; any existing appraisal with its effective date and value type (as-is, as-completed, as-stabilized)
-- Sponsor: ownership structure, sponsor and guarantor names, experience with the property type and market, and the proposed guarantee form
+- Sponsor: borrowing entity and ownership structure, experience with the property type and market, and the proposed guarantee form
 - Your institution's parameters: minimum DSCR, minimum debt yield, maximum LTV and LTC by property type, maximum tenor and amortization, interest-only policy, trade area, lending authority levels, and any current property-type, geographic, or concentration sublimits. If these are not supplied, size the request under each test and report proceeds by test rather than issuing a threshold-based verdict.
 
 ---
@@ -93,17 +103,17 @@ Structure is part of the screen, not a later negotiation:
 - **Tenor and amortization**: the OCC handbook treats 30 years as a reasonable maximum amortization for income-producing CRE, with 15 to 30 years appropriate in most cases: stabilized multifamily up to 30, office, retail, and industrial generally 25, hospitality generally not more than 20
 - **Interest-only**: IO tenors are usually three to five years maximum, coverage is tested as if amortizing, and LTV and coverage standards for IO are generally more conservative than for amortizing loans. The handbook's named mitigant is to originate at the balance the loan would have amortized to at maturity. An IO renewal, refinance, or extension on stabilized property reads as a possible troubled credit.
 - **Reserves and recourse**: tax and insurance escrows, replacement reserves, and TI/LC or capital holdbacks sized to the rollover and capital plan, with interest reserves only where policy permits and never repacked; recourse (full, partial principal, payment or carry guaranty, completion guaranty, or non-recourse with standard carve-outs) matched to the risk the property cannot yet carry
-- **Covenants**: the handbook's list for income-producing CRE is debt yield, DSCR, LTV, LTC, and guarantor minimum net worth or liquidity. State the measurement date, the NOI definition, and the cure, because covenant coverage can differ from underwriting coverage.
+- **Covenants**: the handbook's list for income-producing CRE is debt yield, DSCR, LTV, and LTC. State the measurement date, the NOI definition, and the cure, because covenant coverage can differ from underwriting coverage.
 - **HVCRE**: for construction and heavy repositioning, confirm at least 15% of as-completed appraised value contributed before the first advance and LTV at or below the supervisory limit
 
-Where the request depends on the sponsor carrying risk the property cannot, hand the analysis to [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md).
+Where the request depends on support the property cannot provide, say so and size the gap in dollars. Whether a guaranty can fill it is a separate review by the institution's credit staff.
 
 ### Step 6: List Policy Exceptions and the Approval Path
 
 Every gap between the request and policy is an exception with a name, a level, and a report line:
 
 - Supervisory LTV exception (origination LTV above the interagency limit for that category), which counts against the aggregate baskets at full outstanding balance
-- Internal policy exception: LTV, LTC, DSCR, debt yield, tenor, or amortization outside internal limits, or sponsor liquidity, net worth, or global coverage below minimum
+- Internal policy exception: LTV, LTC, DSCR, debt yield, tenor, or amortization outside internal limits
 - Structural exception: recourse below policy, deferred equity, IO on stabilized property, interest reserve outside limits
 - Documentation exception (missing or stale financials, rent roll, appraisal, or environmental) and pricing exception (coupon or fee below the policy return threshold)
 
@@ -187,7 +197,7 @@ HIGH | MEDIUM | LOW
 - Proceeds sized to stabilized NOI or as-stabilized value while in-place cash flow fails coverage, with no reserve, holdback, or guaranty bridging the gap, or a request that only works interest-only and fails coverage the moment an amortizing payment is applied
 - Sizing to the supervisory LTV limit as if it were a target, or treating conformity with it as evidence the loan is sound
 - Cash-out proceeds that raise basis above a defensible value while income is flat or declining, or an exit that depends on cap rate compression or rate relief rather than amortization and cash flow growth clearing a stated refinance test
-- Equity deferred past the first advance, or composed of deferred developer profit, unearned fees, or accrued land carry; or guarantor liquidity taken from an unverified personal financial statement
+- Equity deferred past the first advance, or composed of deferred developer profit, unearned fees, or accrued land carry
 - A major tenant or a large share of rent expiring before maturity with no reserve, signed renewal, or reduction in proceeds
 - A stack of exceptions across leverage, coverage, structure, and pricing on a single request, which is a decline dressed as a structuring exercise
 
@@ -198,7 +208,7 @@ HIGH | MEDIUM | LOW
 - No institutional thresholds: size under each test at a stated range of assumptions, present proceeds by test, and withhold the verdict rather than inventing a policy minimum
 - No appraisal: use an indicative value, label it, make the ordered and reviewed appraisal a condition, and do not compute a final LTV from a borrower-supplied value
 - No trailing operating statements: underwrite from the rent roll with conservative expense conventions and mark the NOI as unverified; with no rent roll or expiration schedule, treat rollover risk as unquantified and credit no renewal assumptions
-- No sponsor financials: screen the property only and state that the sponsor test is unrun
+- No borrowing-entity financials: screen the property and the loan only, and state that the entity's financials were not reviewed
 - Sources and uses incomplete, or no environmental, structural, or capital plan information: LTC cannot be computed and reserve sizing is preliminary; say so rather than defaulting to LTV alone
 
 ---
@@ -207,8 +217,8 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Trailing 12 and trailing 3 statements, current rent roll, sources and uses, sponsor financials, and a current appraisal or credible value support are available; institutional thresholds are known; all tests run and reconcile |
-| MEDIUM | Core operating and rent data available but one of appraisal, sponsor financials, or capital plan is missing or stale; thresholds partly known; proceeds range stated |
+| HIGH | Trailing 12 and trailing 3 statements, current rent roll, sources and uses, borrowing-entity financials, and a current appraisal or credible value support are available; institutional thresholds are known; all tests run and reconcile |
+| MEDIUM | Core operating and rent data available but one of appraisal, borrowing-entity financials, or capital plan is missing or stale; thresholds partly known; proceeds range stated |
 | LOW | Broker package or pro forma only, no verified in-place cash flow, no value support, or no institutional thresholds; output is an indication of proceeds by test, not a screening verdict |
 
 ---

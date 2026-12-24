@@ -130,7 +130,7 @@ Common understated items to check:
 | Capital reserves         | Impute $250-$500/unit/year if missing                       |
 | Turnover costs           | Impute based on historical turnover rate                    |
 | Marketing                | Impute if property relies on word-of-mouth only             |
-| Legal/eviction costs     | Impute if tenant quality suggests eviction needs            |
+| Legal/eviction costs     | Impute from the property's own legal cost history or market norms |
 
 ### Step 7: Produce Adjusted Expense Schedule
 

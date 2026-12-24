@@ -46,7 +46,7 @@ The right structure should match the problem. A short extension does not solve a
 - Required reporting cadence
 - Milestone tests
 - Updated appraisal or broker opinion
-- Guarantor support
+- Guaranty terms: scope, cap and release test
 - Additional collateral
 - Release of claims
 - Expense reimbursement
@@ -64,7 +64,7 @@ Minimum lender package:
 3. Current collateral status
 4. T-12, budget, rent roll, and occupancy trend
 5. NOI bridge from underwriting to current performance
-6. Sponsor liquidity and contribution plan
+6. Sponsor contribution plan
 7. Business plan with dates and responsible parties
 8. Capital budget and reserve request
 9. Refinance, sale, recap, or payoff path
@@ -81,7 +81,7 @@ Minimum lender package:
 - Is the current value below the payoff?
 - Is a sale or refinance realistic?
 - Are taxes, insurance, and life-safety items current?
-- Are guarantors cooperative and solvent?
+- Which guaranties are in place, what exposure does each cover, and has the lender confirmed its position on them in writing?
 - Is cash being trapped or leaking?
 - Is the borrower asking early enough?
 - Does the proposed relief maximize recovery compared with enforcement?
@@ -105,7 +105,7 @@ Minimum lender package:
 
 - Borrower asks for time without a funded plan
 - Plan depends on a speculative sale price
-- Guarantor refuses financial disclosure
+- Lender's written position on the guaranties is missing
 - Taxes, insurance, or payroll are unpaid
 - Collateral has unresolved life-safety or environmental issues
 - Lender fees and legal costs are not budgeted

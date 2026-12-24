@@ -10,52 +10,51 @@ metadata:
 
 # Rent Collection & Delinquency Manager
 
-Analyze A/R aging on a stabilized conventional multifamily property, classify each delinquent account by unit, calculate a defensible bad-debt reserve, and recommend collection steps calibrated to state eviction law for the property manager to review.
+Analyze A/R aging on a stabilized conventional multifamily property, calculate a defensible bad-debt reserve, test receivables against class benchmarks, and lay out the collection timeline that state law sets. All results are property-level totals.
 
 ---
 
 ## When to Use This Skill
 
-Use this skill when you have an as-of-date rent roll with A/R aging columns, a delinquency list, the state in which the property sits, and (where applicable) any payment plans currently in force, and you need:
+Use this skill when you have as-of-date A/R aging totals, the state in which the property sits, and (where applicable) the total covered by payment plans, and you need:
 
 - a defensible A/R aging analysis with portfolio-health flags,
-- a unit-by-unit collection-action list that correctly applies the oldest-band rule, for the property manager to review,
+- a property-level view of how much is owed in each aging band and how many units make up each band,
 - a bad-debt reserve that ties to aging-band reserve percentages and class overlays, and
-- a prioritized list of red flags and escalations for the asset manager and ownership.
+- a prioritized list of property-level red flags for the asset manager and ownership.
 
 This is the right skill at month-end close, on acquisition-diligence T-3 rent-roll review, and whenever portfolio receivables exceed the warning threshold defined below.
 
-This skill does NOT cover: LIHTC / Section 8 / HUD-administrative collections, lease-up-era collections, lease-renewal retention decisions for non-delinquent tenants, or disposition-level write-off treatment — those live in their sister skills.
+This skill does NOT cover: any decision about a resident (renewal, payment plan, notice, filing, referral), LIHTC / Section 8 / HUD-administrative collections, lease-up-era collections, or disposition-level write-off treatment.
 
 ---
 
-## Human Review and Fair Housing
+## Scope Boundary: Property Totals Only
 
-This skill supports the people who manage the property. It does not decide anything about a resident. Hold to these rules in every run:
+This skill measures receivables. It does not assess residents.
 
-- **Work by unit, not by name.** Ask for and report units and balances. Leave resident names out of the input and the output; if a source file includes them, do not repeat them.
-- **Every classification and action is a recommendation.** A property manager or asset manager reviews each one against the lease, the resident's file and local law before anything happens. Mark the output as pending that review.
-- **Adverse actions are human decisions.** Non-renewal, a notice to pay or quit, an eviction filing, a write-off and a collection-agency referral are each decided by a person, with counsel where the jurisdiction or the case requires it. This skill does not file, send or schedule any of them.
-- **Apply written criteria to every account alike.** The classification triggers below are payment facts only. Do not use, infer or comment on any protected characteristic, and flag any case where the operator's practice departs from its written policy (Fair Housing Act disparate-impact exposure).
+- **Use totals.** Ask for balances and unit counts by aging band. Resident names, unit numbers, incomes, credit reports and individual payment histories are not needed. If a source file contains them, add up the columns and leave the individual rows out of the output.
+- **No result about a person.** Do not rate, rank, label or flag a resident or a single unit, and do not say whether anyone should be renewed, given a payment plan, served a notice, filed on or referred to an agency. If asked, say the property manager makes that decision from the lease, the written policy and local law, with counsel where needed.
+- **The output is a reserve, a benchmark test and a process check** for the asset manager and ownership.
 
 ---
 
 ## What You'll Need to Provide
 
-- Rent roll with A/R aging columns (Current / 1–30 / 31–60 / 61–90 / 90+, or the 4-band REIT collapse)
-- Delinquency list by unit (no resident names needed): unit number, total balance, balance per aging band, notice status (pay-or-quit served? date?), last-payment date, lease end date
-- State of property (drives eviction timeline, notice period, partial-payment waiver rules)
-- Payment plans currently in force (signed written plan vs verbal; installment schedule; start date)
+- A/R aging totals by band (Current / 1–30 / 31–60 / 61–90 / 90+, or the 4-band REIT collapse) and the number of units with a balance in each band
+- Total written off in the period and total balances on units already vacated
+- State of property (drives the statutory timeline and the reserve adjustment)
+- Total balance covered by signed written payment plans
 - Property class (A coastal / A Sun Belt / B / C / Affordable-unsubsidized / deep-value-add) — drives bad-debt benchmarks and reserve overlay
 - Deposit-alternative surety product in use, if any (LeaseLock / Rhino / Jetty) — affects bad-debt-ratio comparability
 - Prior-period uncollected lease revenue and GPR — to compute the bad-debt ratio benchmark
-- Any pending ERAP applications or residual moratorium-era balances (flag jurisdictions: NY, NJ, DC, IL)
+- Total balance with a pending ERAP application or moratorium-era origin (jurisdictions: NY, NJ, DC, IL)
 
 ---
 
 ## Mission
 
-Produce a state-law-calibrated, institutionally defensible A/R aging analysis that separates billed-but-collectable from bad-debt-likely, classifies each delinquent account (by unit) as short-term / chronic / write-off candidate, recommends the collection action per the taxonomy-seed §5 split-aging rule for manager review, computes a bad-debt reserve using the aging × reserve-% × class-overlay methodology, and flags red flags (portfolio-health, legal-risk, compliance) that ownership must act on.
+Produce a state-law-calibrated, institutionally defensible A/R aging analysis that separates billed-but-collectable from bad-debt-likely balances in total, computes a bad-debt reserve using the aging × reserve-% × class-overlay methodology, tests the property against class benchmarks, and flags portfolio-health, legal-process and compliance issues that ownership must act on.
 
 ---
 
@@ -65,7 +64,7 @@ Produce a state-law-calibrated, institutionally defensible A/R aging analysis th
 
 Apply taxonomy-seed §5 bands verbatim: **Current / 1–30 / 31–60 / 61–90 / 90+**. If the source data provides only a 4-band schema (Current / 1–30 / 31–60 / 60+), treat the entire 60+ balance at the 90+ reserve rate (40–50%) for conservatism, per the taxonomy-seed operator-variance rule.
 
-Verify total balance per unit reconciles to rent-roll balance column; flag any reconciling-item >$100.
+Verify the band totals reconcile to the total A/R balance on the rent roll; flag any difference >$100.
 
 ### Step 2: Compute Portfolio-Level A/R Summary
 
@@ -77,42 +76,39 @@ Report:
 - Bad-debt ratio (trailing) = Uncollected Rent / GPR (per `underwriting-calc.md` and `_taxonomy-seed.md` §2 — DO NOT redefine)
 - Class-adjusted benchmark for the ratio using KB1 §7 (A coastal <1.0%, A Sun Belt <1.2%, B <1.5%, C <2.5%, Affordable <3.0%)
 
-### Step 3: Apply the Split-Aging Rule (Mandatory, Per Taxonomy-Seed §5)
+### Step 3: Count Units by Band
 
-For EACH delinquent unit with balances across multiple bands:
+Report how many units carry a balance in each band. Where one account has balances in several bands, keep each amount in its own band and count the unit once, in the oldest band holding at least $100 (de minimis floor), so counts are not doubled.
 
-1. Find the **oldest band in which the account has a balance of at least $100** (de minimis floor).
-2. Recommend the decision action for that band on that account.
-3. Report each band's balance separately in the unit-level output (never collapse bands into a single column).
-4. Continue normal billing on the current-band portion.
+### Step 4: Split Total A/R by Expected Collectability
 
-Worked example: Unit with $800 in 31–60 + $500 Current → recommend the 31–60 action (manual collections call, notice-to-pay prep) on that account; bill the $500 Current normally.
+Split the total, not the accounts:
 
-### Step 4: Classify Each Delinquent Account (Short-Term / Chronic / Write-Off Candidate)
-
-Apply the R3 operational classification rules. They describe the account's payment record, not the resident, and each result goes to the property manager as a recommendation:
-
-| Classification | Trigger (any one sufficient for Chronic; Write-Off requires at least one) |
+| Bucket | What goes in it |
 |---|---|
-| **Short-term** | Single late payment in trailing 12 months, no NSF events, no 60+ aging, and a clear precipitating event (single paycheck gap, one-time medical, etc.). Retain; apply band-level action only. |
-| **Chronic delinquent** | (a) 3+ late payments in trailing 12 months, OR (b) 2+ NSF events in trailing 12 months, OR (c) any aging >60 days in trailing 12 months. Route the unit's renewal to manager review before any offer. The manager's options include renewal at market with a written payment plan or late-fee terms, or non-renewal where the lease, local just-cause law and the operator's written policy allow it. Monitor aging weekly. |
-| **Write-off candidate** | (a) Eviction completed and unit vacated, OR (b) 90+ past due with no payment plan and no pending ERAP, OR (c) skip / abandonment confirmed per state statutory presumption (e.g., TX, AZ have statutory abandonment triggers — do NOT assume abandonment without the statutory trigger). |
+| **Collectable in the normal cycle** | Current and 1–30 totals |
+| **At risk** | 31–60 and 61–90 totals |
+| **Bad-debt-likely** | 90+ total, plus balances on units already vacated (count each dollar once and remove it from its other bucket) |
 
-### Step 5: Recommend Collection Action Per Band
+Report separately the totals covered by signed payment plans and by pending ERAP applications, because both change the timing of collection.
 
-Apply taxonomy-seed §5 decision actions. These are the standard steps the property manager weighs; the manager, with counsel where required, decides and carries out each one:
+### Step 5: Check the Collection Process
 
-| Band | Decision Action |
+Compare the operator's written collection policy with the standard below and report gaps in the process. This is a review of the policy. It does not say what to do about any account.
+
+| Band | What a complete written policy covers |
 |---|---|
-| Current | Normal billing cycle; no collection action. |
-| 1–30 | Automated late notice; late fee per lease. |
-| 31–60 | Manual collections call; prepare formal notice-to-pay-or-quit; begin eviction docket in single-action states. Offer signed written payment plan IF no pay-or-quit served yet. |
-| 61–90 | AR manager escalation; file eviction; legal notice; cease lease-renewal offers. |
-| 90+ | Executive review; write off to bad debt upon completion of eviction / judgment; refer to collections agency (if vacated, balance ≥$500, 30+ days post-move-out, no payment plan). |
+| Current | Normal billing cycle |
+| 1–30 | Automated late notice and the lease late fee |
+| 31–60 | Personal contact, how payment plans are offered and documented, and who may approve one |
+| 61–90 | Escalation to the A/R manager, legal notice steps and counsel review |
+| 90+ | Executive review, write-off approval level, and Regulation F compliance of any collection agency |
 
-### Step 6: Overlay State Eviction Timeline (R3 §Benchmark and Formula Decisions)
+The policy should apply to every account alike, with a decision log for exceptions.
 
-Apply the state of the property to the eviction-timeline reference table below to estimate days-from-notice-to-writ, and adjust urgency accordingly. State-level differences are material — not generic:
+### Step 6: Apply the State Timeline to the Reserve (R3 §Benchmark and Formula Decisions)
+
+Use the statutory timeline for the property's state to estimate how long a receivable stays outstanding, which drives the reserve adjustment in Step 7. State-level differences are material — not generic:
 
 | State | Notice Period (nonpayment) | Filing → Judgment (uncontested) | Judgment → Writ / Lockout | Total (typical) |
 |---|---|---|---|---|
@@ -159,7 +155,7 @@ Apply state eviction-speed adjustment: in slow-track states (CA, NY), increase 6
 
 **Do not additionally reserve on the full GPR** — the aging reserve REPLACES, not supplements, a gross bad-debt accrual. For CECL-reporting entities (ASC 326), flag that pack defaults are a reasonable starting point but the operator must support with its own historical loss experience and forward-looking adjustments; report a placeholder for "CECL overlay" in the output.
 
-### Step 8: Enumerate Red Flags and Recommended Escalations
+### Step 8: Enumerate Property-Level Red Flags
 
 Scan the analysis for the triggers in the Red Flags section below and surface each as a prioritized action.
 
@@ -173,7 +169,7 @@ Scan the analysis for the triggers in the Red Flags section below and surface ea
 ## As-of Date:
 ## Status: CLEAN | WATCH | PROBLEM
 ## Confidence: HIGH | MEDIUM | LOW
-## Review: Recommendations only. Each requires property manager review before any action.
+## Scope: Property totals only. No resident or unit is assessed.
 
 ### A/R Summary
 - Total A/R Balance:
@@ -191,10 +187,18 @@ Scan the analysis for the triggers in the Red Flags section below and surface ea
 | 61–90 | | | |
 | 90+ | | | |
 
-### Unit-Level Action List (for property manager review)
-| Unit | Classification | Balance by Band | Oldest Band ≥ $100 | Recommended Action | Notice Status | State Eviction ETA | Manager Decision |
-|---|---|---|---|---|---|---|---|
-| | Short-Term / Chronic / Write-Off Candidate | | | | Pay-or-quit served Y/N, date | | Pending review |
+### Collectability Split
+| Bucket | Total ($) | % of Total A/R |
+|---|---|---|
+| Collectable in the normal cycle | | |
+| At risk | | |
+| Bad-debt-likely | | |
+| Of total: on signed payment plans | | |
+| Of total: pending ERAP | | |
+
+### Collection Process Check
+| Policy element | In place? | Gap | Owner |
+|---|---|---|---|
 
 ### Bad Debt Reserve Calculation
 | Band | Balance | Reserve % (class-adjusted) | Reserve $ |
@@ -207,15 +211,7 @@ Scan the analysis for the triggers in the Red Flags section below and surface ea
 | **Total Reserve** | | | |
 | CECL Overlay (placeholder) | | | |
 
-### Chronic Delinquency: Units for Renewal Review
-| Unit | Lease End | Trailing 12mo Late Count | NSF Count | Options for the Manager |
-|---|---|---|---|---|
-
-### Write-Off Candidates
-| Unit | 90+ Balance | Status (Vacated / Eviction Complete / Skip) | Collection-Agency Referral Recommended (Y/N, reason) |
-|---|---|---|---|
-
-### Red Flags & Recommended Escalations
+### Property-Level Red Flags
 - ...
 
 ### Verdict
@@ -228,15 +224,15 @@ PROBLEM (past-due >25% of receivables OR bad-debt ratio >class watch threshold O
 
 ## Quality Checks
 
-- Every delinquent unit appears on the Unit-Level Action List with a classification, recommended action, and state eviction ETA (no unit is omitted).
-- No resident names appear anywhere in the output, and every recommendation is marked pending manager review.
-- Split-aging rule was applied: every unit with multi-band balances has its "Oldest Band ≥ $100" column populated and the action matches the oldest band (not an average or a blended band).
+- The output contains no resident name, no unit number, and no rating, label or recommendation about an individual account.
+- Band totals add up to total A/R, and the collectability split adds up to the same total.
+- Each unit is counted once, in its oldest band of $100 or more.
 - Bad-debt reserve $ total reconciles band-by-band to `Σ (Band Balance × Reserve % × Class Overlay)` within $1 of rounding; no band is skipped.
 - Bad-debt ratio denominator is GPR per `underwriting-calc.md` / `_taxonomy-seed.md` §2 (never face rent × occupancy × 12 — that is a wrong denominator).
 - 4-band-to-5-band collapse rule was applied correctly: if source data is only 60+ (not 61–90 + 90+), the 60+ balance carries the 90+ reserve rate (40–50%), not the 61–90 rate.
 - Partial-payment exposure was checked: for every unit with a pay-or-quit served, the report flags whether a partial payment was accepted and whether a non-waiver addendum is on file.
 - ERAP residual check: for properties in NY / NJ / DC / IL, 90+ balances are cross-checked against pending ERAP applications BEFORE write-off recommendation.
-- State eviction-timeline ETA is based on the property's actual state statute (from the table above), not a generic "4–8 weeks."
+- The reserve adjustment uses the property's actual state statute (from the table above), not a generic "4–8 weeks."
 
 ---
 
@@ -244,15 +240,15 @@ PROBLEM (past-due >25% of receivables OR bad-debt ratio >class watch threshold O
 
 | Severity | Flag | Threshold / Trigger | Recommended Action |
 |---|---|---|---|
-| HIGH | Past-due % of receivables exceeds **25%** | Taxonomy-seed §5 portfolio-health threshold (KB1 §2 Warning). | Escalate to ownership; route renewals for chronic-delinquency units to manager review before offers go out; commission root-cause review (screening, market stress, policy gap). |
-| HIGH | Bad-debt ratio above class watch threshold | Class A coastal >1.0% / A Sun Belt >1.2% / B >1.5% / C >2.5% / Affordable >3.0% per KB1 §7. | Review screening criteria, site-team discretion logs, and hardship-policy adherence; compare against surety-product-adjusted peer set. |
+| HIGH | Past-due % of receivables exceeds **25%** | Taxonomy-seed §5 portfolio-health threshold (KB1 §2 Warning). | Escalate to ownership; commission a root-cause review (billing, market stress, policy gap). |
+| HIGH | Bad-debt ratio above class watch threshold | Class A coastal >1.0% / A Sun Belt >1.2% / B >1.5% / C >2.5% / Affordable >3.0% per KB1 §7. | Review billing accuracy, site-team discretion logs, and hardship-policy adherence; compare against surety-product-adjusted peer set. |
 | HIGH | Partial payment accepted after pay-or-quit served without signed non-waiver addendum | Any occurrence. This is the single most common legal failure in multifamily collections (R3 §Edge Cases). | Counsel review immediately; likely eviction void and clock restart. Institute written site-team protocol prohibiting partial-payment acceptance post-pay-or-quit without counsel-approved addendum. |
 | HIGH | 90+ balances in NY / NJ / DC / IL marked for write-off without ERAP clearance | Any 90+ balance in those jurisdictions where a pending ERAP application has not been confirmed absent. | Halt write-off; confirm no in-process ERAP; state-agency verification required. |
-| MEDIUM | Chronic-delinquent cohort exceeds **15%** of resident base | R3 §Key Findings: REIT-disclosed chronic rates typically 5–15%. | Queue those units' leases ending in the next 90 days for manager renewal review; this cohort is often the largest NOI lever in stabilized AM. |
+| MEDIUM | Units with a balance over 60 days exceed **15%** of occupied units | Pack watch level. R3's 5–15% REIT range covers any repeated late payment, a broader measure, so do not compare the two directly. | Review the collection process and the reserve level with ownership; this is often the largest NOI lever in stabilized AM. |
 | MEDIUM | Bad-debt ratio is inconsistent with surety-product usage | Property uses 15–40%+ surety adoption but reported bad-debt ratio is at/above non-surety peer benchmark. | Audit surety-claim recovery; the surety is absorbing risk and should be depressing the ratio; non-performance suggests administration gap. |
-| MEDIUM | In rent-control / just-cause jurisdictions (CA AB 1482, NJ, OR, NY HSTPA, Portland/Seattle/etc.), non-renewal is proposed without payment-history documentation | Any proposed non-renewal in those jurisdictions. | Preserve payment-history documentation BEFORE decision; chronic nonpayment is valid just cause but must be evidenced. |
+| MEDIUM | Property is in a rent-control / just-cause jurisdiction (CA AB 1482, NJ, OR, NY HSTPA, Portland/Seattle/etc.) and the written policy does not say so | Policy silent on local just-cause and documentation rules. | Have counsel update the written policy. |
 | MEDIUM | Site-team hardship discretion is ad-hoc and undocumented | Extensions granted case by case with no written criteria or decision log. | Disparate-impact liability under Fair Housing Act; require documented hardship-approval criteria and decision log. |
-| LOW | Verbal payment plan in force (not signed, not written) | Any account with "payment plan" marked but no signed document. | Convert to written plan within 7 days or escalate to band-level collection action; verbal plan does not toll eviction in most states. |
+| LOW | Policy allows verbal payment plans | Any verbal-plan practice. | Require signed written plans; a verbal plan does not toll eviction in most states. |
 | LOW | Collection-agency referral to non-Regulation-F-compliant agency | Any referral where agency FDCPA/Reg F compliance not confirmed. | Re-vet agency; operator retains vicarious-compliance risk under CFPB Reg F (eff. 11/30/2021). |
 
 ---
@@ -262,9 +258,8 @@ PROBLEM (past-due >25% of receivables OR bad-debt ratio >class watch threshold O
 - **Missing aging-band detail (total A/R only, no buckets).** Apply the whole-A/R balance at the **most conservative (90+) reserve rate** until aging detail is provided. Flag confidence LOW. Request Yardi/RealPage/AppFolio/Entrata Resident Aging Report (all four default to the 5-band schema).
 - **Missing state of property.** Do not assume a default state; request. The eviction-timeline overlay is material enough that applying the wrong state can over- or under-state days-to-writ by 90+ days. If truly unobtainable, report "state-agnostic" and apply a midpoint (~45-day) timeline with a HIGH-severity uncertainty flag.
 - **Missing property class.** Apply Class B (pack default) overlay for reserve calculation and flag the class-overlay assumption explicitly in the uncertainty_flags. Report both a Class A and a Class C sensitivity on the Total Reserve line.
-- **Missing trailing 12-month payment history for chronic-delinquency classification.** Use the current-snapshot-only triggers (any aging >60 days OR any 90+ balance) as a conservative proxy; do not use the 3-late / 2-NSF triggers. Flag confidence LOW on the chronic classification column.
-- **Missing pay-or-quit service dates.** Assume NO pay-or-quit served unless documented; this prevents the partial-payment-waiver trap from being under-flagged. Explicitly request notice-service log from site team.
-- **Missing ERAP status (jurisdictions NY/NJ/DC/IL).** Do NOT recommend write-off on any 90+ balance in those jurisdictions until ERAP status confirmed absent. Hold the balance at the 90+ reserve % (no write-off) pending confirmation.
+- **Missing written collection policy.** Report the process check as not performed and request the policy. Do not infer the policy from individual accounts.
+- **Missing ERAP status (jurisdictions NY/NJ/DC/IL).** Keep the 90+ total in those jurisdictions out of the write-off figure until ERAP status is confirmed absent. Hold the balance at the 90+ reserve % (no write-off) pending confirmation.
 
 ---
 
@@ -272,9 +267,9 @@ PROBLEM (past-due >25% of receivables OR bad-debt ratio >class watch threshold O
 
 | Level | Criteria |
 |---|---|
-| HIGH | Full 5-band aging, trailing 12-month payment history, state of property, notice-service dates, payment-plan documentation, property class, and (if applicable) surety product usage all provided. No jurisdiction-specific data gaps (ERAP in NY/NJ/DC/IL; just-cause docs in CA/NY/OR). |
-| MEDIUM | Core aging + state + class provided, but one or more of: trailing payment history, notice-service dates, or surety/ERAP status is missing. Reserve calculation defensible but chronic-delinquency classifications use conservative proxy. |
-| LOW | Aging bands partial or absent (only total A/R); OR state of property unknown; OR property class unknown; OR material data gap (no payment-plan docs for tenants appearing to be on plans). Bad-debt reserve reported as a range, not a point; unit-level action list carries explicit flagged assumptions. |
+| HIGH | Full 5-band totals and unit counts, state of property, property class, written collection policy, payment-plan and ERAP totals, and (if applicable) surety product usage all provided. |
+| MEDIUM | Band totals + state + class provided, but one or more of: unit counts, written policy, payment-plan totals, or surety/ERAP status is missing. Reserve calculation defensible. |
+| LOW | Aging bands partial or absent (only total A/R); OR state of property unknown; OR property class unknown. Bad-debt reserve reported as a range, not a point. |
 
 ---
 
@@ -304,11 +299,11 @@ PROBLEM (past-due >25% of receivables OR bad-debt ratio >class watch threshold O
     "ar_by_band": { "current": 0, "1_30": 0, "31_60": 0, "61_90": 0, "90_plus": 0 },
     "past_due_pct_of_receivables": 0,
     "bad_debt_reserve": 0,
-    "unit_action_list": [],
-    "chronic_delinquency_units": [],
-    "writeoff_candidates": []
+    "units_by_oldest_band": { "current": 0, "1_30": 0, "31_60": 0, "61_90": 0, "90_plus": 0 },
+    "collectability_split": { "normal_cycle": 0, "at_risk": 0, "bad_debt_likely": 0 },
+    "process_gaps": []
   },
-  "human_review_required": true,
+  "scope": "property totals only",
   "uncertainty_flags": [ { "field_name": "", "reason": "", "impact": "" } ],
   "red_flags": [ { "severity": "HIGH | MEDIUM | LOW", "description": "", "recommended_action": "" } ]
 }

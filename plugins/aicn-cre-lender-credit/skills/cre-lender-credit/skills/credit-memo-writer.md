@@ -22,11 +22,21 @@ This is educational decision support for lender-side credit staff. It is not leg
 
 ---
 
+## Scope Boundary: Property and Loan Only
+
+This skill analyzes commercial property, a business-purpose loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, debts, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies, passes a test, or should be approved or declined, and do not grade an individual.
+- Where the loan has a guaranty, record its form and terms from the loan documents. The institution's own credit staff decide what support, if any, the guaranty earns. Cite their written conclusion as an input; do not compute, test or replace it. With no written conclusion in the file, rate the loan on the property alone and say so.
+
+---
+
 ## What You'll Need to Provide
 
 - Loan request: amount, facility type, purpose, term, amortization, rate, index and floor, fees, recourse, prepayment
 - Screening and sizing output, including which test binds, from [Loan Request Screening and Sizing](skills/lender-credit/loan-request-screening-and-sizing.md)
-- Sponsor and guarantor analysis, global cash flow, verified liquidity, contingent liabilities, from [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md)
+- The institution's written conclusion on guaranty support, if one exists, and the sponsor's relevant project experience
 - Appraisal or evaluation plus the completed lender review, from [Appraisal and Valuation Reviewer](skills/lender-credit/appraisal-and-valuation-reviewer.md)
 - Property file: rent roll, historical and trailing operating statements, budget, lease abstracts, rollover schedule, capital plan, environmental and property condition reports
 - Market data: submarket vacancy, absorption, competing supply, effective rents net of concessions, comparable sales
@@ -50,7 +60,7 @@ Produce a memo that states the ask and the recommendation up front, proves the p
 
 Open with the ask in one paragraph: borrower and guarantor entities, amount, facility type, purpose, term, amortization, rate, recourse, collateral, and the recommendation. Do not bury the recommendation. Then confirm the file supports a decision. The OCC's file-read procedures assume the memo can identify the purpose of the loan and the source of repayment and assess the ability to repay, so missing items belong in the memo as gaps, not as silence. Confirm at minimum:
 
-- Signed borrower and guarantor financial statements and tax returns; property operating statements, trailing 12, and a current rent roll
+- Signed borrowing-entity financial statements; property operating statements, trailing 12, and a current rent roll
 - The appraisal or evaluation **and** the lender's completed independent review; the interagency guidelines expect that review before the final credit decision, so a memo recommending approval ahead of it is out of sequence
 - Title, survey, entity documents, environmental scope, insurance
 - Construction add-ons: budget, plans, executed contracts, feasibility study, soil report
@@ -80,12 +90,12 @@ The OCC handbook names three tiers and they are not interchangeable. Write a sub
 | Tier | Source | What the memo must prove |
 |---|---|---|
 | Primary | Property cash flow; for owner-occupied, the occupying business | Coverage from in-place cash flow, with NOI, vacancy, and expense trends, tenant quality and mix, and the effect of scheduled turnover on future coverage |
-| Secondary | Guarantors, sponsors, endorsers | Financial capacity and ability to support through payments, curtailments, or re-margining; a guarantee adequate in whole or in part over the remaining term; written and legally enforceable; verified liquidity, global cash flow, contingent liabilities, and the total number and dollar amount of guarantees to all lenders |
+| Secondary | Guaranty support, as concluded by the institution's credit staff | The form and term of the guarantee, that it is written and legally enforceable, and where the institution's own conclusion on support is filed. Report that conclusion; do not compute it here |
 | Tertiary | Collateral value | Current and projected vacancy and absorption, lease renewal trends and anticipated rents, effective rents or prices net of concessions, time to stabilized occupancy or sellout, past-due lease volume, and NOI versus budget |
 
 Decision rules for the tiers:
 
-- Where the primary source is satisfactory, the guarantor is supplemental to the rating, not a substitute for coverage. Sponsor comfort that is not a written guarantee gets credit only with documented history of support plus economic incentive, capacity, and stated intent; absent a documented commitment of continued support, do not carry it into the rating.
+- Where the primary source is satisfactory, the guarantor is supplemental to the rating, not a substitute for coverage. Sponsor comfort that is not a written guarantee is not carried into the rating.
 - Collateral value becomes rating-relevant only once primary and secondary sources are inadequate or questionable. If the memo leans on value early, say so plainly and rate accordingly.
 - Owner-occupied test: where 50 percent or more of the primary repayment source comes from third-party unaffiliated income, treat the property as non-owner-occupied and underwrite it as investment CRE.
 
@@ -101,7 +111,7 @@ Supervisory guidance names the variables, not the shocks. State each shock, its 
 
 ### Step 6: Set Structure, Covenants, Exceptions, and the Rating
 
-- Covenants and reporting: the common menu for income-producing CRE is debt yield, DSCR, LTV, LTC, and borrower or guarantor minimum net worth or liquidity. For each, state the test, the measurement date, the definition of income and expenses, the cure, and the consequence, and reconcile the covenant DSCR definition to the underwriting DSCR. Scale reporting frequency to stability: annual statements and rent rolls can fit a stabilized, long-leased asset, while lease-up and multi-tenant assets warrant quarterly or monthly. Name who collects and who analyzes.
+- Covenants and reporting: the common menu for income-producing CRE is debt yield, DSCR, LTV, and LTC. For each, state the test, the measurement date, the definition of income and expenses, the cure, and the consequence, and reconcile the covenant DSCR definition to the underwriting DSCR. Scale reporting frequency to stability: annual statements and rent rolls can fit a stabilized, long-leased asset, while lease-up and multi-tenant assets warrant quarterly or monthly. Name who collects and who analyzes.
 - Interest-only: if the structure is IO, run the as-if-amortizing coverage test and consider sizing to the balance an equivalent amortizing loan would reach at maturity. Treat an IO renewal, refinance, or extension on stabilized property as a warning sign, not a neutral choice.
 - Exceptions: name each one, quantify how it fails to conform, state the mitigant, and note the approval level and reporting path. Supervisory LTV limits are 65 percent raw land, 75 percent land development or improved lots, 80 percent commercial, multifamily, and other nonresidential construction, 85 percent one- to four-family construction, and 85 percent improved commercial, multifamily, and other nonresidential. Loans above them are identified in the records, reported at least quarterly to the board, and counted at full outstanding balance against the 100 percent of total capital aggregate basket and the 30 percent commercial sub-basket. A loan that met the limit at origination and later exceeded it because value fell is not an exception.
 - Rating: assign the proposed rating and write the rationale against the institution's own definitions, covering both the obligor's ability and willingness to repay and the loss protection from structure and collateral. If a rationale can be written for re-amortizing a maturing balance, diverting cash flow from the lender to the borrower, that rationale belongs in this memo by name.
@@ -116,7 +126,7 @@ Close with a recommendation an approver can act on: approve, approve with condit
 
 ```markdown
 # CRE Credit Approval Memorandum
-## Borrower / Guarantor:
+## Borrowing Entity / Guaranty Form:
 ## Property / Collateral / Facility:
 ## Recommendation: APPROVE | APPROVE WITH CONDITIONS | DECLINE | RETURN FOR RESTRUCTURE
 ## Proposed Risk Rating:
@@ -173,7 +183,7 @@ HIGH | MEDIUM | LOW
 
 - The recommendation and proposed rating appear on the first screen, not the last page
 - In-place coverage is shown, not only stabilized, the binding test is named, and each repayment tier has its own evidence with collateral not doing work assigned to cash flow
-- Guarantor analysis carries verified liquidity, global cash flow, contingent liabilities, and total guarantees to all lenders
+- Any guaranty support is cited to the institution's written conclusion, and no individual is assessed or graded in the memo
 - The appraisal review is complete, its value premise matches the LTV reported, and market conclusions are challenged against independent data rather than restated from the appraisal
 - Every stress scenario states its shock and basis, and a covenant breach point is identified
 - Covenant income and expense definitions reconcile to the underwriting definitions
@@ -186,7 +196,7 @@ HIGH | MEDIUM | LOW
 - The loan is sized on stabilized NOI and in-place coverage is never shown or fails, or repayment depends on refinancing or sale with no amortization, no cash flow growth, and no stated paydown, or the exit clears only on cap rate compression or rate relief
 - Equity is deferred past the first advance, or consists of developer profit, unearned fees, or accrued land carry
 - Loan production ordered or influenced the appraisal, the borrower supplied it, or the memo recommends approval before the review is complete
-- Guarantor net worth is quoted with no liquidity, no contingent liabilities, and no tally of guarantees to other lenders, or sponsor comfort with no written, enforceable guarantee is carried into the rating as recourse
+- Sponsor comfort with no written, enforceable guarantee is carried into the rating as recourse
 - An interest reserve, an IO renewal, or a re-amortization is keeping a stalled project current
 - Exceptions are listed but not quantified, not mitigated, or not reported upward, or the memo promises a covenant, reserve, curtailment, or cash management condition that is never drafted as one
 - Bank classification and supervisory-limit vocabulary is applied to a debt fund, life company, or CMBS facility not subject to that framework
@@ -196,7 +206,7 @@ HIGH | MEDIUM | LOW
 ## When Data is Missing
 
 - No completed appraisal review: do not recommend approval. Recommend approval subject to a satisfactory review, and say what would change the conclusion.
-- No trailing 12 or current rent roll: underwrite from what exists, label it, and make delivery a condition precedent. No guarantor tax returns or verified liquidity: treat the guarantee as unquantified support and rate the credit on the primary source alone.
+- No trailing 12 or current rent roll: underwrite from what exists, label it, and make delivery a condition precedent. No written conclusion on guaranty support: rate the credit on the primary source alone.
 - No construction budget, contracts, or feasibility study: the credit is not ready for committee; return for restructure. No submarket data: use the appraisal's data but label it unverified and widen the stress cases.
 - Concentration position unknown: flag it and route the portfolio question to [CRE Portfolio Concentration and Stress Tester](skills/lender-credit/cre-portfolio-concentration-and-stress-tester.md). Credit already shows well-defined weaknesses: this is not a new-money memo, so route it to [Problem Loan and Modification Analyst](skills/lender-credit/problem-loan-and-modification-analyst.md).
 
@@ -206,9 +216,9 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Complete file: appraisal plus completed review, trailing operating statements, current rent roll and leases, verified guarantor financials, independent market data, and the institution's policy and rating scale in hand |
+| HIGH | Complete file: appraisal plus completed review, trailing operating statements, current rent roll and leases, independent market data, and the institution's policy and rating scale in hand |
 | MEDIUM | Core underwriting is supportable but one input is stale or unverified: an older appraisal, an unaudited operating statement, borrower-asserted liquidity, or market data taken only from the appraisal |
-| LOW | Sizing rests on projections without in-place support, the valuation or its review is missing, guarantor capacity is unquantified, or the property and market inputs cannot be reconciled to each other |
+| LOW | Sizing rests on projections without in-place support, the valuation or its review is missing, or the property and market inputs cannot be reconciled to each other |
 
 ---
 

@@ -85,6 +85,9 @@ foreach ($skill in $rootSkills) {
     }
 }
 
+# Root skills deliberately left out of the plugins; see ROOT_ONLY_SKILLS in validate_repo.py.
+$rootOnlySkills = @('sponsor-and-guarantor-analyst.md')
+
 foreach ($skill in $rootSkills) {
     $relative = Get-RepoRelativePath $skill.FullName
     $text = Get-Content -LiteralPath $skill.FullName -Raw
@@ -96,7 +99,11 @@ foreach ($skill in $rootSkills) {
     }
 
     $mirrors = @($packSkillFiles | Where-Object { $_.Name -eq $skill.Name })
-    if ($mirrors.Count -eq 0) {
+    if ($rootOnlySkills -contains $skill.Name) {
+        if ($mirrors.Count -gt 0) {
+            Add-ValidationError "$relative is root-only and must not ship in a plugin."
+        }
+    } elseif ($mirrors.Count -eq 0) {
         Add-ValidationError "$relative has no Claude Code plugin mirror."
     }
 }

@@ -74,7 +74,7 @@ Validate the property rent roll. Analyze in-place rents vs market, identify loss
 
 - Calculate each tenant's share of total rental revenue
 - Flag any tenant contributing >10% of total revenue (CRITICAL for commercial/mixed-use)
-- Identify related-party tenants (same last name, same employer, same move-in date patterns)
+- Identify seller-affiliated leases from documents only: units leased to the owner, the manager or their entities, employee units, and company or master leases. Do not infer a relationship between residents from names, employers or other personal details
 - Analyze lease expiration clustering:
   - Group leases by expiration month
   - Flag any month with >20% of leases expiring
@@ -93,7 +93,7 @@ Run anomaly detection across the rent roll:
 | Same-day leases           | 3+ leases with identical start dates             | MEDIUM   |
 | Month-to-month leases     | >15% of tenants on MTM                           | MEDIUM   |
 | No security deposit       | Deposit = $0 or missing                          | LOW      |
-| Related-party indicators  | Same last name, same employer, same move-in      | HIGH     |
+| Seller-affiliated leases  | Owner, manager, employee or master lease per documents | HIGH     |
 | Lease term anomalies      | Lease term <6 months or >24 months               | LOW      |
 | Rent concessions          | Active concessions >5% of face rent              | MEDIUM   |
 | Recent bulk move-ins      | >10% of tenants moved in within last 60 days     | HIGH     |

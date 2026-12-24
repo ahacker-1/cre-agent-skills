@@ -438,7 +438,7 @@ Certain conditions must trigger a NOT READY verdict regardless of other status. 
 | Property in bankruptcy estate | Identified in title review or legal due diligence |
 | Fraud in title chain | Identified in title review |
 | Dissolved entity ownership | Identified in entity document review or title review |
-| Criminal activity nexus | Identified in estoppel review or tenant background screening |
+| Criminal activity nexus | Identified in estoppel review or legal due diligence |
 | Uninsurable property condition | Insurance carrier unable to bind coverage |
 | Environmental contamination above acceptable thresholds | Phase I/II findings indicate RECs requiring remediation prior to closing |
 | Structural failure or condemnation risk | Property condition assessment identifies imminent structural failure or active condemnation proceeding |

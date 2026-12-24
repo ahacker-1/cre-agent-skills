@@ -1,6 +1,6 @@
 ---
 name: cre-due-diligence
-description: "CRE Due Diligence analysis suite — 7 specialist skills for multifamily property analysis including rent roll validation, expense benchmarking, market study, physical inspection, environmental review, title review, and tenant credit assessment."
+description: "CRE Due Diligence analysis suite — 7 specialist skills for multifamily property analysis including rent roll validation, expense benchmarking, market study, physical inspection, environmental review, title review, and rent roll stability."
 argument-hint: "[task-description]"
 license: Apache-2.0
 metadata:
@@ -25,7 +25,7 @@ You have access to 7 specialist due diligence skills for commercial real estate 
 | Physical Inspection | `skills/physical-inspection.md` | User provides inspection reports or property details and wants condition assessment, CapEx scheduling, deferred maintenance quantification |
 | Environmental Review | `skills/environmental-review.md` | User provides Phase I ESA or environmental data and wants risk assessment, regulatory compliance check, remediation cost estimation |
 | Legal & Title Review | `skills/legal-title-review.md` | User provides title commitment or survey and wants exception analysis, encumbrance review, easement impact assessment |
-| Tenant Credit | `skills/tenant-credit.md` | User provides tenant details and wants creditworthiness assessment, concentration risk analysis, lease rollover exposure |
+| Rent Roll Stability | `skills/tenant-credit.md` | User provides a rent roll and wants income stability, concentration risk and lease rollover exposure at property level |
 
 ## How to Use
 
@@ -56,7 +56,7 @@ If the user says "$ARGUMENTS", use that to determine which skill to load and wha
 
 **Legal & Title Review** — Analyzes: title exceptions, easements, liens, deed restrictions, HOA/CC&Rs, survey discrepancies, boundary issues
 
-**Tenant Credit** — Assesses: individual and portfolio credit risk, income concentration, lease rollover schedule, Section 8/subsidized mix, renewal probability
+**Rent Roll Stability** — Measures: lease mix, revenue concentration, lease rollover schedule, expected renewal rate, bad-debt allowance. Property totals only; no resident is assessed
 
 ---
 

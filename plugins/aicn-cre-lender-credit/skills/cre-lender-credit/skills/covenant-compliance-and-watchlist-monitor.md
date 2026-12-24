@@ -22,11 +22,21 @@ Use this skill between annual reviews, when financials or a rent roll arrive, wh
 
 ---
 
+## Scope Boundary: Property and Loan Only
+
+This skill analyzes commercial property, a business-purpose loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, debts, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies, passes a test, or should be approved or declined, and do not grade an individual.
+- Where the loan has a guaranty, record its form and terms from the loan documents. The institution's own credit staff decide what support, if any, the guaranty earns. Cite their written conclusion as an input; do not compute, test or replace it. With no written conclusion in the file, rate the loan on the property alone and say so.
+
+---
+
 ## What You'll Need to Provide
 
 - Loan agreement, note, mortgage or deed of trust, guaranty, cash management or lockbox agreement, and every amendment, modification, forbearance, or waiver letter. This skill reads those documents to extract and test the obligations a closed loan actually carries; the borrower-side negotiation review of the same documents before closing is [Loan Document Reviewer](skills/legal/loan-doc-reviewer.md)
-- The approved credit memo or term sheet showing the original underwritten DSCR, debt yield, LTV, occupancy, and sponsor tests, as produced by [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md)
-- Delivered financials for the test period: operating statement, trailing twelve month statement, rent roll, borrower and guarantor statements, tax returns, and covenant compliance certificate
+- The approved credit memo or term sheet showing the original underwritten DSCR, debt yield, LTV, and occupancy, as produced by [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md)
+- Delivered financials for the test period: operating statement, trailing twelve month statement, rent roll, borrowing-entity statements, and covenant compliance certificate
 - Payment history, escrow and reserve balances, servicing advances, current tax and insurance status
 - Most recent appraisal or evaluation and its date, any property inspection report, current watchlist status, risk rating, waiver history, and prior action plan
 - The institution's watchlist and covenant policy, reporting calendar, and exception process
@@ -45,9 +55,9 @@ Determine whether every tested obligation was met on the definition written into
 
 Read the documents before touching the numbers. List, with a document and section citation for each:
 
-- Financial covenants. The common set for income-producing CRE is debt yield, DSCR, LTV, LTC, and borrower or guarantor minimum net worth or liquidity (OCC Comptroller's Handbook, Commercial Real Estate Lending, v2.0). Construction credits usually add speculative and unsold unit limits, inventory limits, limits on additional debt, guarantees and liens, and restrictions on distributions before repayment.
+- Financial covenants. The common set for income-producing CRE is debt yield, DSCR, LTV, and LTC (OCC Comptroller's Handbook, Commercial Real Estate Lending, v2.0). Construction credits usually add speculative and unsold unit limits, inventory limits, limits on additional debt, guarantees and liens, and restrictions on distributions before repayment.
 - The exact covenant definition: what income, what expenses, management fee, replacement reserve, ground rent, whether debt service is actual or as-if amortizing, test period, and measurement date.
-- Reporting deliverables and due dates for the property, the borrowing entity, and each guarantor.
+- Reporting deliverables and due dates for the property and the borrowing entity.
 - Structural triggers: lockbox, springing cash management, excess cash sweep, reserve springing, letter of credit posting, recourse burn-off, and release conditions.
 - Cure rights, grace and notice periods, and any cap on cures per year or over the term.
 - Any covenant whose definition differs across the loan agreement, guaranty, and cash management agreement. That divergence is a finding, not a formatting note.
@@ -67,7 +77,7 @@ Calibration points, each labeled by source rather than treated as a policy level
 | CREFC code 1G | Floating rate DSCR below 1.0x and below 90% of underwritten in-place NOI | CMBS servicer watchlist Credit trigger |
 | Freddie Mac Optigo conventional fixed-rate (4/2026) | 1.25x minimum amortizing DCR at every term | Agency origination floor, not a monitoring trigger |
 
-An LTV covenant cannot be tested against a stale value. Before reporting an LTV result, confirm the appraisal or evaluation is still valid against the interagency validity factors: passage of time, local market volatility, terms and availability of financing, natural disasters, supply of competing properties, improvements to the subject or competitors, lack of maintenance, changes in economic and market assumptions such as capitalization rates and lease terms, changes in zoning, building materials, or technology, and environmental contamination. Route the valuation question to [Appraisal and Valuation Reviewer](skills/lender-credit/appraisal-and-valuation-reviewer.md). Test guarantor net worth, liquidity, and global coverage on verified statements, not asserted ones, and route that analysis to [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md) where the guarantor is the binding test. Where the covenant set itself looks wrong for the credit, the sizing question belongs to [Loan Request Screening and Sizing](skills/lender-credit/loan-request-screening-and-sizing.md).
+An LTV covenant cannot be tested against a stale value. Before reporting an LTV result, confirm the appraisal or evaluation is still valid against the interagency validity factors: passage of time, local market volatility, terms and availability of financing, natural disasters, supply of competing properties, improvements to the subject or competitors, lack of maintenance, changes in economic and market assumptions such as capitalization rates and lease terms, changes in zoning, building materials, or technology, and environmental contamination. Route the valuation question to [Appraisal and Valuation Reviewer](skills/lender-credit/appraisal-and-valuation-reviewer.md). Where the loan agreement has a covenant on a guarantor, list it as tested outside this skill by the institution's credit staff and record only the result they supply. Where the covenant set itself looks wrong for the credit, the sizing question belongs to [Loan Request Screening and Sizing](skills/lender-credit/loan-request-screening-and-sizing.md).
 
 ### Step 3: Age the Reporting Deliverables and the Payment Record
 
@@ -136,7 +146,6 @@ Every recommendation carries a written release threshold, an owner, and a next t
 | Debt yield | | | | | |
 | LTV | | | | | |
 | Occupancy | | | | | |
-| Guarantor liquidity / net worth | | | | | |
 
 ### Reporting, Escrows, and Payment Record
 | Obligation | Due | Received | Form / Quality | Days Late | Status |
@@ -186,7 +195,7 @@ HIGH | MEDIUM | LOW
 - A modification reset the covenant to the delivered number instead of curing the condition, or waivers have become routine
 - A trigger sprang but tenant direction letters were never issued and cash is still reaching the borrower, or occupancy passes on a leased-space definition while economic occupancy collapses through free rent or signed-not-commenced leases counted as income
 - A major tenant is dark, in default, terminated, or has given non-renewal notice while the rent roll still carries it
-- Guarantor covenants tested against an unverified personal financial statement, a recourse burn-off released with no documented test, or no property inspection in the current monitoring cycle
+- A recourse burn-off released with no documented test, or no property inspection in the current monitoring cycle
 - The loan matures inside 12 to 18 months with no documented refinance capacity view
 
 ---
@@ -205,8 +214,8 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Full document stack including amendments, current period financials and rent roll of stated quality, verified guarantor statements, a valid appraisal or evaluation, complete payment and escrow data, and known waiver history |
-| MEDIUM | Core documents and current financials available, but one input is stale or unverified, such as a guarantor statement, a property inspection, or a valuation nearing the edge of validity |
+| HIGH | Full document stack including amendments, current period financials and rent roll of stated quality, a valid appraisal or evaluation, complete payment and escrow data, and known waiver history |
+| MEDIUM | Core documents and current financials available, but one input is stale or unverified, such as a property inspection or a valuation nearing the edge of validity |
 | LOW | Covenant definitions unavailable or ambiguous, financials missing or annualized from a short period, amendment stack incomplete, or the test relies on borrower-asserted figures |
 
 ---

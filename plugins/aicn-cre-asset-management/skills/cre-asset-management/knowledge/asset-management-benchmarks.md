@@ -92,7 +92,7 @@ AM-specific overlay on the pack defaults. Apply on top of the band % for class-c
 
 | Property Class | Adjustment to Band Reserve % | Rationale |
 |---|---|---|
-| Class A (institutional coastal) | -25% relative (e.g., 61-90 band → 11 – 15%) | Lower skip rates (0.5 – 1.0% of move-outs), stronger tenant screening. per research/asset-management/rent-collection-delinquency-manager-research.md |
+| Class A (institutional coastal) | -25% relative (e.g., 61-90 band → 11 – 15%) | Lower observed skip rates (0.5 – 1.0% of move-outs). per research/asset-management/rent-collection-delinquency-manager-research.md |
 | Class B | Pack default (no adjustment) | Baseline. per research/asset-management/rent-collection-delinquency-manager-research.md |
 | Class C | +25% relative (e.g., 61-90 band → 19 – 25%) | Higher skip rates (3 – 6%), income-volatility of resident base. per research/asset-management/rent-collection-delinquency-manager-research.md |
 | Affordable / Workforce (unsubsidized) | +50% relative (e.g., 61-90 band → 23 – 30%) | Income-volatility; 2.0 – 3.5% bad-debt ratio range. per research/asset-management/rent-collection-delinquency-manager-research.md |
@@ -501,7 +501,7 @@ Extends `multifamily-benchmarks.md` §Quick Reference: Red Flags with AM-specifi
 | Renovated-unit vacancy > 14 days | Premium mispriced | per research/asset-management/capex-value-add-execution-tracker-research.md |
 | Premium realization < 50% | Value-add program failing | per research/asset-management/capex-value-add-execution-tracker-research.md |
 | Aggregate ancillary stack > 15% EGI (Class B) | Over-stacked; real-world penetration unlikely | per research/asset-management/noi-improvement-analyst-research.md |
-| Bad-debt > 1.5% Class A / 2.5% Class B / 3% Class C | Watch; review screening, aging, eviction policy | per research/asset-management/rent-collection-delinquency-manager-research.md |
+| Bad-debt > 1.5% Class A / 2.5% Class B / 3% Class C | Watch; review billing accuracy, aging and the written collection policy | per research/asset-management/rent-collection-delinquency-manager-research.md |
 | Blanket CPI escalator applied to all budget lines | Structural budget error — line-items track different indices | per research/asset-management/annual-operating-budget-builder-research.md |
 | Insurance increase > 15% YoY without cat event | Claims history, poor loss-control, or market hardening | per research/asset-management/annual-operating-budget-builder-research.md |
 | Post-acquisition Year-1 tax line not stress-tested for reassessment | "Tax cliff" risk unmodeled | per research/asset-management/annual-operating-budget-builder-research.md |

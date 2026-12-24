@@ -22,17 +22,27 @@ This is educational decision support, not legal, tax, investment, accounting, or
 
 ---
 
+## Scope Boundary: Property and Loan Only
+
+This skill analyzes commercial property, a business-purpose loan and its documents. It does not assess any individual.
+
+- Do not ask for or use a person's income, credit report, credit score, debts, tax returns or personal financial statement. If a file contains them, leave them out of the analysis and the output.
+- Do not state whether a person qualifies, passes a test, or should be approved or declined, and do not grade an individual.
+- Where the loan has a guaranty, record its form and terms from the loan documents. The institution's own credit staff decide what support, if any, the guaranty earns. Cite their written conclusion as an input; do not compute, test or replace it. With no written conclusion in the file, rate the loan on the property alone and say so.
+
+---
+
 ## What You'll Need to Provide
 
 - Loan terms and status: current balance, rate and index, maturity, amortization, remaining interest-only, extension options and conditions, days past due, accrual status, prior modifications and dates, any prior charge-off, and the current risk rating with its assignment date
 - Property: type and subtype, market, occupancy, trailing 12 and trailing 3 operating statements, current rent roll with expirations, budget, and deferred maintenance or capital needs
 - Collateral value: most recent appraisal or evaluation with effective date and value type (as-is, as-completed, as-stabilized), and any known change in market or property condition since
-- Sponsor and guarantors: current financial statements, verified liquidity, global cash flow, contingent liabilities to all lenders, guarantee form and enforceability, and prior performance under stress
+- Guaranty: form, terms and enforceability from the loan documents, and the institution's written conclusion on guaranty support, if one exists
 - Structure and documents: lien position, cash management status, reserve balances, recourse and carve-out triggers, covenants and defaults declared or waived, participation or intercreditor terms
 - The borrower's ask, if one has been made, and what is offered in exchange
 - Institutional parameters: classification, nonaccrual, charge-off, and allowance policy; rating definitions and downgrade triggers; delegated workout authority; and any concentration or OREO limit that constrains a path
 
-If value, sponsor financials, or institutional policy are not supplied, run the analysis on stated assumptions, label them, and withhold the classification and accrual conclusions rather than inventing them.
+If value, borrowing-entity financials, or institutional policy are not supplied, run the analysis on stated assumptions, label them, and withhold the classification and accrual conclusions rather than inventing them.
 
 ---
 
@@ -82,7 +92,7 @@ Where repayment depends on the sale of the collateral, apply the split:
 | Excess over that amount | Loss |
 | Excess where full loss may be mitigated by a pending event, or the loss amount cannot reasonably be determined | Doubtful, used infrequently and reassessed promptly |
 
-Then set accrual. Interest is not accrued where the asset is maintained on a cash basis because of borrower deterioration, where payment in full of principal or interest is not expected, or where principal or interest has been in default 90 days or more, unless the asset is both well secured and in the process of collection. Well secured means collateral with realizable value sufficient to discharge the debt including accrued interest, or the guarantee of a financially responsible party. In process of collection means collection proceeding in due course through legal action or, in appropriate circumstances, non-legal efforts reasonably expected to restore the loan to current in the near future. A waiver of interest or principal generally puts a commercial loan on nonaccrual; a deferral without waiver is a judgment call on whether full payment is still expected. A guarantee improves the rating only where the guarantor has demonstrated ability, willingness, and incentive and the guarantee is enforceable; hand that work to [Sponsor and Guarantor Analyst](skills/lender-credit/sponsor-and-guarantor-analyst.md).
+Then set accrual. Interest is not accrued where the asset is maintained on a cash basis because of borrower deterioration, where payment in full of principal or interest is not expected, or where principal or interest has been in default 90 days or more, unless the asset is both well secured and in the process of collection. Well secured means collateral with realizable value sufficient to discharge the debt including accrued interest, or the guarantee of a financially responsible party. In process of collection means collection proceeding in due course through legal action or, in appropriate circumstances, non-legal efforts reasonably expected to restore the loan to current in the near future. A waiver of interest or principal generally puts a commercial loan on nonaccrual; a deferral without waiver is a judgment call on whether full payment is still expected. Guidance allows an enforceable guarantee to improve the rating in some cases; that finding is made by the institution's credit staff outside this skill.
 
 ### Step 4: Build the Path Menu and Price Each One
 
@@ -112,7 +122,7 @@ For each path, state gross recovery, timeline in months, workout expense (legal,
 
 ### Step 6: Write the Action Plan, Milestones, and Downgrade Triggers
 
-The 2023 interagency policy statement says an institution implementing a prudent workout will not be criticized for it even where the restructured loan carries weaknesses producing an adverse classification. The condition is a documented file. Confirm all six workout-program elements are satisfied before recommending anything, using the same enumeration as [Regulatory Risk Rating and Classification](knowledge/regulatory-risk-rating-and-classification.md): a well-conceived, prudent, documented workout plan for the loan, which itself carries updated and comprehensive financial information on the borrower, the real estate project, and all guarantors and sponsors, current valuations of the collateral supporting both the loan and the workout plan, structure and covenants appropriate to the plan, and appropriate legal analysis and documentation for every change to loan terms or collateral with lien perfection confirmed; a global debt service coverage analysis with realistic cash flow projections and the availability, continuity, and accessibility of repayment sources; analysis of available guarantor cash flow including obligations to all other lenders; demonstrated willingness and ability to monitor borrower and guarantor performance under the workout terms; an internal risk rating that accurately and consistently reflects the risk in the workout arrangement; and a GAAP allowance methodology recognizing losses timely through provision and charge-off, including an allowance on related off-balance-sheet exposures.
+The 2023 interagency policy statement says an institution implementing a prudent workout will not be criticized for it even where the restructured loan carries weaknesses producing an adverse classification. The condition is a documented file. Confirm all six workout-program elements are satisfied before recommending anything, using the same enumeration as [Regulatory Risk Rating and Classification](knowledge/regulatory-risk-rating-and-classification.md): a well-conceived, prudent, documented workout plan for the loan, which itself carries updated and comprehensive financial information on the borrowing entity and the real estate project, current valuations of the collateral supporting both the loan and the workout plan, structure and covenants appropriate to the plan, and appropriate legal analysis and documentation for every change to loan terms or collateral with lien perfection confirmed; a debt service coverage analysis with realistic cash flow projections and the availability, continuity, and accessibility of repayment sources; the institution's own analysis of any guaranty support, which is prepared outside this skill and only checked here for being in the file; demonstrated willingness and ability to monitor borrower and guarantor performance under the workout terms; an internal risk rating that accurately and consistently reflects the risk in the workout arrangement; and a GAAP allowance methodology recognizing losses timely through provision and charge-off, including an allowance on related off-balance-sheet exposures.
 
 Then write the plan: the structure (term, rate, amortization, curtailment, re-margining, reserves, added recourse or guaranty, cash management, reporting), the milestones with dates and the party responsible, the specific triggers for a further downgrade or for moving to the fallback path, and the fallback itself. Two structural decisions require an explicit written rationale rather than a default: re-amortizing a maturing balance back over the original period, which lowers the payment and diverts cash flow from the institution to the borrower, and any amortization schedule generous enough to suit a slow-but-selling project when the project is in fact stalled with no guarantor able to supplement principal. Feed the covenants and reporting requirements to [Covenant Compliance and Watchlist Monitor](skills/lender-credit/covenant-compliance-and-watchlist-monitor.md), the rating conclusion to [Annual Loan Review and Risk Rating](skills/lender-credit/annual-loan-review-and-risk-rating.md), the approval write-up to [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md), and the portfolio consequence to [CRE Portfolio Concentration and Stress Tester](skills/lender-credit/cre-portfolio-concentration-and-stress-tester.md). A request that is really new money on a troubled credit is screened, not assumed; route it to [Loan Request Screening and Sizing](skills/lender-credit/loan-request-screening-and-sizing.md).
 
@@ -136,7 +146,7 @@ Then write the plan: the structure (term, rate, amortization, curtailment, re-ma
 | Actual source of payments | | |
 | Days past due / prior modifications | | |
 | Structural or documentation defects | | |
-| Sponsor and guarantor posture | | |
+| Guaranty form and enforceability (from documents) | | |
 
 ### Collateral Value
 | Item | Finding |
@@ -171,7 +181,7 @@ Assumptions behind recovery, timing, and cost (state the source of each):
 - OREO treatment, if applicable:
 
 ### Workout File Completeness
-One row per element of the six-element workout program: documented workout plan (updated borrower, project, and guarantor financials; current valuation matched to the plan; legal analysis, documents, and lien perfection); global debt service coverage; guarantor cash flow and contingent liabilities; monitoring capability; accurate internal rating; allowance methodology.
+One row per element of the six-element workout program: documented workout plan (updated borrowing-entity and project financials; current valuation matched to the plan; legal analysis, documents, and lien perfection); debt service coverage; the institution's guaranty review on file (yes / no); monitoring capability; accurate internal rating; allowance methodology.
 
 | Required element | Present? | Gap / Owner |
 |---|---|---|
@@ -208,7 +218,7 @@ HIGH | MEDIUM | LOW
 - The recommended path is an extension whose exit depends on cap rate compression or rate relief rather than amortization, cash flow growth, or a funded capital event
 - A below-market renewal is timed to the maturity date to avoid characterizing it as a modification, or a modification of a current loan is assumed unreportable
 - The classification rests on an appraisal more than a re-order trigger old, on a value type that does not match the plan, or on a borrower-supplied value
-- A guarantee carries the rating with no evidence of the guarantor's financial ability, willingness, and incentive, or the guarantor is litigating or protracting renegotiation
+- A guarantee carries the rating with no written conclusion from the institution's credit staff supporting it
 - Doubtful has persisted across quarters without the pending event resolving, or special mention is being used to avoid the substandard call
 - A charged-off amount is rebooked when the borrower recovers, or Note A returns to accrual with no performance period and no coinciding improvement event
 - Foreclosure is recommended without an environmental review, a title and junior lien search, or a state-specific redemption and deficiency analysis, or deed in lieu is recommended where junior liens or environmental exposure would transfer with title
@@ -220,7 +230,7 @@ HIGH | MEDIUM | LOW
 ## When Data is Missing
 
 - No current appraisal or evaluation: state which re-order trigger is met, treat the existing value as stale, present the classification split across a value range rather than a point, and make the ordered and reviewed valuation the first milestone. Where costs to sell are also unknown, show the secured portion at a range and label the fair-value-less-costs-to-sell figure preliminary
-- No current borrower or guarantor financials: the workout file is incomplete by definition; do not credit guarantor support in the rating, and make the financial statement request a dated milestone with a downgrade trigger attached
+- No current borrowing-entity financials: the workout file is incomplete by definition; make the statement request a dated milestone with a downgrade trigger attached
 - No institutional classification, charge-off, or allowance policy: present the supervisory framework and the supportable range, and withhold the final grade, accrual position, and charge-off amount
 - No recovery, timing, or cost history for the resolution paths: no primary source publishes these by path, so require institutional experience or counsel estimates, label every figure as an assumption, and show the comparison as a sensitivity rather than a point answer
 - No state-law analysis of foreclosure timing, redemption, receivership availability, or deficiency exposure: mark those paths as unpriced pending counsel rather than estimating a national average
@@ -232,9 +242,9 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Current appraisal or evaluation matched to the plan, current borrower and guarantor financials with verified liquidity and contingent liabilities, complete loan and lien documentation, institutional classification and allowance policy known, and path feasibility confirmed against documents and counsel |
-| MEDIUM | Core operating and loan data available but one of a current valuation, guarantor financials, or a state-law timeline is missing or stale; classification presented across a value range and one or more paths priced on stated assumptions |
-| LOW | Stale or borrower-supplied value, no sponsor financials, unknown institutional policy, or unconfirmed path feasibility; output is a diagnosis and a framework for the decision, not a rating, accrual, or charge-off conclusion |
+| HIGH | Current appraisal or evaluation matched to the plan, current borrowing-entity financials, complete loan and lien documentation, institutional classification and allowance policy known, and path feasibility confirmed against documents and counsel |
+| MEDIUM | Core operating and loan data available but one of a current valuation, entity financials, or a state-law timeline is missing or stale; classification presented across a value range and one or more paths priced on stated assumptions |
+| LOW | Stale or borrower-supplied value, no borrowing-entity financials, unknown institutional policy, or unconfirmed path feasibility; output is a diagnosis and a framework for the decision, not a rating, accrual, or charge-off conclusion |
 
 ---
 
