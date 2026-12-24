@@ -59,7 +59,7 @@ Use the USALI Summary Operating Statement order:
 
 Operating revenue (rooms, F&B, other operated departments, miscellaneous income) -> departmental expenses -> total departmental profit -> undistributed expenses (administrative and general, IT and telecommunications, sales and marketing, property operation and maintenance, energy water and waste) -> **GOP** -> management fees -> income before nonoperating items -> nonoperating income and expenses (rent, property and other taxes, insurance, other) -> **EBITDA** -> replacement reserve -> **EBITDA less replacement reserve**.
 
-Mark the line each seller figure was found on. If the seller's statement shows "NOI" or "EBITDA" with the reserve or management fee in a different place, rebuild it. The USALI 12th edition FAQ says a format that moves owner expenses such as asset management fees below EBITDA, or presents the reserve differently, is not USALI-conforming.
+Mark the line each seller figure was found on. If the seller's statement shows "NOI" or "EBITDA" with the reserve or management fee in a different place, rebuild it. The USALI 12th edition FAQ says a format that moves owner expenses such as asset management fees below EBITDA is not USALI-conforming.
 
 ### Step 2: Edition and mapping check
 

@@ -83,9 +83,9 @@ USALI Summary Operating Statement order (structure from HFTP material, 11th edit
 | 5 | **EBITDA** | Nonoperating income and expenses: rent (including land lease rent per the HFTP 11th-edition text), property and other taxes, insurance, other. Owner expenses such as asset management fees and partnership expenses also sit here (12th edition FAQ) |
 | 6 | **EBITDA less replacement reserve** | Replacement reserve |
 
-**The replacement reserve is notional.** The USALI 12th edition FAQ calls it a non-GAAP adjustment shown on the operator's statement when contractually required, usually by a management agreement, franchise agreement, or loan agreement. It is a presentation line, not a charge in determining EBITDA or net income. The owner statement continues from EBITDA to interest, depreciation and amortization, and income taxes. A format that shows the reserve differently, or that moves owner expenses below EBITDA, is not USALI-conforming (FAQ question 3).
+**The replacement reserve is notional.** The USALI 12th edition FAQ calls it a non-GAAP adjustment shown on the operator's statement when contractually required, usually by a management agreement, franchise agreement, or loan agreement. It is a presentation line, not a charge in determining EBITDA or net income. The owner statement continues from EBITDA to interest, depreciation and amortization, and income taxes. A format that places owner expenses such as asset management fees and partnership expenses below EBITDA is not USALI-conforming (FAQ question 3).
 
-**Franchise fees.** Brand royalty, marketing, reservation, and loyalty charges are recorded across departments and the sales and marketing schedule rather than on one summary line, and Schedule 16 now collects mandatory ones for reporting. In a model, show franchise fees on their own line for clarity, and say you did so.
+**Franchise fees.** At a franchised hotel the USALI FAQ puts both the royalty fee and the marketing fee in Sales and Marketing, an undistributed expense above GOP. Where reservation, loyalty, and technology charges are recorded was not confirmed, so read them from the operator's statement. Schedule 16 now collects mandatory brand charges for reporting. In a model, show franchise fees on their own line for clarity, and say you did so.
 
 ### Which NOI Is Capped and Which Is Sized to Debt
 
