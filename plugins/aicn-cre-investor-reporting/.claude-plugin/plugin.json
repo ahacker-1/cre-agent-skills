@@ -1,0 +1,25 @@
+{
+  "name": "aicn-cre-investor-reporting",
+  "displayName": "CRE Investor Reporting",
+  "version": "1.0.0",
+  "description": "Investor reporting and joint venture economics for Claude: waterfall and promote modeling, JV agreement economics review, LP quarterly updates, capital call and distribution notices, and investor question responses. Reporting to existing investors only. Plain markdown, no external services.",
+  "author": {
+    "name": "Avi Hacker, J.D.",
+    "url": "https://www.theaiconsultingnetwork.com"
+  },
+  "homepage": "https://github.com/ahacker-1/cre-agent-skills",
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "documentationUrl": "https://github.com/ahacker-1/cre-agent-skills#readme",
+  "supportUrl": "https://github.com/ahacker-1/cre-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/ahacker-1/cre-agent-skills/blob/main/PRIVACY.md",
+  "license": "Apache-2.0",
+  "keywords": [
+    "commercial-real-estate",
+    "cre",
+    "investor-reporting",
+    "joint-venture",
+    "waterfall",
+    "promote",
+    "lp-reporting"
+  ]
+}
