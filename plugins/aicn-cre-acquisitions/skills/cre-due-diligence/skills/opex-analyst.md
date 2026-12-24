@@ -97,7 +97,7 @@ Flag categories outside benchmark ranges with direction (ABOVE/BELOW).
 |-----------------------------|----------------------------------------------------------|----------|
 | Missing category            | Standard category has $0 or is absent                    | HIGH     |
 | Understated management fee  | Fee is absent, or below the signed agreement's rate      | HIGH     |
-| Unsupported management fee  | No agreement provided and fee < 2.95% of EGI (NAA 2024 average); ask for the agreement or a quote | MEDIUM |
+| Unsupported management fee  | No agreement provided and fee < 2.95% of EGI (NAA 2024 average); ask for the agreement or a quote | HIGH if the manager is related to the seller or unidentified; otherwise MEDIUM |
 | No replacement reserves     | Reserves = $0 or absent                                  | HIGH     |
 | No turnover budget          | Turnover/make-ready = $0                                 | HIGH     |
 | Expense spike               | Any month >2x the trailing average for that category     | MEDIUM   |
