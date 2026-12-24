@@ -35,7 +35,7 @@ The fastest route installs the packs as plugins, for example the office and indu
 /plugin install aicn-cre-office-industrial --marketplace ahacker-1/cre-agent-skills
 ```
 
-The repository README lists all eight plugins. Installed this way, pack commands carry the plugin prefix, for example `/aicn-cre-office-industrial:cre-industrial`. To copy individual packs instead, use the examples below.
+The repository README lists all thirteen plugins. Installed this way, pack commands carry the plugin prefix, for example `/aicn-cre-office-industrial:cre-industrial`. To copy individual packs instead, use the examples below.
 
 The repo still works well with individual skill files, and Claude Code now has additional packaged options on top of the original multifamily department plugins:
 
