@@ -135,6 +135,17 @@ For each dated event in order (contributions before distributions on the same da
 
 ---
 
+## Calculator Input Fields
+
+`python3 scripts/jv_waterfall.py deal.json` reads one JSON object; `--example` runs a built-in case.
+- `pref`: `rate` (effective annual), `compounding` (true or false), `simple_pay_order` (`pref_first` or `capital_first`, simple pref only), and optionally `multiple` with `logic` (irr, multiple, both or either; `logic` is required when `multiple` is given). If `pref` or `rate` is left out the script assumes 8% compounding, so always supply the agreement's rate.
+- `tiers`: ordered list of `{"promote": 0.20, "hurdle_irr": 0.12, "hurdle_multiple": 1.5, "logic": "both"}`. Use one or both hurdles; `logic` is required when both are given. The last tier is the residual: a `promote` and no hurdle.
+- `catch_up`: `{"share": 1.0, "target_promote": 0.20}`. The target defaults to the first tier's promote.
+- `gp_coinvest_pct` (0 to under 1) and `coinvest_bears_promote` (true or false).
+- `events`: dated entries `{"date": "YYYY-MM-DD", "contribution": n, "gross_cash": n, "fees_outside": n}`. Contributions on a date are processed before distributions on that date. The LP multiple is total LP distributions over total LP contributions.
+
+---
+
 ## Reporting Definitions That Must Agree With the Model
 
 - **Pref hurdle balance** (capital plus accrued pref still owed to investors) is the number the model tracks. A report that separates "accrued unpaid pref" from unreturned capital needs the agreement's pay order to split it. Say which one is shown.

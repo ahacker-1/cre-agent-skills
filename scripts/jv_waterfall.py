@@ -30,7 +30,10 @@ Conventions (every one is a choice an agreement may make differently):
     distribution that an LP dollar would receive before promote. By default it
     does not bear promote (`coinvest_bears_promote` false): the waterfall runs
     on LP capital only and the co-invest share is paid straight through.
-  * Same-day events: contributions are processed before distributions.
+  * Same-day events: contributions are processed before distributions, even
+    when they are separate entries in the input.
+  * LP multiple = total LP distributions / total LP contributions. A call and a
+    distribution on the same date are never netted against each other.
   * Fees paid to the sponsor outside the waterfall come off gross cash before
     distributable cash is calculated, and are reported on their own line.
   * Clawback at the end (`clawback_due`): if the LP class has not reached its
@@ -108,6 +111,8 @@ def _d(s):
 
 def deal_from_dict(d: Dict) -> Deal:
     p = d.get("pref", {})
+    if p.get("multiple") is not None and p.get("logic") is None:
+        raise ValueError("pref has a multiple: set logic to irr, multiple, both or either")
     pref = Pref(
         rate=p.get("rate", 0.08),
         compounding=p.get("compounding", True),
@@ -121,6 +126,9 @@ def deal_from_dict(d: Dict) -> Deal:
         if t.get("hurdle_irr") is not None or t.get("hurdle_multiple") is not None:
             logic = t.get("logic")
             if logic is None:
+                if t.get("hurdle_irr") is not None and t.get("hurdle_multiple") is not None:
+                    raise ValueError("tier has an IRR and a multiple hurdle: "
+                                     "set logic to both or either")
                 logic = "multiple" if t.get("hurdle_irr") is None else "irr"
             h = Hurdle(t.get("hurdle_irr"), t.get("hurdle_multiple"), logic)
         tiers.append(Tier(t["promote"], h))
@@ -263,7 +271,8 @@ def _combine(irr_req, mult_req, logic):
 def run(deal: Deal) -> Dict:
     """Run the waterfall. Returns rows, totals and conservation checks."""
     validate(deal)
-    events = sorted(deal.events, key=lambda e: e.when)
+    # Same-day rule: every contribution is processed before any distribution.
+    events = sorted(deal.events, key=lambda e: (e.when, 0 if e.contribution > 0 else 1))
     g = deal.gp_coinvest_pct
     class_share = 1.0 if deal.coinvest_bears_promote else 1.0 - g
     inv_gp_share = g if deal.coinvest_bears_promote else 0.0  # co-invest share of class payouts
@@ -367,7 +376,9 @@ def run(deal: Deal) -> Dict:
         "band_labels": _labels(deal),
         "pref_shortfall_at_end": shortfall,
         "clawback_due": clawback,
-        "lp_irr": xirr(lp_flows), "lp_multiple": _mult(lp_flows),
+        "lp_irr": xirr(lp_flows),
+        # distributions over paid-in capital, never netted within one date
+        "lp_multiple": (totals["lp"] / totals["lp_contrib"]) if totals["lp_contrib"] else None,
         "gp_coinvest_irr": xirr(gp_flows) if g > 0 else None,
         "conserved": True,
     }
@@ -388,12 +399,6 @@ def _flows(rows, key, deal, who):
         share = deal.gp_coinvest_pct if who == "gp" else 1.0 - deal.gp_coinvest_pct
         flows.append((_d(r["date"]), r[key] - r["contribution"] * share))
     return flows
-
-
-def _mult(flows):
-    out = sum(a for _, a in flows if a > 0)
-    inn = -sum(a for _, a in flows if a < 0)
-    return out / inn if inn else None
 
 
 def xirr(flows, lo=-0.99, hi=10.0) -> Optional[float]:

@@ -277,6 +277,37 @@ class WholeVsDealByDeal(unittest.TestCase):
         self.assertAlmostEqual(w.portfolio_clawback([a, b]), 66720.0, places=4)
 
 
+class Conventions(unittest.TestCase):
+    def test_lp_multiple_not_netted_on_same_date(self):
+        # Mid-hold case: 1,200,000 paid in, 1,954,880 distributed in total.
+        # Multiple = 1,954,880 / 1,200,000 = 1.629067 (not netted to 1.686).
+        res = w.run(deal([
+            {"date": T0, "contribution": 1000000},
+            {"date": T1, "contribution": 200000, "gross_cash": 100000},
+            {"date": T2, "gross_cash": 2000000}]))
+        self.assertAlmostEqual(res["lp_multiple"], 1954880.0 / 1200000.0, places=6)
+
+    def test_same_day_contribution_processed_before_distribution(self):
+        # Distribution listed before a same-date call must give the same answer as the
+        # call listed first, because the call raises the hurdle account first.
+        base = [{"date": T0, "contribution": 1000000}]
+        tail = [{"date": T2, "gross_cash": 1000000}]
+        a = w.run(deal(base + [{"date": T1, "gross_cash": 1200000},
+                               {"date": T1, "contribution": 500000}] + tail))
+        b = w.run(deal(base + [{"date": T1, "contribution": 500000},
+                               {"date": T1, "gross_cash": 1200000}] + tail))
+        self.assertAlmostEqual(a["totals"]["gp_promote"], b["totals"]["gp_promote"], places=6)
+
+    def test_ambiguous_hurdle_logic_rejected(self):
+        with self.assertRaises(ValueError):
+            w.deal_from_dict({"pref": {"rate": .08}, "events": sale(1),
+                              "tiers": [{"promote": .2, "hurdle_irr": .12,
+                                         "hurdle_multiple": 1.5}, {"promote": .3}]})
+        with self.assertRaises(ValueError):
+            w.deal_from_dict({"pref": {"rate": .08, "multiple": 1.2}, "events": sale(1),
+                              "tiers": [{"promote": .2}]})
+
+
 class Inputs(unittest.TestCase):
     def test_rejects_bad_inputs(self):
         with self.assertRaises(ValueError):
