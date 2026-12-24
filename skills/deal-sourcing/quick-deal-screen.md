@@ -83,7 +83,7 @@ Only when the user supplies the inputs, show a second line:
 
 Worked example, verified by Python (sample deal Willow Terrace, price $9,100,000, in-place NOI $536,900, 78 units): reserve $250 per unit = $19,500; tax placeholder $30,000; adjusted NOI = 536,900 - 19,500 - 30,000 = $487,400; adjusted cap = 5.356%; at a user-supplied 65% loan-to-value, loan = $5,915,000 and debt yield = 8.24%. The haircuts and the 65% are placeholders, not benchmarks. The adjusted view is a screening aid; it does not change the lane unless the buyer's buy box says so.
 
-Worked scoring example (sample buy box, same deal): criteria points 50 (cap 5.90%), 50 (price per unit $116,667), 100 (built 1994), 100 (95% occupied), 100 (Tier 1 city), 100 (price $9.1M); weights 30, 20, 10, 15, 15, 10; score = 7,500 / 100 = 75.0; coverage 100%; lane ADVANCE TO UNDERWRITING REVIEW. Using the 7.2% pro forma cap would have given 85.0, which is wrong for a going-in screen.
+Worked scoring example (sample buy box, same deal): criteria points 50 (cap 5.90%), 50 (price per unit $116,667), 100 (built 1994), 100 (95% occupied), 100 (Tier 1 city), 100 (price $9.1M); weights 30, 20, 10, 15, 15, 10; score = 7,500 / 100 = 75.0; coverage 100%; lane ADVANCE TO UNDERWRITING REVIEW. Using the 7.2% pro forma cap would have given 90.0, which is wrong for a going-in screen.
 
 ---
 

@@ -86,7 +86,7 @@ The FTC's CAN-SPAM compliance guide states that the law covers commercial email,
 ### Phone and text (TCPA and Telemarketing Sales Rule)
 
 - The FCC's guidance states that consent is required for autodialed or prerecorded calls and texts to wireless numbers, and the FCC treats texts as calls (47 U.S.C. 227 is the statute). Do not draft texts or recorded calls to cell numbers for cold outreach.
-- The FTC's Telemarketing Sales Rule guide says most business-to-business calls are exempt from the rule, with an exception for selling nondurable office or cleaning supplies, and the FTC's do-not-call Q&A says the federal registry covers personal numbers, not business lines. Exemptions are narrow and fact-specific; they do not remove state rules.
+- The FTC's Telemarketing Sales Rule guide says most business-to-business calls are exempt from the rule, with an exception for selling nondurable office or cleaning supplies, and the FTC's do-not-call Q&A lists a business-to-business exemption from the do-not-call provisions and describes the registry as a consumer list. Exemptions are narrow and fact-specific; they do not remove state rules.
 - States have their own rules. Florida, for example, has its own telephone solicitation statute (Fla. Stat. 501.059, current text read 2026) and a state do-not-call list run by its Department of Agriculture and Consumer Services. Check the state of the person or business being contacted.
 
 ### Unsourced items to take to counsel

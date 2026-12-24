@@ -105,7 +105,7 @@ Each criterion has a user-editable weight and a banded rule (100, 50 or 0 points
 
 Unknown criteria are left out of the score and lower coverage. They are never scored as zero, which would punish a deal for a broker's silence, and never scored as average, which would invent a number. If coverage falls below the user's minimum (the sample uses 70%), the lane is REQUEST INFO, and any score printed is labeled partial.
 
-Worked example, verified in Python (sample buy box, Willow Terrace Apartments): C1 cap 5.90% earns 50; C2 price per unit $116,667 earns 50; C3 built 1994 earns 100; C4 occupancy 95% earns 100; C5 Tier 1 city earns 100; C6 price $9.1M earns 100. Weights 30, 20, 10, 15, 15, 10. Score = (30x50 + 20x50 + 10x100 + 15x100 + 15x100 + 10x100) / 100 = 75.0. If the 7.2% pro forma cap had been used, C1 would earn 100 and the score would be 85.0, which is the error this file exists to prevent.
+Worked example, verified in Python (sample buy box, Willow Terrace Apartments): C1 cap 5.90% earns 50; C2 price per unit $116,667 earns 50; C3 built 1994 earns 100; C4 occupancy 95% earns 100; C5 Tier 1 city earns 100; C6 price $9.1M earns 100. Weights 30, 20, 10, 15, 15, 10. Score = (30x50 + 20x50 + 10x100 + 15x100 + 15x100 + 10x100) / 100 = 75.0. If the 7.2% pro forma cap had been used, C1 would earn 100 and the score would be 90.0, which is the error this file exists to prevent.
 
 Scores belong to properties and deals only. Never score, rank, grade or keep a tally on a broker, a brokerage, an owner, a seller or any other person. Pass reasons are recorded by criterion (for example "C4 occupancy below 88%"), never by source.
 

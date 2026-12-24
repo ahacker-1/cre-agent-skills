@@ -91,8 +91,9 @@ def pts(c, e, cap_used):
 
 def screen(e):
     imp, status = cap_check(e)
-    # Rule: score uses the cap REPRODUCIBLE from stated price and NOI, never a conflicting stated cap.
-    cap_used = imp if imp is not None else e["cap_stated"]
+    # Rule: score uses only the cap computed from stated price and NOI. With no NOI the cap is
+    # UNKNOWN: a stated cap is recorded as unverified and is never scored.
+    cap_used = imp
     cap_reproducible = imp is not None
     got = {c: pts(c, e, cap_used) for c in W}
     known = {c: v for c, v in got.items() if v is not None}
