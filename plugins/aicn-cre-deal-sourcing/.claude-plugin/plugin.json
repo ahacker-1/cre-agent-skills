@@ -1,0 +1,25 @@
+{
+  "name": "aicn-cre-deal-sourcing",
+  "displayName": "CRE Deal Sourcing",
+  "version": "1.0.0",
+  "description": "Deal sourcing for acquisitions teams in Claude: buy box builder, broker email and listing triage, five-minute deal screen with visible weights, entity-level property and owner research from public records, and a sourcing pipeline and follow-up tracker. Scores properties only, never people. Plain markdown, no external services.",
+  "author": {
+    "name": "Avi Hacker, J.D.",
+    "url": "https://www.theaiconsultingnetwork.com"
+  },
+  "homepage": "https://github.com/ahacker-1/cre-agent-skills",
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "documentationUrl": "https://github.com/ahacker-1/cre-agent-skills#readme",
+  "supportUrl": "https://github.com/ahacker-1/cre-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/ahacker-1/cre-agent-skills/blob/main/PRIVACY.md",
+  "license": "Apache-2.0",
+  "keywords": [
+    "commercial-real-estate",
+    "cre",
+    "deal-sourcing",
+    "acquisitions",
+    "buy-box",
+    "broker-emails",
+    "off-market"
+  ]
+}
