@@ -54,13 +54,13 @@ The key-gated paths (ACS, FRED, HUD API, BLS v2) are **not live-tested** in this
 ## Tested
 
 - Live, 2026-12-24, keyless: Census Geocoder, Census permit files, BLS v1, FEMA NFHL, HUD rent layer, Treasury, New York Fed, SEC data endpoints, against two addresses in different states, a bad address, and a simulated outage.
-- Offline: 32 unit tests, `python3 -m unittest discover -s plugins/aicn-cre-market-data/tests`.
+- Offline: 37 unit tests, `python3 -m unittest discover -s plugins/aicn-cre-market-data/tests`.
 
 ## Limits worth knowing
 
 - Results are public data at county, tract or point level. They are not a market verdict, a flood determination, an appraisal or advice. County figures are not submarket figures.
 - Government services have no uptime promise. The tool reports which section failed and keeps the rest.
-- The HUD rent layer does not say which fiscal year it holds. Confirm it at huduser.gov.
+- The HUD rent layer does not say which fiscal year it holds. On 2026-12-24 its values matched HUD's FY2026 tables, while FY2027 tables were already published, so confirm the year at huduser.gov before using a rent.
 - The plugin evaluates properties, places and entities. It never scores, ranks or flags a person or household.
 
 ## Disclaimer

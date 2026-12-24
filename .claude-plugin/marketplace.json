@@ -27,6 +27,12 @@
       "category": "productivity"
     },
     {
+      "name": "aicn-cre-deal-sourcing",
+      "source": "./plugins/aicn-cre-deal-sourcing",
+      "description": "Deal sourcing for acquisitions teams in Claude: buy box builder, broker email and listing triage, five-minute deal screen with visible weights, entity-level property and owner research from public records, and a sourcing pipeline and follow-up tracker. Scores properties only, never people. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
       "name": "aicn-cre-development",
       "source": "./plugins/aicn-cre-development",
       "description": "Ground-up and heavy redevelopment analysis for Claude: site and entitlement screening, budgets and yield on cost, construction loan sizing, draw and cost-to-complete review, GC contracts and change orders, schedule risk, lease-up pro formas and development IC memos. Plain markdown, no external services.",
@@ -39,9 +45,33 @@
       "category": "productivity"
     },
     {
+      "name": "aicn-cre-hospitality",
+      "source": "./plugins/aicn-cre-hospitality",
+      "description": "U.S. hotel analysis for Claude: STR report reading, USALI operating statements, hotel underwriting with NOI after reserve, franchise and management agreement review with PIP analysis, and hotel financing fit. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-investor-reporting",
+      "source": "./plugins/aicn-cre-investor-reporting",
+      "description": "Investor reporting and joint venture economics for Claude: waterfall and promote modeling, JV agreement economics review, LP quarterly updates, capital call and distribution notices, and investor question responses. Reporting to existing investors only. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-leasing",
+      "source": "./plugins/aicn-cre-leasing",
+      "description": "Commercial leasing analysis for Claude, landlord and tenant side, across office, industrial and retail: lease LOIs, proposal and counterproposal comparison, net effective rent and occupancy cost, tenant space requirements, and leasing pipeline and renewal negotiation briefs. Plain markdown plus one offline Python calculator (no network access, writes no files).",
+      "category": "productivity"
+    },
+    {
       "name": "aicn-cre-lender-credit",
       "source": "./plugins/aicn-cre-lender-credit",
       "description": "Credit-side commercial real estate analysis for Claude: loan screening and sizing, appraisal review, credit memos, covenant and watchlist monitoring, annual reviews and risk ratings, problem loans and portfolio stress tests. Plain markdown, no external services.",
+      "category": "productivity"
+    },
+    {
+      "name": "aicn-cre-market-data",
+      "source": "./plugins/aicn-cre-market-data",
+      "description": "GitHub install only; not for the Anthropic plugin directory. Optional live-data pack for Claude: pulls free public U.S. data for a property location (Census geography and permits, BLS labor and CPI, FEMA flood zone, HUD fair market rents, Treasury and SOFR rates, SEC filings). Runs a small Python script that makes network requests to federal websites; some sources use optional free keys.",
       "category": "productivity"
     },
     {
