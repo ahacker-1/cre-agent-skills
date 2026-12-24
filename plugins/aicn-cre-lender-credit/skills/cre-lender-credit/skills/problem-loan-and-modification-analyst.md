@@ -42,7 +42,7 @@ This skill analyzes commercial property, a business-purpose loan and its documen
 - The borrower's ask, if one has been made, and what is offered in exchange
 - Institutional parameters: classification, nonaccrual, charge-off, and allowance policy; rating definitions and downgrade triggers; delegated workout authority; and any concentration or OREO limit that constrains a path
 
-If value, sponsor financials, or institutional policy are not supplied, run the analysis on stated assumptions, label them, and withhold the classification and accrual conclusions rather than inventing them.
+If value, borrowing-entity financials, or institutional policy are not supplied, run the analysis on stated assumptions, label them, and withhold the classification and accrual conclusions rather than inventing them.
 
 ---
 
@@ -244,7 +244,7 @@ HIGH | MEDIUM | LOW
 |---|---|
 | HIGH | Current appraisal or evaluation matched to the plan, current borrowing-entity financials, complete loan and lien documentation, institutional classification and allowance policy known, and path feasibility confirmed against documents and counsel |
 | MEDIUM | Core operating and loan data available but one of a current valuation, entity financials, or a state-law timeline is missing or stale; classification presented across a value range and one or more paths priced on stated assumptions |
-| LOW | Stale or borrower-supplied value, no sponsor financials, unknown institutional policy, or unconfirmed path feasibility; output is a diagnosis and a framework for the decision, not a rating, accrual, or charge-off conclusion |
+| LOW | Stale or borrower-supplied value, no borrowing-entity financials, unknown institutional policy, or unconfirmed path feasibility; output is a diagnosis and a framework for the decision, not a rating, accrual, or charge-off conclusion |
 
 ---
 

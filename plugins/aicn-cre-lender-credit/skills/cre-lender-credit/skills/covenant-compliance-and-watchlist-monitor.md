@@ -35,7 +35,7 @@ This skill analyzes commercial property, a business-purpose loan and its documen
 ## What You'll Need to Provide
 
 - Loan agreement, note, mortgage or deed of trust, guaranty, cash management or lockbox agreement, and every amendment, modification, forbearance, or waiver letter. This skill reads those documents to extract and test the obligations a closed loan actually carries; the borrower-side negotiation review of the same documents before closing is [Loan Document Reviewer](skills/legal/loan-doc-reviewer.md)
-- The approved credit memo or term sheet showing the original underwritten DSCR, debt yield, LTV, occupancy, and sponsor tests, as produced by [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md)
+- The approved credit memo or term sheet showing the original underwritten DSCR, debt yield, LTV, and occupancy, as produced by [Credit Memo Writer](skills/lender-credit/credit-memo-writer.md)
 - Delivered financials for the test period: operating statement, trailing twelve month statement, rent roll, borrowing-entity statements, and covenant compliance certificate
 - Payment history, escrow and reserve balances, servicing advances, current tax and insurance status
 - Most recent appraisal or evaluation and its date, any property inspection report, current watchlist status, risk rating, waiver history, and prior action plan

@@ -208,7 +208,7 @@ HIGH | MEDIUM | LOW
 - No institutional thresholds: size under each test at a stated range of assumptions, present proceeds by test, and withhold the verdict rather than inventing a policy minimum
 - No appraisal: use an indicative value, label it, make the ordered and reviewed appraisal a condition, and do not compute a final LTV from a borrower-supplied value
 - No trailing operating statements: underwrite from the rent roll with conservative expense conventions and mark the NOI as unverified; with no rent roll or expiration schedule, treat rollover risk as unquantified and credit no renewal assumptions
-- No sponsor financials: screen the property only and state that the sponsor test is unrun
+- No borrowing-entity financials: screen the property and the loan only, and state that the entity's financials were not reviewed
 - Sources and uses incomplete, or no environmental, structural, or capital plan information: LTC cannot be computed and reserve sizing is preliminary; say so rather than defaulting to LTV alone
 
 ---
@@ -217,8 +217,8 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Trailing 12 and trailing 3 statements, current rent roll, sources and uses, sponsor financials, and a current appraisal or credible value support are available; institutional thresholds are known; all tests run and reconcile |
-| MEDIUM | Core operating and rent data available but one of appraisal, sponsor financials, or capital plan is missing or stale; thresholds partly known; proceeds range stated |
+| HIGH | Trailing 12 and trailing 3 statements, current rent roll, sources and uses, borrowing-entity financials, and a current appraisal or credible value support are available; institutional thresholds are known; all tests run and reconcile |
+| MEDIUM | Core operating and rent data available but one of appraisal, borrowing-entity financials, or capital plan is missing or stale; thresholds partly known; proceeds range stated |
 | LOW | Broker package or pro forma only, no verified in-place cash flow, no value support, or no institutional thresholds; output is an indication of proceeds by test, not a screening verdict |
 
 ---
