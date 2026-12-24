@@ -3,7 +3,25 @@
 > **What this is:** A comprehensive guide to multifamily debt sources, qualification criteria, loan parameters, and structuring considerations, covering Agency, CMBS, Bank, Bridge, Life Company, and Debt Fund/Mezzanine capital sources.
 > **How to use it:** Load this knowledge base alongside any skill file that references it, or use it as a standalone reference for capital stack design, lender selection, and loan package preparation for any multifamily acquisition strategy.
 
-A comprehensive guide to multifamily debt sources, qualification criteria, and structuring considerations. This reference covers the full spectrum of lending options from conservative life company loans to aggressive bridge and mezzanine capital, enabling precise capital stack design for any acquisition strategy.
+A comprehensive guide to multifamily debt sources, qualification criteria, and structuring considerations, from conservative life company loans to bridge and mezzanine capital.
+
+**Sourcing (updated 2026-12-24).** A bracketed key such as [FRE-FR] marks a figure checked against the cited program document. Anything labelled "unsourced rule of thumb" has no primary or institutional source behind it and is a screening heuristic only. Rates and spreads carry an as-of date. Source tables, access dates and conflicts: `research/multifamily/lender-criteria-research.md`. Sponsor financial standards are each lender's own; they are not collected or assessed here.
+
+| Key | Source |
+|---|---|
+| [FRE-FR] | Freddie Mac Optigo Fixed-Rate term sheet, 4/26. https://mf.freddiemac.com/docs/product/fixed_rate.pdf |
+| [FRE-SM] | Freddie Mac Optigo Conventional Small term sheet, 4/26. https://mf.freddiemac.com/docs/conventional_small.pdf |
+| [FRE-GUIDE] | Freddie Mac Multifamily Guide ch. 8, sec. 8.4 (Guide Bulletin update Oct 20, 2026). https://mf.freddiemac.com/docs/chapters/mf_guide_ch_8.pdf |
+| [FNM-CONV] | Fannie Mae Conventional term sheet, 2026. https://multifamily.fanniemae.com/media/36916/display |
+| [FNM-SMALL] | Fannie Mae Small Mortgage Loan Program. https://multifamily.fanniemae.com/media/37046/display |
+| [FNM-GUIDE] | Fannie Mae Multifamily Guide sec. 105.01 (Replacement Reserve minimum). https://mfguide.fanniemae.com/node/3416 |
+| [FNM-GREEN] | Fannie Mae Green Financing page (Green Rewards, Green Building Certifications). https://multifamily.fanniemae.com/financing-options/green-financing |
+| [HUD-ML] | HUD Mortgagee Letter 2025-03, Jan 8, 2025 (223(f) and 221(d)(4) LTV and DSCR). https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf |
+| [IRELS] | Interagency Real Estate Lending Standards, supervisory LTV limits (12 CFR 34 App. A to Subpart D). https://www.law.cornell.edu/cfr/text/12/appendix-A_to_subpart_D_of_part_34 |
+| [CREFC] | CREFC CMBS New Issue Snapshot, data through Oct 9, 2026. https://assets.informz.net/cmbs/data/images/CREFC_CMBS_New_Issue_Snapshot_10-9-26.pdf |
+| [NMQ] | Northmarq rates and spreads sheet dated Dec 18, 2026. https://www.northmarq.com/insights/rates-spreads |
+| [FRED] | FRED DGS10 (10-year Treasury) and SOFR series. https://fred.stlouisfed.org/series/DGS10 |
+| [SLOOS] | Federal Reserve SLOOS, October 2026 (bank CRE standards). https://www.federalreserve.gov/data/sloos/sloos-202610.htm |
 
 ---
 
@@ -13,59 +31,67 @@ Agency lending is the backbone of multifamily permanent financing in the United 
 
 ### Eligibility Requirements
 
+> **Status (2026-12-24):** Occupancy and recourse are cited. The remaining rows are general program features that were not re-verified line by line. Programs differ by lender and product; confirm with the program documents.
+
 | Requirement | Fannie Mae | Freddie Mac |
 |---|---|---|
-| Property type | 5+ units, multifamily residential | 5+ units, multifamily residential |
-| Occupancy | 90%+ physical occupancy for 90+ consecutive days | 90%+ physical occupancy for 90+ consecutive days |
-| Property condition | Good to excellent physical condition | Good to excellent physical condition |
-| Experience | Demonstrated multifamily ownership/management experience | Demonstrated multifamily ownership/management experience |
-| Special purpose entity | Required (single-asset SPE) | Required (single-asset SPE) |
+| Property type | 5+ units, multifamily residential (Freddie Conventional Small: predominantly market-rate properties of 5-50 units [FRE-SM]) | 5+ units, multifamily residential |
+| Occupancy | Stabilized occupancy, typically 90%, for 90 days before funding [FNM-CONV] | At least 90% of living units occupied, at rents supporting the underwriting value, for the three months before closing and at delivery [FRE-GUIDE] |
+| Property condition | Third-party appraisal, Phase I and property condition assessment [FNM-CONV] | Third-party reports required; scope per the Guide |
+| Experience / sponsor | Set by the lender under program rules; not assessed here | Set by the lender under program rules; not assessed here |
+| Special purpose entity | Typical (unsourced) | Typical (unsourced) |
 
 ### Loan Parameters
 
+> **Status (2026-12-24):** Cited from the 2026 term sheets. Spreads as of Dec 18, 2026 [NMQ]. Earlier unsourced items were corrected as noted.
+
 | Parameter | Details |
 |---|---|
-| **Loan-to-Value (LTV)** | Up to 80% (75% most common for standard execution). 80% available for affordable, green, or mission-driven properties. |
-| **DSCR Minimum** | 1.25x (standard). 1.20x available for select programs (affordable, green). |
-| **Debt Yield Minimum** | Typically 7-8% depending on market tier and property class. |
-| **Amortization** | 30 years standard. Interest-only periods available (typically 1-5 years) for strong sponsors/properties. |
-| **Loan Term** | 5, 7, 10, 12, and 15 years available. 10-year is most common. |
-| **Rate** | Fixed rate. Typically 10-year Treasury + 170-220 basis points. Pricing varies by LTV, DSCR, property quality, and sponsor strength. |
-| **Loan Size** | $1 million to $100 million+ (no hard maximum). Small balance programs for $750K - $7.5M with streamlined process. |
-| **Recourse** | Non-recourse with standard carve-outs ("bad boy" guarantees for fraud, environmental, bankruptcy). |
+| **Loan-to-Value (LTV)** | Freddie Optigo fixed-rate: max 75% for 5 to under 7 year terms, 80% for 7-year and longer; full interest-only max 65% (5 to 7 yr) or 70% (over 7 yr) [FRE-FR]. Freddie Conventional Small: same grid [FRE-SM]. Fannie Mae conventional: max 80% [FNM-CONV]. Fannie Small Mortgage Loan: 80% [FNM-SMALL]. HUD 223(f) is separate (see below). The earlier "80% only for affordable or green" wording was removed. |
+| **DSCR Minimum** | 1.25x for Freddie fixed-rate and Conventional Small [FRE-FR][FRE-SM]; 1.25x for Fannie conventional and Small Mortgage Loan [FNM-CONV][FNM-SMALL]. An "1.20x for select programs" statement could not be verified and was removed. |
+| **Debt Yield Minimum** | Not stated in the Freddie or Fannie term sheets read. The earlier "7-8%" is an unsourced rule of thumb. |
+| **Amortization** | Up to 30 years [FRE-FR][FNM-CONV]. Interest-only is limited by the LTV caps above for Freddie [FRE-FR]. |
+| **Loan Term** | Freddie fixed-rate 5-10 years, up to 30 if not securitized [FRE-FR]. Fannie 5-30 years [FNM-CONV]. |
+| **Rate** | Fixed. As of Dec 18, 2026 Fannie 10-year fixed was quoted at about +100 to +160 bps over the 10-year Treasury (4.98% on that sheet) depending on leverage, all-in 5.98%-6.58%; Freddie CME 10-year about +95 to +135 bps [NMQ]. The earlier +170-220 bps was above current quotes and was replaced. |
+| **Loan Size** | Freddie fixed-rate minimum $10M [FRE-FR]. Freddie Conventional Small generally $2M-$10M [FRE-SM]. Fannie Small Mortgage Loan up to $9M [FNM-SMALL]. The earlier "$1M to $100M+, small balance $750K-$7.5M" was replaced. |
+| **Recourse** | Non-recourse with standard carve-outs [FRE-FR]; Fannie: non-recourse available for most loans over $750K [FNM-CONV]. |
+
+**HUD / FHA (223(f) refinance and 221(d)(4) new construction)**: market-rate LTV and LTC up to 87% with a 1.15 DSCR; affordable (LIHTC with rent advantage) and 90%+ rental-assistance properties up to 90% with 1.11 DSCR [HUD-ML].
 
 ### Green / Energy Incentive Programs
 
-Both agencies offer significant incentives for energy-efficient or green-certified properties.
+> **Status (2026-12-24):** Fannie Mae's Green Financing page confirms the programs exist (Green Rewards and Green Building Certifications) [FNM-GREEN] but states no pricing. Freddie Mac's Green Advantage page could not be retrieved during this update. The earlier "10-25 bps rate reduction", "up to 80% LTV" and "1.20x DSCR" were unsourced and were removed.
 
-**Fannie Mae Green Rewards / Freddie Mac Green Advantage**:
-- Rate reduction of 10-25 basis points
-- Additional interest-only period
-- Higher LTV (up to 80%)
-- Lower DSCR (down to 1.20x)
-- Requirements: Commit to energy/water consumption reductions (typically 15-30% improvement)
-- Eligible improvements: LED lighting, low-flow fixtures, HVAC upgrades, insulation, smart thermostats, solar panels, Energy Star appliances
+- **Fannie Mae**: Green Rewards and Green Building Certifications [FNM-GREEN]. Pricing and proceeds benefits are in the current term sheets; ask the lender for the current benefit.
+- **Freddie Mac**: Green Advantage is a program name reported by third-party summaries (energy and water savings commitments); confirm terms with an Optigo lender.
+- **Typical improvements** (general): LED lighting, low-flow fixtures, HVAC upgrades, insulation, smart thermostats, solar, ENERGY STAR appliances (unsourced list).
 
 ### Required Reserves
 
+> **Status (2026-12-24):** The replacement reserve minimum is cited. Other rows are unsourced rules of thumb.
+
 | Reserve Type | Typical Amount | Notes |
 |---|---|---|
-| Replacement reserves | $250 - $350/unit/year | Escrowed monthly. Higher for older properties. |
-| Tax and insurance escrows | Monthly 1/12 of annual amount | Standard requirement |
-| Completion/repair reserves | Varies by PCA findings | Holdback for identified deferred maintenance |
-| Operating deficit reserves | 3-6 months of debt service | Required if occupancy or collections are borderline |
+| Replacement reserves | Fannie Mae: the greater of its Part II Ch. 4 sec. 406 calculation or $250/unit/year [FNM-GUIDE]. Freddie: generally required, amount set in underwriting [FRE-FR]. The earlier $250-$350 range is replaced. | Escrowed monthly. Higher for older properties (unsourced). |
+| Tax and insurance escrows | Monthly 1/12 of the annual amount | Generally required [FRE-FR][FNM-CONV] |
+| Completion/repair reserves | Varies by PCA findings | Holdback for identified deferred maintenance (unsourced) |
+| Operating deficit reserves | 3-6 months of debt service (unsourced rule of thumb) | Required if occupancy or collections are borderline |
 
 ### Prepayment Provisions
 
+> **Status (2026-12-24):** Structure is cited; cost figures are unsourced rules of thumb.
+
 | Type | Description | Cost |
 |---|---|---|
-| Yield maintenance | Compensates lender for lost interest income | Can be very expensive in declining rate environment |
-| Defeasance | Replace loan collateral with government securities | Administrative cost ($30K-$75K) plus securities purchase |
-| Step-down | Declining percentage over loan term | Less common for agency, more predictable cost |
+| Yield maintenance | Fannie Mae fixed-rate: yield maintenance; variable-rate: declining premium [FNM-CONV] | Can be very expensive in a falling-rate environment |
+| Lockout then defeasance | Freddie Optigo fixed-rate: 2-year lockout after securitization, then defeasance [FRE-FR] | Administrative cost ($30K-$75K) plus securities purchase (unsourced) |
+| Step-down | Declining percentage over the term | Less common for agency (unsourced) |
 
-**Best practice**: If you anticipate selling or refinancing before loan maturity, negotiate the prepayment structure carefully. Yield maintenance in a declining rate environment can cost 5-15% of the loan balance.
+**Best practice**: If you anticipate selling or refinancing before maturity, negotiate the prepayment structure carefully. The "5-15% of the loan balance" yield maintenance cost is an unsourced rule of thumb; get a quote.
 
 ### Timeline and Process
+
+> **Status (2026-12-24): unsourced rule of thumb.** Timelines vary by lender and execution; ask the lender for a current schedule.
 
 | Stage | Timeline | Key Items |
 |---|---|---|
@@ -75,6 +101,8 @@ Both agencies offer significant incentives for energy-efficient or green-certifi
 | **Total** | **45-60 days** | Can be expedited to 30-35 days for repeat borrowers |
 
 ### Ideal Candidate Properties
+
+> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and confirm with live lender quotes.
 
 - 50+ unit stabilized multifamily in primary or secondary markets
 - 93%+ occupancy with stable or improving trends
@@ -90,18 +118,22 @@ Commercial Mortgage-Backed Securities (CMBS) lending pools individual commercial
 
 ### Loan Parameters
 
+> **Status (2026-12-24):** Pool averages are from CREFC's new issue snapshot (data through Oct 9, 2026) and describe what was securitized, not what a lender will underwrite to. Spread as of Dec 18, 2026 [NMQ]. Other rows are unsourced rules of thumb.
+
 | Parameter | Details |
 |---|---|
-| **LTV** | 65% - 75% (lower than agency). LTV constrained by debt yield requirements. |
-| **DSCR Minimum** | 1.25x - 1.35x (stricter than agency for most executions). |
-| **Debt Yield Minimum** | 8% - 10% (this is often the binding constraint, not LTV or DSCR). |
-| **Rate** | Fixed rate. Typically 10-year Treasury + 200-280 basis points. Pricing depends on property type, location, and leverage. |
-| **Term** | 5, 7, or 10 years. 10-year is most common. |
-| **Amortization** | 30 years. Interest-only periods available (typically 2-5 years) for lower-leverage loans. |
-| **Loan Size** | $2 million minimum. No practical maximum. Larger loans ($25M+) can achieve better pricing. |
-| **Recourse** | Non-recourse with standard carve-outs. Narrower carve-outs than agency in some cases. |
+| **LTV** | Observed averages: multifamily-only conduit pools 69.1% LTV; other conduit pools about 59.3% (5-year) and 52.9% (10-year) [CREFC]. The earlier "65%-75%" fits multifamily-only pools but not conduit pools generally. |
+| **DSCR Minimum** | 1.25x - 1.35x (unsourced rule of thumb). |
+| **Debt Yield** | Observed averages: multifamily-only conduit 8.1%; other conduit pools 12.4% (5-year) and 16.2% (10-year) [CREFC]. The earlier "8%-10%" fits multifamily-only pools only. |
+| **Rate** | Fixed. As of Dec 18, 2026 about +175 to +225 bps over the 10-year Treasury, all-in 6.73%-7.23% [NMQ]. The earlier +200-280 bps was replaced. Multifamily-only conduit pool average coupon 6.02% [CREFC]. |
+| **Term** | 5, 7, or 10 years; 10-year is most common (unsourced). |
+| **Amortization** | 30 years; interest-only periods for lower-leverage loans (unsourced). |
+| **Loan Size** | $2 million minimum (unsourced). |
+| **Recourse** | Non-recourse with standard carve-outs (unsourced). |
 
 ### Key Characteristics
+
+> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and confirm with live lender quotes.
 
 - **Non-recourse**: Major advantage for borrowers seeking to limit personal liability
 - **B-piece buyer approval**: The lowest-rated tranche buyer has approval rights over each loan in the pool. This can cause delays or rejections for properties or borrowers they deem risky.
@@ -111,6 +143,8 @@ Commercial Mortgage-Backed Securities (CMBS) lending pools individual commercial
 - **Servicing**: After securitization, loans are serviced by a master servicer. Special servicer handles defaults. Limited flexibility for modifications.
 
 ### Eligible Property Types
+
+> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and confirm with live lender quotes.
 
 | Property Type | CMBS Appetite | Notes |
 |---|---|---|
@@ -125,12 +159,16 @@ Commercial Mortgage-Backed Securities (CMBS) lending pools individual commercial
 
 ### Prepayment
 
+> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and confirm with live lender quotes.
+
 - **Defeasance**: Standard prepayment mechanism for CMBS loans. Borrower purchases a portfolio of US government securities that replicate the remaining debt service payments.
 - **Defeasance cost**: Administrative fees ($30K - $75K) plus cost of purchasing the securities portfolio (which depends on the interest rate environment).
 - **Yield maintenance**: Less common in CMBS but available in some programs.
 - **No prepayment during lockout**: Typically the first 2 years of the loan term have a complete prepayment lockout (no prepayment allowed at all).
 
 ### Timeline
+
+> **Status (2026-12-24): unsourced rule of thumb.** No primary or institutional source was found for these figures. Use for first-pass screening only, and confirm with live lender quotes.
 
 | Stage | Timeline |
 |---|---|
@@ -152,19 +190,23 @@ Commercial Mortgage-Backed Securities (CMBS) lending pools individual commercial
 
 ## Bank / Credit Union Lending
 
+> **Status (2026-12-24):** Parameters are labelled in the table below. The remaining bank subsections (key characteristics, prepayment, reporting, best for) are qualitative descriptions with no sourced figures; any numbers in them are unsourced rules of thumb.
+
 Local and regional banks and credit unions provide flexible, relationship-driven commercial real estate financing. These portfolio lenders hold loans on their own balance sheet, which gives them more flexibility in structuring but also more conservative underwriting in some respects.
 
 ### Loan Parameters
 
+> **Status (2026-12-24):** The supervisory LTV limits are cited [IRELS]; the Federal Reserve's October 2026 SLOOS reports that banks tightened standards on multifamily loans on net in Q3 2026 [SLOOS]. Individual bank terms are unsourced rules of thumb; get bank quotes.
+
 | Parameter | Details |
 |---|---|
-| **LTV** | 65% - 75% (some up to 80% for strong relationships). |
-| **DSCR Minimum** | 1.20x - 1.30x. |
-| **Rate** | Fixed (3-7 year terms, then resets) or floating (SOFR + 200-350 bps). |
-| **Term** | 3 - 7 years typical. Some up to 10 years. Balloon at maturity. |
-| **Amortization** | 25 years typical. Some 20-year amortization for older properties. |
-| **Loan Size** | $500K - $25M (varies by bank). Some larger institutions go higher. |
-| **Recourse** | Full recourse (personal guarantee) is standard. Some offer partial recourse or burn-off provisions. |
+| **LTV** | Regulatory ceiling for completed (improved) property 85% and for multifamily construction 80% [IRELS]. Bank policy is usually lower: 65%-75% (unsourced rule of thumb). |
+| **DSCR Minimum** | 1.20x - 1.30x (unsourced rule of thumb). |
+| **Rate** | Fixed (3-7 year terms, then resets) or floating. The earlier SOFR + 200-350 bps is unsourced; SOFR was 4.19% on Dec 23, 2026 [FRED]. |
+| **Term** | 3 - 7 years typical; some up to 10 (unsourced). |
+| **Amortization** | 25 years typical; some 20 years (unsourced). |
+| **Loan Size** | $500K - $25M (unsourced). |
+| **Recourse** | Full recourse is common; partial recourse or burn-off provisions exist (unsourced). |
 
 ### Key Characteristics
 
@@ -211,6 +253,8 @@ Banks typically require more ongoing reporting than agency or CMBS lenders:
 
 ## Bridge / Transitional Lending
 
+> **Status (2026-12-24): unsourced rules of thumb for the whole Bridge section** (parameters, holdbacks, interest reserves, extensions, exit tests). No primary or institutional source was found. Where an all-in rate is shown it has been recomputed from the spread and SOFR (4.19% on Dec 23, 2026 [FRED]); the spread itself is unsourced.
+
 Bridge loans provide short-term financing for properties in transition -- whether undergoing renovation, lease-up, or repositioning. These loans bridge the gap between acquisition and permanent financing.
 
 ### Loan Parameters
@@ -219,7 +263,7 @@ Bridge loans provide short-term financing for properties in transition -- whethe
 |---|---|
 | **LTV** | 70% - 80% of as-is value. Some lenders underwrite to 65-70% of as-stabilized or after-renovation value. |
 | **DSCR** | 1.0x or no DSCR test (interest-only). Debt yield 5-7% on as-is basis. |
-| **Rate** | Floating rate. SOFR + 300-600 basis points (all-in 8-11%+). |
+| **Rate** | Floating rate. SOFR + 300-600 basis points (all-in about 7.2%-10.2% at SOFR 4.19% on Dec 23, 2026, if the unsourced spread holds). |
 | **Term** | 12 - 36 months initial term. 1-2 extension options (6-12 months each) with fees and conditions. |
 | **Amortization** | Interest-only (no amortization). |
 | **Loan Size** | $1M - $50M+ (varies by lender). |
@@ -283,6 +327,8 @@ Every bridge loan requires a clear exit strategy.
 
 ## Life Insurance Companies
 
+> **Status (2026-12-24):** The spread is cited as of Dec 18, 2026 [NMQ]. LTV, DSCR, debt yield, size and prepayment rows are unsourced rules of thumb.
+
 Life insurance companies (life cos) are among the most conservative and lowest-cost sources of commercial real estate debt. They invest policyholder reserves and seek stable, long-term returns with minimal risk.
 
 ### Loan Parameters
@@ -292,7 +338,7 @@ Life insurance companies (life cos) are among the most conservative and lowest-c
 | **LTV** | 55% - 65% (very conservative). Rarely exceed 65%. |
 | **DSCR Minimum** | 1.40x+ (highest requirement among major lender types). |
 | **Debt Yield** | 9% - 10%+ minimum. |
-| **Rate** | Fixed. Lowest rates in the market. Typically 10-year Treasury + 150-200 basis points. |
+| **Rate** | Fixed. Lowest rates in the market. 10-year Treasury + 115-170 basis points as of Dec 18, 2026 [NMQ]; the earlier +150-200 was above current quotes. |
 | **Term** | 10 - 30 years. Long-term fixed rate available (20, 25, 30 years). |
 | **Amortization** | 25 - 30 years. Self-amortizing loans available (fully amortize over the term). |
 | **Loan Size** | $5M+ (prefer $10M+). Sweet spot $10M - $100M. |
@@ -340,6 +386,8 @@ Life insurance companies (life cos) are among the most conservative and lowest-c
 
 ## Debt Fund / Mezzanine
 
+> **Status (2026-12-24): unsourced rules of thumb for the whole Debt Fund / Mezzanine section.** No primary or institutional source was found; all-in rates were recomputed from the stated spread and SOFR (4.19% on Dec 23, 2026 [FRED]).
+
 Debt funds and mezzanine lenders fill gaps in the capital stack above senior debt, providing additional leverage for acquisitions that require more capital than senior lenders will provide.
 
 ### Mezzanine Debt
@@ -370,7 +418,7 @@ Debt funds and mezzanine lenders fill gaps in the capital stack above senior deb
 | Parameter | Details |
 |---|---|
 | **LTV** | 70% - 85% (stretch senior -- higher than traditional senior lenders). |
-| **Rate** | SOFR + 350-700 basis points (all-in 8.5-12%+). |
+| **Rate** | SOFR + 350-700 basis points (all-in about 7.7%-11.2% at SOFR 4.19% on Dec 23, 2026, if the unsourced spread holds). |
 | **Term** | 2 - 5 years. Bridge-like terms with more flexibility. |
 | **Structure** | Single loan covering entire debt stack (no intercreditor complexity). |
 | **Advantages** | Simplicity (one lender, one loan), higher leverage than traditional sources, flexible structures. |
@@ -387,6 +435,8 @@ Debt funds and mezzanine lenders fill gaps in the capital stack above senior deb
 
 ### Capital Stack Example
 
+> **Status (2026-12-24): hypothetical illustration, not a benchmark.** The percentages and returns are unsourced and are shown only to demonstrate how layers fit together.
+
 A typical value-add multifamily capital stack:
 
 | Layer | % of Total Capital | Cost | Source |
@@ -401,18 +451,20 @@ A typical value-add multifamily capital stack:
 
 ## Comparison Matrix
 
-| Criteria | Agency | CMBS | Bank | Bridge | Life Co | Debt Fund/Mezz |
-|---|---|---|---|---|---|---|
-| **Max LTV** | 75-80% | 65-75% | 65-75% | 70-80% | 55-65% | 75-85% (combined) |
-| **Min DSCR** | 1.25x | 1.25-1.35x | 1.20-1.30x | 1.0x (I/O) | 1.40x+ | N/A (subordinate) |
-| **Rate Type** | Fixed | Fixed | Fixed/Floating | Floating | Fixed | Fixed/Floating |
-| **Rate Range** | 5.5-7.0% | 6.0-7.5% | 6.0-8.5% | 8.0-11.0% | 5.5-6.5% | 10-15%+ |
-| **Term** | 5-15 yrs | 5-10 yrs | 3-7 yrs | 1-3 yrs | 10-30 yrs | 2-5 yrs |
-| **Amortization** | 30 yrs | 30 yrs | 25 yrs | I/O | 25-30 yrs | I/O |
-| **Recourse** | Non-recourse | Non-recourse | Recourse | Varies | Non-recourse | Varies |
-| **Min Loan Size** | $1M | $2M | $500K | $1M | $5M | $1M |
-| **Closing Timeline** | 45-60 days | 60-90 days | 30-45 days | 14-30 days | 60-90 days | 21-45 days |
-| **Best For** | Stabilized MF | Diverse CRE | Small/flex deals | Value-add/trans | Core long-hold | Leverage gaps |
+> **Status (2026-12-24):** Agency, HUD, CMBS-pool and rate cells are cited (see the sections above); all other cells are unsourced rules of thumb. Rates as of Dec 18, 2026 [NMQ].
+
+| Criteria | Agency | HUD 223(f) | CMBS | Bank | Bridge | Life Co | Debt Fund/Mezz |
+|---|---|---|---|---|---|---|---|
+| **Max LTV** | 75-80% [FRE-FR][FNM-CONV] | 87% / 90% affordable [HUD-ML] | Pools: 69% multifamily-only [CREFC] | Reg. ceiling 85% [IRELS]; policy 65-75% | 70-80% | 55-65% | 75-85% (combined) |
+| **Min DSCR** | 1.25x [FRE-FR][FNM-CONV] | 1.15x / 1.11x [HUD-ML] | 1.25-1.35x | 1.20-1.30x | 1.0x (I/O) | 1.40x+ | N/A |
+| **Rate Type** | Fixed | Fixed | Fixed | Fixed/Floating | Floating | Fixed | Fixed/Floating |
+| **Rate Range (10yr, Dec 18, 2026)** | 5.98-6.58% (Fannie) [NMQ] | See Northmarq sheet [NMQ] | 6.73-7.23% [NMQ] | Not quoted | SOFR + spread (unsourced) | About 6.1-6.7% (derived) [NMQ] | 10-15%+ (unsourced) |
+| **Term** | 5-10 yrs Freddie, 5-30 Fannie | 35 yrs | 5-10 yrs | 3-7 yrs | 1-3 yrs | 10-30 yrs | 2-5 yrs |
+| **Amortization** | Up to 30 yrs | 35 yrs | 30 yrs | 25 yrs | I/O | 25-30 yrs | I/O |
+| **Recourse** | Non-recourse | Non-recourse typical | Non-recourse | Recourse common | Varies | Non-recourse | Varies |
+| **Min Loan Size** | $10M Freddie fixed; $2M Freddie small; Fannie small to $9M | See lender-criteria | $2M | $500K | $1M | $5M | $1M |
+| **Closing Timeline** | 45-60 days | Longer | 60-90 days | 30-45 days | 14-30 days | 60-90 days | 21-45 days |
+| **Best For** | Stabilized MF | Long-term fixed, high leverage | Diverse CRE | Small/flex deals | Value-add/trans | Core long-hold | Leverage gaps |
 
 ---
 
@@ -434,6 +486,8 @@ A complete lender submission package accelerates underwriting and improves terms
 | **Service contracts** | Copies of all active service contracts (landscaping, pest control, elevator, etc.) | Lender reviews for assignability, cost, and termination provisions. |
 
 ### Market / Third-Party Reports
+
+> **Status (2026-12-24): unsourced rule of thumb for all costs and the 180-day Phase I viability window** (not re-verified against ASTM E1527-21 or EPA All Appropriate Inquiries for this update). Confirm with the consultant and lender.
 
 | Document | Description | Notes |
 |---|---|---|
@@ -479,6 +533,8 @@ A complete lender submission package accelerates underwriting and improves terms
 ---
 
 ## Lender Selection Decision Tree
+
+> **Status (2026-12-24): internal routing heuristic.** The deal-size breakpoints and leverage figures in this tree are unsourced rules of thumb. Program minimums that were checked: Freddie fixed-rate $10M, Freddie Conventional Small about $2M-$10M, Fannie Small Mortgage up to $9M [FRE-FR][FRE-SM][FNM-SMALL]; an agency path below $10M therefore means a small-balance program.
 
 Use this decision tree to systematically narrow the lender universe from all available sources to the 2-3 best-fit options for any given deal. Start at Question 1 and follow the branching logic. Each terminal node identifies the recommended lender type(s) and key considerations.
 
@@ -769,4 +825,4 @@ Use this quick-reference matrix to map deal characteristics to recommended lende
 
 ---
 
-*Last updated: January 2026. Lending terms, rates, and availability change frequently. Always obtain current market quotes from multiple lenders before finalizing a capital structure.*
+*Last updated: 2026-12-24. Cited figures carry a source key defined at the top of this file; everything else is labelled an unsourced rule of thumb. Lending terms, rates, and availability change frequently; rates and spreads are as of the dates shown. Always obtain current quotes from multiple lenders before finalizing a capital structure.*
