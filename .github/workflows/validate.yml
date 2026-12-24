@@ -25,3 +25,27 @@ jobs:
 
       - name: Validate skill repository (cross-platform)
         run: python3 scripts/validate_repo.py --strict
+
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Attribution check
+        run: python3 scripts/add_attribution.py --check
+
+      - name: Underwriting calculator tests
+        run: python3 scripts/test_cre_calc.py
+
+      - name: JV waterfall tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Leasing calculator tests
+        run: python3 -m unittest discover -s tools/leasing -v
+
+      - name: Market data tool tests (offline)
+        run: python3 -m unittest discover -s plugins/aicn-cre-market-data/tests -v
+
+      - name: Deal sourcing sample check
+        run: python3 templates/sample-inputs/deal-sourcing/reference-check.py

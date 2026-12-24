@@ -1,6 +1,6 @@
 # CRE Agent Skills — AI-Powered Commercial Real Estate Analysis
 
-**90 CRE skills. No orchestrator required.**
+**115 CRE skills. No orchestrator required.**
 
 Most CRE operators don't need another AI platform.
 
@@ -40,34 +40,58 @@ Added a **Lender / Credit** pack. Every other pack in this repo sits on the borr
 
 Added a **Development and Construction** pack for ground-up and heavy redevelopment - site and entitlement screening, budgets and yield on cost, construction loan sizing and structure, draw and cost-to-complete review, GC contracts and change orders, schedule and delivery risk, lease-up and stabilization pro formas, and development IC memos.
 
-Built knowledge bases — real references, not placeholders. Every benchmark traces to a cited source.
+Added an **Investor Reporting** pack for reporting to existing investors - JV waterfall and promote modeling, JV agreement economics review, LP quarterly updates, capital call and distribution notices, and investor question responses.
 
-Grab it. Apache 2.0. No API keys. No signup. Clone, star, come back.
+Added a **Leasing** pack for landlord and tenant representation across office, industrial and retail - lease LOIs, proposal comparison, net effective rent and occupancy cost, tenant space requirements, and leasing pipeline and renewal briefs.
+
+Added a **Deal Sourcing** pack for acquisitions teams - buy boxes, broker email triage, a five-minute deal screen with visible weights, entity-level owner research from public records, and a sourcing pipeline tracker.
+
+Added a **Hospitality** pack for U.S. hotels - STR report reading, USALI operating statements, hotel underwriting on NOI after reserve, franchise and management agreement review with PIP analysis, and hotel financing fit.
+
+Added an optional **Market Data** pack that pulls free public U.S. data (Census, BLS, FEMA, HUD, Treasury, SEC) for a property's location. It is the one pack that runs code and makes network requests, so it installs from this repository's GitHub marketplace only.
+
+Built knowledge bases — real references, not placeholders. Benchmarks are tied to a cited source and research note where one exists; figures with no published source are labelled "unsourced rule of thumb" and should be checked against live data.
+
+Grab it. Apache 2.0. No API keys or signup for the skill files. (The optional Market Data plugin is the one exception: it runs a script that calls federal websites and can use free public-data keys.) Clone, star, come back.
 
 Here's where I want to land.
 
 I want this to be the most helpful AI resource in commercial real estate. Period. Not a product I sell. A growing set of building blocks you pick from. Scaffolding for the work you're already trying to think through.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-90-green.svg)](#skill-index)
-[![Knowledge Bases](https://img.shields.io/badge/Knowledge_Bases-35-blue.svg)](#knowledge-bases)
-[![Research Notes](https://img.shields.io/badge/Research_Notes-93-orange.svg)](#new-in-v160)
-[![Claude Skill Packs](https://img.shields.io/badge/Claude_Skill_Packs-14-purple.svg)](#claude-plugin-recommended)
-[![No API Keys](https://img.shields.io/badge/API_Keys-None_Required-brightgreen.svg)](#quick-start)
+[![Skills](https://img.shields.io/badge/Skills-115-green.svg)](#skill-index)
+[![Knowledge Bases](https://img.shields.io/badge/Knowledge_Bases-45-blue.svg)](#knowledge-bases)
+[![Research Notes](https://img.shields.io/badge/Research_Notes-130-orange.svg)](#new-in-v160)
+[![Claude Skill Packs](https://img.shields.io/badge/Claude_Skill_Packs-19-purple.svg)](#claude-plugin-recommended)
+[![No API Keys](https://img.shields.io/badge/API_Keys-None_for_Skill_Files-brightgreen.svg)](#quick-start)
 
 ---
 
 | | | | |
 |---|---|---|---|
-| **90** AI Skills | **35** Knowledge Bases | **14** Claude Skill Packs | **0** Dependencies |
+| **115** AI Skills | **45** Knowledge Bases | **19** Claude Skill Packs | **0** Dependencies |
 | **8** Retail v1 | **8** Lender / Credit v1 | **8** Development and Construction v1 | **8** Capital Markets v1 |
 | **8** Office v1 | **9** Asset Management v1 | **8** Brokerage v1 | **8** Industrial v1 |
+| **5** Investor Reporting v1 | **5** Leasing v1 | **5** Deal Sourcing v1 | **5** Hospitality v1 |
+| **5** Market Data v1 (optional, runs code) | | | |
 
 ---
 
-> **No API keys. No installation. No dependencies.** Each `.md` file works on its own.
+> **No API keys, no installation, no dependencies for the skill files.** Each `.md` file works on its own. The optional Market Data plugin is the one exception: it runs a Python script that calls federal websites and can use free public-data keys.
 
 > **Disclaimer:** These skill files are educational and informational resources, not production software for making investment decisions. The financial calculations, legal checklists, underwriting models, and analysis outputs are for reference and learning purposes only. Nothing in this repository constitutes financial, legal, investment, or tax advice. The authors and contributors are not liable for any decisions made based on information produced using these skills. Always consult qualified professionals — licensed attorneys, CPAs, commercial real estate brokers, and financial advisors — before making real estate investment decisions. These materials are provided "as is" without warranty of any kind. See [LICENSE](LICENSE) for full terms.
+
+---
+
+## New in v1.9.0
+
+- **Five new packs, 25 new skills.** Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1 and an optional Market Data v1, each with 2 knowledge bases and 7 companion research notes, bringing the repo to 115 skills, 45 knowledge bases, 130 research notes and 19 packs
+- **Thirteen Claude plugins.** Five new plugins (`aicn-cre-investor-reporting`, `aicn-cre-leasing`, `aicn-cre-deal-sourcing`, `aicn-cre-hospitality`, `aicn-cre-market-data`) at 1.0.0. Existing plugins whose files changed get a patch version bump
+- **Underwriting math corrected.** Worked examples in `knowledge/underwriting-calc.md` use exact figures, exit value uses forward NOI everywhere, and a tested standard-library calculator (`scripts/cre_calc.py`) backs them
+- **Multifamily benchmarks and lender criteria sourced.** `knowledge/multifamily-benchmarks.md` and `knowledge/lender-criteria.md` now carry source keys, as-of dates and "unsourced rule of thumb" labels. Six other knowledge files still have no in-file source
+- **Three more offline calculators.** `scripts/jv_waterfall.py` (JV waterfall, with `tests/`), `tools/leasing/lease_economics.py` (net effective rent) and `templates/sample-inputs/deal-sourcing/reference-check.py` (sample deal screen). All standard library, none makes a network request
+- **One plugin that makes network requests.** `aicn-cre-market-data` runs a Python script against a fixed list of federal websites. It has its own privacy statement and is listed in `.claude-plugin/marketplace.json` for GitHub installs only; it is not meant for Anthropic's plugin directory
+- **Scope.** The new packs work on properties, leases, entities and deals. None scores, ranks or decides about a named individual, and Investor Reporting covers reporting to existing investors, not raising capital
 
 ---
 
@@ -77,7 +101,7 @@ The 14 department skill packs now install as eight Claude plugins, grouped by th
 
 - **Eight plugins under `plugins/`**, each holding one to three packs with their knowledge bases: Acquisitions, Financing / Legal / Closing, Asset Management, Development, Lender / Credit, Retail, Office and Industrial, and Capital Markets and Investment Sales
 - **One-line installs in Claude Code**, for example `/plugin install aicn-cre-acquisitions --marketplace ahacker-1/cre-agent-skills`
-- **Packaged for Anthropic's plugin directory**, so each plugin can be listed and added from inside Claude. The directory caps a plugin at 500 KiB of text, which is why the library ships as eight plugins rather than one
+- **Packaged for Anthropic's plugin directory**, so each plugin can be listed and added from inside Claude. The directory caps a plugin at 500 KiB of text, which is why the library ships as eight plugins rather than one (the Market Data plugin added later is GitHub-only and is not meant for the directory)
 - The packs moved from `claude-code-plugins/` to `plugins/<plugin>/skills/`. Copying a single pack into `~/.claude/skills` still works from its new path
 
 ## New in v1.6.0
@@ -169,6 +193,7 @@ The original multifamily core remains intact. Industrial v1 is the first additiv
 
 ## Table of Contents
 
+- [New in v1.9.0](#new-in-v190)
 - [New in v1.8.0](#new-in-v180)
 - [New in v1.6.0](#new-in-v160)
 - [New in v1.5.0](#new-in-v150)
@@ -208,9 +233,9 @@ Then ask for what you need, or call a pack directly:
 /aicn-cre-acquisitions:cre-due-diligence Analyze the rent roll for 200 Park Avenue, Austin TX
 ```
 
-All eight plugins and their install lines are listed under [Claude Plugin](#claude-plugin-recommended).
+All thirteen plugins and their install lines are listed under [Claude Plugin](#claude-plugin-recommended).
 
-See [Claude Plugin](#claude-plugin-recommended) below for the original department plugins plus the additive Industrial v1, Brokerage v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1 packs.
+See [Claude Plugin](#claude-plugin-recommended) below for the original department plugins plus the additive Industrial v1, Brokerage v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, Development and Construction v1, Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1, and the optional Market Data v1 packs.
 
 #### Windows / PowerShell
 
@@ -308,7 +333,7 @@ The repo is structured so an AI agent can read this README, understand the full 
 
 ## Claude Plugin (Recommended)
 
-All 14 department skill packs ship as eight Claude plugins under `plugins/`, grouped by the work they cover: the original six departments plus eight additive packs: Industrial v1, Brokerage Investment Sales v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, and Development and Construction v1. Each pack includes a `SKILL.md` entry point that routes to the right specialist skill based on your request, plus all referenced knowledge base files bundled inside.
+All 19 skill packs ship as thirteen Claude plugins under `plugins/`, grouped by the work they cover: the original six departments plus thirteen additive packs: Industrial v1, Brokerage Investment Sales v1, Asset Management v1, Office v1, Capital Markets v1, Retail v1, Lender / Credit v1, Development and Construction v1, Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1, and Market Data v1. Market Data v1 is optional and runs code; see its row below. Each pack includes a `SKILL.md` entry point that routes to the right specialist skill based on your request, plus all referenced knowledge base files bundled inside.
 
 ### Available Packs
 
@@ -328,6 +353,11 @@ All 14 department skill packs ship as eight Claude plugins under `plugins/`, gro
 | **Retail v1** | `/cre-retail` | 8 skills (market / trade area, rent roll and tenant mix, lease abstract, co-tenancy and anchor risk, CAM reconciliation, underwriting, financing fit, IC memo) | Retail Benchmarks, Retail Lease Structures, Retail Tenant Sales and Occupancy Cost, Retail Lender Criteria |
 | **Lender / Credit v1** | `/cre-lender-credit` | 7 skills (loan screening and sizing, appraisal review, credit memo, covenant and watchlist monitoring, annual review and risk rating, problem loan and modification, portfolio concentration and stress test) | Lender Credit Policy Benchmarks, Regulatory Risk Rating and Classification, Credit Memo and Appraisal Review Standards, CRE Concentration and Stress Testing |
 | **Development and Construction v1** | `/cre-development` | 8 skills (site and entitlement screen, budget and yield on cost, construction loan sizing, draw and cost-to-complete, GC contract and change order, schedule and delivery risk, lease-up pro forma, IC memo) | Development Benchmarks, Construction Lending Criteria, Construction Contracts and Draw Controls, Entitlement and Site Risk |
+| **Investor Reporting v1** | `/cre-investor-reporting` | 5 skills (JV waterfall and promote modeler, JV agreement economics reviewer, LP quarterly update writer, capital call and distribution notice builder, investor question and DDQ response builder) | JV Waterfall Mechanics and Promote Structures, Investor Reporting Standards and Securities Guardrails |
+| **Leasing v1** | `/cre-leasing` | 5 skills (lease LOI builder, proposal and counterproposal comparator, net effective rent and lease economics, tenant rep space requirements and occupancy cost, pipeline and renewal negotiation brief) | Leasing Net Effective Rent Methods, Lease LOI and Negotiation Terms |
+| **Deal Sourcing v1** | `/cre-deal-sourcing` | 5 skills (buy box builder, broker email and listing triage, quick deal screen, property and owner entity research, sourcing pipeline and follow-up tracker) | Deal Sourcing Screening and Listing Data Rules, Sourcing Outreach and Public Records Rules |
+| **Hospitality v1** | `/cre-hospitality` | 5 skills (market / STR report, operating statement, underwriting model, franchise and management agreements with PIP, financing fit) | Hotel Operating Metrics and USALI, Hotel Lender Criteria |
+| **Market Data v1** (optional, GitHub only, runs a script) | `/cre-market-data` | 5 skills (market data snapshot, flood and hazard screen, rates and debt cost snapshot, public entity filing pull, area rent and income benchmark) | Public Data Source Register, Public Data Interpretation Guide |
 
 ### How to Install
 
@@ -345,6 +375,11 @@ Install the plugins you need in Claude Code:
 | **CRE Retail** | Retail v1 | `/plugin install aicn-cre-retail --marketplace ahacker-1/cre-agent-skills` |
 | **CRE Office and Industrial** | Office v1, Industrial v1 | `/plugin install aicn-cre-office-industrial --marketplace ahacker-1/cre-agent-skills` |
 | **CRE Capital Markets and Investment Sales** | Capital Markets v1, Brokerage v1 | `/plugin install aicn-cre-capital-markets --marketplace ahacker-1/cre-agent-skills` |
+| **CRE Investor Reporting** | Investor Reporting v1 | `/plugin install aicn-cre-investor-reporting --marketplace ahacker-1/cre-agent-skills` |
+| **CRE Leasing** (includes one offline Python calculator) | Leasing v1 | `/plugin install aicn-cre-leasing --marketplace ahacker-1/cre-agent-skills` |
+| **CRE Deal Sourcing** | Deal Sourcing v1 | `/plugin install aicn-cre-deal-sourcing --marketplace ahacker-1/cre-agent-skills` |
+| **CRE Hospitality** | Hospitality v1 | `/plugin install aicn-cre-hospitality --marketplace ahacker-1/cre-agent-skills` |
+| **CRE Market Data** (GitHub only; runs a Python script that calls federal websites; optional free keys) | Market Data v1 | `/plugin install aicn-cre-market-data --marketplace ahacker-1/cre-agent-skills` |
 
 Or add the marketplace once, then install from it by name:
 
@@ -539,6 +574,25 @@ Once installed, invoke any pack with its slash command (add the plugin prefix, s
 /cre-development Screen this site for zoning fit and entitlement risk
 /cre-development Test the budget with untrended and trended yield on cost
 /cre-development Review this month's draw package and cost to complete
+
+# Investor Reporting v1
+/cre-investor-reporting Compute the LP and GP distributions for this JV under an 8% pref and a 20% promote over a 12% IRR
+/cre-investor-reporting Draft the Q3 investor letter from these statements, with every number traced to an input
+
+# Leasing v1
+/cre-leasing Compare these two office proposals on net effective rent and show where the ranking flips with the discount rate
+/cre-leasing Draft a lease LOI from these decided terms
+
+# Deal Sourcing v1
+/cre-deal-sourcing Triage this week's broker emails against my buy box
+/cre-deal-sourcing Screen this deal against the buy box and tell me which lane it belongs in
+
+# Hospitality v1
+/cre-hospitality Rebuild this hotel P&L in USALI order and walk it to EBITDA less replacement reserve
+
+# Market Data v1
+/cre-market-data Pull the labor, permit and rent data for 600 Biscayne Blvd, Miami, FL 33132
+/cre-market-data Show today's 10-year Treasury and SOFR and the DSCR at a 175 bps spread
 ```
 
 Claude reads the `SKILL.md` entry point, identifies which specialist skill to load based on your request, loads the full skill instructions plus relevant knowledge bases, and runs the analysis.
@@ -645,7 +699,7 @@ response = client.messages.create(
 | Skill | What It Does |
 |-------|-------------|
 | [Financial Model Builder](skills/underwriting/financial-model-builder.md) | Builds a complete 5-year pro forma — GPI, vacancy, EGI, OpEx, NOI, debt service, cash flow, reversion, and return metrics (IRR, equity multiple, CoC) |
-| [Scenario Analyst](skills/underwriting/scenario-analyst.md) | Runs 27 sensitivity scenarios across rent growth, vacancy, and exit cap rate — stress-tests the deal under adverse conditions |
+| [Scenario Analyst](skills/underwriting/scenario-analyst.md) | Runs 27 sensitivity scenarios across rent growth, expense growth, and exit cap rate (vacancy is not varied) — stress-tests the deal under adverse conditions |
 | [IC Memo Writer](skills/underwriting/ic-memo-writer.md) | Synthesizes all analysis into a structured investment committee memorandum with executive summary, financials, risk factors, and go/no-go recommendation |
 
 ### Financing (3 skills)
@@ -788,11 +842,61 @@ response = client.messages.create(
 | [Lease-Up and Stabilization Pro Forma](skills/development/lease-up-and-stabilization-pro-forma.md) | Models absorption, pre-leasing, concession burn-off, operating shortfall and carry, breakeven and stabilization dates, and whether the takeout repays the construction loan |
 | [Development IC Memo Writer](skills/development/development-ic-memo-writer.md) | Synthesizes site and entitlement, budget and yield on cost, capital stack, contract, schedule, and lease-up work into a development IC memo with a go / no-go recommendation |
 
+### Investor Reporting v1 (5 skills)
+
+| Skill | What It Does |
+|-------|-------------|
+| [JV Waterfall and Promote Modeler](skills/investor-reporting/jv-waterfall-and-promote-modeler.md) | Computes or checks distributions under a preferred return, IRR or multiple hurdles, tiered promote, catch-up, co-invest and clawback; a standard-library calculator (`scripts/jv_waterfall.py`) with tests backs it |
+| [JV Agreement Economics Reviewer](skills/investor-reporting/jv-agreement-economics-reviewer.md) | Extracts and checks the economic terms of a JV or LP agreement |
+| [LP Quarterly Update Writer](skills/investor-reporting/lp-quarterly-update-writer.md) | Writes an investor letter in which every number traces to a supplied input |
+| [Capital Call and Distribution Notice Builder](skills/investor-reporting/capital-call-and-distribution-notice-builder.md) | Drafts a capital call or distribution notice with payment-safety language and no bank details |
+| [Investor Question and DDQ Response Builder](skills/investor-reporting/investor-question-and-ddq-response-builder.md) | Turns investor questions into source-cited draft answers with approval routing |
+
+### Leasing v1 (5 skills)
+
+| Skill | What It Does |
+|-------|-------------|
+| [Lease LOI Builder](skills/leasing/lease-loi-builder.md) | Drafts a lease LOI or term sheet with nature-of-document statements, a binding section, open terms and a counsel note |
+| [Lease Proposal and Counterproposal Comparator](skills/leasing/lease-proposal-and-counterproposal-comparator.md) | Normalizes and ranks two or more proposals and shows where the ranking flips with the discount rate |
+| [Net Effective Rent and Lease Economics Analyst](skills/leasing/net-effective-rent-and-lease-economics-analyst.md) | Landlord and tenant net effective rent and occupancy cost, straight-line and discounted, with free rent, TI, commissions, escalations and load factor; backed by `tools/leasing/lease_economics.py` |
+| [Tenant Rep Space Requirements and Occupancy Cost Analyst](skills/leasing/tenant-rep-space-requirements-and-occupancy-cost-analyst.md) | Builds a space requirement range and search brief, all-in cost per usable SF, and a stay-versus-move comparison |
+| [Leasing Pipeline and Renewal Negotiation Brief Builder](skills/leasing/leasing-pipeline-and-renewal-negotiation-brief-builder.md) | Produces a leasing pipeline, expiry calendar and one-page negotiation brief with dated next steps |
+
+### Deal Sourcing v1 (5 skills)
+
+| Skill | What It Does |
+|-------|-------------|
+| [Buy Box Builder](skills/deal-sourcing/buy-box-builder.md) | Drafts a written buy box with hard filters, weighted criteria with visible editable weights, thresholds and a back-test on past decisions |
+| [Broker Email and Listing Triage](skills/deal-sourcing/broker-email-and-listing-triage.md) | Classifies broker emails, groups duplicates and revisions, reconciles stated cap rates to price and NOI, labels derived figures, and reports embedded instructions and payment-request fraud flags |
+| [Quick Deal Screen](skills/deal-sourcing/quick-deal-screen.md) | Five-minute pass of one deal against a buy box: hard filters, weighted score on known criteria, coverage and a recommended lane |
+| [Property and Owner Entity Research](skills/deal-sourcing/property-and-owner-entity-research.md) | Entity-level fact sheet from assessor, recorder, Secretary of State and SEC records, with stop conditions and outreach compliance notes |
+| [Sourcing Pipeline and Follow-Up Tracker](skills/deal-sourcing/sourcing-pipeline-and-follow-up-tracker.md) | Tracks stage, whose move it is, next action with owner and absolute date, call-for-offers deadlines and pass reasons by criterion |
+
+### Hospitality v1 (5 skills)
+
+| Skill | What It Does |
+|-------|-------------|
+| [Hotel Market and STR Report Reader](skills/hospitality/hotel-market-and-str-report-reader.md) | Reads a hotel benchmark report, tests the comp set and index math, finds seasonality and sets the underwriting base period |
+| [Hotel Operating Statement Analyst](skills/hospitality/hotel-operating-statement-analyst.md) | Rebuilds a hotel P&L in USALI order and bridges it to GOP, EBITDA and EBITDA less replacement reserve |
+| [Hotel Underwriting Model Builder](skills/hospitality/hotel-underwriting-model-builder.md) | Values a hotel on forward NOI after reserve, sizes debt on lender cash flow and computes returns, with a verified synthetic example |
+| [Hotel Franchise and Management Agreement Reviewer](skills/hospitality/hotel-franchise-and-management-agreement-reviewer.md) | Abstracts hotel agreements, prices fee drag and PIPs, maps sale and foreclosure outcomes and ranks issues (not legal advice) |
+| [Hotel Financing Fit](skills/hospitality/hotel-financing-fit.md) | Identifies hotel lender lanes, sizes on lender net cash flow and lists required reserves and structure |
+
+### Market Data v1 (5 skills, optional: runs a script and makes network requests)
+
+| Skill | What It Does |
+|-------|-------------|
+| [Market Data Snapshot](skills/market-data/market-data-snapshot.md) | Pulls sourced county and tract figures for an address: labor force, CPI, residential permits, HUD rents, ACS demographics |
+| [Flood and Hazard Screen](skills/market-data/flood-and-hazard-screen.md) | Reads FEMA's flood zone, panel, effective date and base flood elevation at a property point |
+| [Rates and Debt Cost Snapshot](skills/market-data/rates-and-debt-cost-snapshot.md) | Reports dated Treasury and SOFR rates and tests debt cost and coverage with stated conventions |
+| [Public Entity Filing Pull](skills/market-data/public-entity-filing-pull.md) | Pulls SEC filings and reported annual figures for a public company or REIT, entity level only |
+| [Area Rent and Income Benchmark](skills/market-data/area-rent-and-income-benchmark.md) | Sets a rent beside HUD and Census area benchmarks, never any person's or household's eligibility |
+
 ---
 
 ## Knowledge Bases
 
-Thirty-five reference files containing formulas, benchmarks, criteria, and checklists. Five belong to the original multifamily-first release, three extend the repo for Industrial v1, four extend it for Brokerage Investment Sales v1, three extend it for Asset Management v1, four extend it for Office v1, four extend it for Capital Markets v1, four extend it for Retail v1, four extend it for Lender / Credit v1, and four extend it again for Development and Construction v1.
+Forty-five reference files containing formulas, benchmarks, criteria, and checklists. Five belong to the original multifamily-first release, three extend the repo for Industrial v1, four extend it for Brokerage Investment Sales v1, three extend it for Asset Management v1, four extend it for Office v1, four extend it for Capital Markets v1, four extend it for Retail v1, four extend it for Lender / Credit v1, four extend it for Development and Construction v1, and two each extend it for Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1 and Market Data v1. Figures with no published source are labelled "unsourced rule of thumb" in the file.
 
 | Knowledge Base | What It Contains | Used By |
 |---------------|-----------------|---------|
@@ -831,12 +935,22 @@ Thirty-five reference files containing formulas, benchmarks, criteria, and check
 | [Construction Lending Criteria](knowledge/construction-lending-criteria.md) | Construction sizing tests, equity and HVCRE treatment, interest reserve and carry, guaranty posture, in-balance and draw controls, and extension / mini-perm / takeout paths | Construction Loan Sizing and Structure, Draw and Cost-to-Complete Reviewer, Development IC Memo |
 | [Construction Contracts and Draw Controls](knowledge/construction-contracts-and-draw-controls.md) | Contract families and risk allocation, money mechanics, change orders versus construction change directives, completion and retainage, draw packages, lien waivers, bonds, and insurance | GC Contract and Change Order Reviewer, Draw and Cost-to-Complete Reviewer |
 | [Entitlement and Site Risk](knowledge/entitlement-and-site-risk.md) | Approval pathways and what each costs, exactions and impact fees, environmental site review, utilities and geotechnical obligations, and historic, design, and state environmental review | Site and Entitlement Screen, Schedule and Delivery Risk Tracker |
+| [JV Waterfall Mechanics and Promote Structures](knowledge/jv-waterfall-mechanics-and-promote-structures.md) | Order of cash, preferred return, IRR and multiple hurdles, tiered promote, catch-up, GP co-invest, whole-deal versus deal-by-deal, clawback and fees outside the waterfall, with worked examples verified by tests | JV Waterfall and Promote Modeler, JV Agreement Economics Reviewer |
+| [Investor Reporting Standards and Securities Guardrails](knowledge/investor-reporting-standards-and-securities-guardrails.md) | ILPA and NCREIF PREA reporting context, securities-law guardrails for reporting versus soliciting, payment-fraud rules for notices | LP Quarterly Update Writer, Capital Call and Distribution Notice Builder, Investor Question and DDQ Response Builder |
+| [Leasing Net Effective Rent Methods](knowledge/leasing-net-effective-rent-methods.md) | Net effective rent definitions and conventions, free rent, TI and commission treatment, expense-structure normalization, load factor and occupancy cost | Net Effective Rent and Lease Economics Analyst, Lease Proposal and Counterproposal Comparator, Tenant Rep Space Requirements |
+| [Lease LOI and Negotiation Terms](knowledge/lease-loi-and-negotiation-terms.md) | LOI structure, binding and non-binding provisions, common open terms and negotiation levers, with a counsel-review note | Lease LOI Builder, Leasing Pipeline and Renewal Negotiation Brief Builder |
+| [Deal Sourcing Screening and Listing Data Rules](knowledge/deal-sourcing-screening-and-listing-data-rules.md) | Buy box design, weighted scoring with coverage, cap-rate reconciliation, listing-data licensing limits and injected-instruction handling | Buy Box Builder, Broker Email and Listing Triage, Quick Deal Screen |
+| [Sourcing Outreach and Public Records Rules](knowledge/sourcing-outreach-and-public-records-rules.md) | Public-records sources, entity-level owner research limits, outreach rules (CAN-SPAM, telemarketing) and fraud red flags | Property and Owner Entity Research, Sourcing Pipeline and Follow-Up Tracker |
+| [Hotel Operating Metrics and USALI](knowledge/hotel-operating-metrics-and-usali.md) | STR metrics, USALI statement ladder, NOI definitions for value and for debt, reserves and franchise and management fee placement | Hotel Market and STR Report Reader, Hotel Operating Statement Analyst, Hotel Underwriting Model Builder |
+| [Hotel Lender Criteria](knowledge/hotel-lender-criteria.md) | Hotel lender lanes, sizing tests on lender cash flow, reserves, PIP and franchise requirements | Hotel Financing Fit, Hotel Underwriting Model Builder |
+| [Public Data Source Register](knowledge/public-data-source-register.md) | Federal data sources the Market Data tool calls, with hosts, keys, limits, notices and known gaps | Market Data Snapshot, Flood and Hazard Screen, Rates and Debt Cost Snapshot |
+| [Public Data Interpretation Guide](knowledge/public-data-interpretation-guide.md) | How to read county, tract and point-level public data, what each source cannot say, and the arithmetic conventions the skills use | All Market Data skills |
 
 **How to use knowledge bases:** Load the knowledge base alongside the skill you're using. For example, when using the Financial Model Builder skill, also load Underwriting Calculations for formula definitions and Multifamily Benchmarks for expense assumptions. The Claude Code plugins bundle relevant knowledge bases automatically.
 
 ### Companion Research Notes
 
-Industrial v1 includes 11 research notes under `research/industrial/` plus [research/industrial/INDEX.md](research/industrial/INDEX.md). Brokerage Investment Sales v1 adds 12 more research notes under `research/brokerage/` plus [research/brokerage/INDEX.md](research/brokerage/INDEX.md). Asset Management v1 adds 10 more research files under `research/asset-management/` - 1 shared taxonomy seed, 9 skill-backing notes with 168+ cited sources, and [research/asset-management/INDEX.md](research/asset-management/INDEX.md). Office v1 adds 12 more research notes under `research/office/` plus [research/office/INDEX.md](research/office/INDEX.md). Capital Markets v1 adds 12 more research notes under `research/capital-markets/` plus [research/capital-markets/INDEX.md](research/capital-markets/INDEX.md). Retail v1 adds 12 more research notes under `research/retail/` plus [research/retail/INDEX.md](research/retail/INDEX.md). Lender / Credit v1 adds 12 more research notes under `research/lender-credit/` plus [research/lender-credit/INDEX.md](research/lender-credit/INDEX.md). Development and Construction v1 adds 12 more research notes under `research/development/` plus [research/development/INDEX.md](research/development/INDEX.md), bringing the repo to 93 companion research notes.
+Industrial v1 includes 11 research notes under `research/industrial/` plus [research/industrial/INDEX.md](research/industrial/INDEX.md). Brokerage Investment Sales v1 adds 12 more research notes under `research/brokerage/` plus [research/brokerage/INDEX.md](research/brokerage/INDEX.md). Asset Management v1 adds 10 more research files under `research/asset-management/` - 1 shared taxonomy seed, 9 skill-backing notes with 168+ cited sources, and [research/asset-management/INDEX.md](research/asset-management/INDEX.md). Office v1 adds 12 more research notes under `research/office/` plus [research/office/INDEX.md](research/office/INDEX.md). Capital Markets v1 adds 12 more research notes under `research/capital-markets/` plus [research/capital-markets/INDEX.md](research/capital-markets/INDEX.md). Retail v1 adds 12 more research notes under `research/retail/` plus [research/retail/INDEX.md](research/retail/INDEX.md). Lender / Credit v1 adds 12 more research notes under `research/lender-credit/` plus [research/lender-credit/INDEX.md](research/lender-credit/INDEX.md). Development and Construction v1 adds 12 more research notes under `research/development/` plus [research/development/INDEX.md](research/development/INDEX.md), Multifamily benchmark and lender criteria sourcing adds 2 notes under `research/multifamily/` plus [research/multifamily/INDEX.md](research/multifamily/INDEX.md). Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1 and Market Data v1 add 7 notes each under `research/investor-reporting/`, `research/leasing/`, `research/deal-sourcing/`, `research/hospitality/` and `research/market-data/`, each with an INDEX.md. The repo now holds 130 companion research notes. Where a note could not reach 10 sources with 3 or more primary ones, the note says so.
 
 ---
 
@@ -869,7 +983,7 @@ cre-agent-skills/
 |-- LICENSE                                # Apache 2.0
 |-- NOTICE                                 # Attribution notice
 |
-|-- skills/                                # 90 standalone skill files
+|-- skills/                                # 115 standalone skill files
 |   |-- due-diligence/                     # 7 property analysis skills
 |   |-- underwriting/                      # 3 financial modeling skills
 |   |-- financing/                         # 3 debt sourcing skills
@@ -883,9 +997,14 @@ cre-agent-skills/
 |   |-- capital-markets/                   # 8 capital markets v1 skills
 |   |-- retail/                            # 8 retail v1 skills
 |   |-- lender-credit/                     # 8 lender / credit v1 skills
-|   `-- development/                       # 8 development and construction v1 skills
+|   |-- development/                       # 8 development and construction v1 skills
+|   |-- investor-reporting/                # 5 investor reporting v1 skills
+|   |-- leasing/                           # 5 leasing v1 skills
+|   |-- deal-sourcing/                     # 5 deal sourcing v1 skills
+|   |-- hospitality/                       # 5 hospitality v1 skills
+|   `-- market-data/                       # 5 market data v1 skills (optional)
 |
-|-- knowledge/                             # 35 domain knowledge reference files
+|-- knowledge/                             # 45 domain knowledge reference files
 |   |-- underwriting-calc.md
 |   |-- risk-scoring.md
 |   |-- multifamily-benchmarks.md
@@ -920,9 +1039,19 @@ cre-agent-skills/
 |   |-- development-benchmarks.md
 |   |-- construction-lending-criteria.md
 |   |-- construction-contracts-and-draw-controls.md
-|   `-- entitlement-and-site-risk.md
+|   |-- entitlement-and-site-risk.md
+|   |-- jv-waterfall-mechanics-and-promote-structures.md
+|   |-- investor-reporting-standards-and-securities-guardrails.md
+|   |-- leasing-net-effective-rent-methods.md
+|   |-- lease-loi-and-negotiation-terms.md
+|   |-- deal-sourcing-screening-and-listing-data-rules.md
+|   |-- sourcing-outreach-and-public-records-rules.md
+|   |-- hotel-operating-metrics-and-usali.md
+|   |-- hotel-lender-criteria.md
+|   |-- public-data-source-register.md
+|   `-- public-data-interpretation-guide.md
 |
-|-- research/                              # 93 companion research notes
+|-- research/                              # 130 companion research notes
 |   |-- industrial/
 |   |-- brokerage/
 |   |-- asset-management/
@@ -930,11 +1059,17 @@ cre-agent-skills/
 |   |-- capital-markets/
 |   |-- retail/
 |   |-- lender-credit/
-|   `-- development/
+|   |-- development/
+|   |-- multifamily/
+|   |-- investor-reporting/
+|   |-- leasing/
+|   |-- deal-sourcing/
+|   |-- hospitality/
+|   `-- market-data/
 |
 |-- .claude-plugin/marketplace.json        # lets Claude Code install the plugins from this repo
 |
-|-- plugins/                               # 8 Claude plugins holding the 14 skill packs
+|-- plugins/                               # 13 Claude plugins holding the 19 skill packs
 |   |-- aicn-cre-acquisitions/             # cre-due-diligence, cre-underwriting, cre-document-ingestion
 |   |   |-- .claude-plugin/plugin.json     # plugin manifest (each plugin has one)
 |   |   |-- README.md                      # directory listing text
@@ -945,11 +1080,24 @@ cre-agent-skills/
 |   |-- aicn-cre-lender-credit/            # cre-lender-credit
 |   |-- aicn-cre-retail/                   # cre-retail
 |   |-- aicn-cre-office-industrial/        # cre-office, cre-industrial
-|   `-- aicn-cre-capital-markets/          # cre-capital-markets, cre-brokerage
+|   |-- aicn-cre-capital-markets/          # cre-capital-markets, cre-brokerage
+|   |-- aicn-cre-investor-reporting/       # cre-investor-reporting
+|   |-- aicn-cre-leasing/                  # cre-leasing (ships one offline calculator)
+|   |-- aicn-cre-deal-sourcing/            # cre-deal-sourcing
+|   |-- aicn-cre-hospitality/              # cre-hospitality
+|   `-- aicn-cre-market-data/              # cre-market-data (GitHub only; runs a script, calls federal websites)
 |
 |-- scripts/
 |   |-- validate-repo.ps1                  # strict repo consistency checks (Windows)
-|   `-- validate_repo.py                   # same checks, cross-platform (macOS / Linux)
+|   |-- validate_repo.py                   # same checks, cross-platform (macOS / Linux)
+|   |-- add_attribution.py                 # stamps or checks skill file attribution
+|   |-- cre_calc.py                        # underwriting calculator (standard library, offline)
+|   |-- test_cre_calc.py                   # calculator tests
+|   `-- jv_waterfall.py                    # JV waterfall calculator (standard library, offline)
+|
+|-- tests/                                 # tests for scripts/jv_waterfall.py
+|-- tools/
+|   `-- leasing/                           # net effective rent calculator, tests, examples (offline)
 |
 |-- .github/
 |   `-- workflows/validate.yml             # CI validation workflow
@@ -1215,7 +1363,7 @@ Here are the files: [upload rent roll, T-12, offering memo]
 
 ### Do I need API keys to use these skills?
 
-No. These are plain Markdown files. You load them into whatever AI tool you already use. There are no API calls, no external services, no dependencies.
+No. The skill files are plain Markdown that you load into whatever AI tool you already use, with no API calls, no external services and no dependencies. A few optional extras run Python from the standard library offline (the underwriting, JV waterfall and leasing calculators). The one exception is the optional Market Data plugin: it runs a Python script that makes network requests to U.S. government websites, uses a few optional free keys that you set yourself, and is installed from this repository's GitHub marketplace only. Its privacy statement is in [PRIVACY.md](PRIVACY.md).
 
 ### Can I use just one skill without installing everything?
 
@@ -1225,7 +1373,7 @@ Yes. Every skill file in the `skills/` directory is completely self-contained. O
 
 The `skills/` directory contains individual `.md` files — one per analysis task. Use these when you want a single skill in any AI platform.
 
-The `plugins/` folder packages those same skills into 14 department-level packs, grouped into eight Claude plugins. Each pack has a `SKILL.md` entry point that adds slash command support, automatic routing, and bundled knowledge bases. Use these if you're working in Claude Code and want the full department toolkit.
+The `plugins/` folder packages those same skills into 19 packs, grouped into thirteen Claude plugins. Each pack has a `SKILL.md` entry point that adds slash command support, automatic routing, and bundled knowledge bases. Use these if you're working in Claude Code and want the full department toolkit.
 
 ### How do the packs know which skill to use?
 

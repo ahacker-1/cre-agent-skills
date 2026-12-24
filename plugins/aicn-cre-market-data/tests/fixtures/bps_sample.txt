@@ -1,0 +1,6 @@
+Survey,FIPS,FIPS,Region,Division,County,,1-unit,,,2-units,,,3-4 units,,,5+ units,,,1-unit rep,,,2-units rep,,,3-4 units rep,,, 5+units rep
+Date,State,County,Code,Code,Name,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value,Bldgs,Units,Value
+ 
+2025,01,001,3,6,Autauga County                ,200,200,82131895,0,0,0,0,0,0,0,0,0,200,200,82131895,0,0,0,0,0,0,0,0,0
+2025,12,086,3,5,Miami-Dade County             ,2666,2666,1267137873,159,318,80633023,70,259,20991666,160,13292,3361255258,2430,2430,1169847751,159,318,80633023,70,259,20991666,160,13292,3361255258
+2025,36,061,1,2,New York County               ,1,1,340075,1,2,362870,0,0,0,31,2981,526662913,1,1,340075,1,2,362870,0,0,0,31,2981,526662913

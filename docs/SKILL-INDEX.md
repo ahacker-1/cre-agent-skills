@@ -166,6 +166,66 @@ Find the right skill for your task. Each entry shows what the skill does, what i
 
 ---
 
+## Investor Reporting v1
+
+| Skill | Use When You Need To... | Key Inputs | Pair With |
+|-------|------------------------|------------|-----------|
+| [JV Waterfall and Promote Modeler](../skills/investor-reporting/jv-waterfall-and-promote-modeler.md) | Compute or check distributions under a pref, IRR or multiple hurdles, tiered promote, catch-up, co-invest and clawback | Agreement terms, dated contributions and distributions, fees | JV Agreement Economics Reviewer |
+| [JV Agreement Economics Reviewer](../skills/investor-reporting/jv-agreement-economics-reviewer.md) | Extract and check the economic terms of a JV or LP agreement | Agreement and amendments | JV Waterfall and Promote Modeler |
+| [LP Quarterly Update Writer](../skills/investor-reporting/lp-quarterly-update-writer.md) | Write an investor letter where every number traces to a supplied input | Statements, rent roll summary, loan status, prior letter | Quarterly Asset Review Writer |
+| [Capital Call and Distribution Notice Builder](../skills/investor-reporting/capital-call-and-distribution-notice-builder.md) | Draft a capital call or distribution notice with payment-safety language and no bank details | Agreement notice terms, amounts and components, dates | JV Waterfall and Promote Modeler |
+| [Investor Question and DDQ Response Builder](../skills/investor-reporting/investor-question-and-ddq-response-builder.md) | Turn investor questions into source-cited draft answers with approval routing | Questions, source documents, prior answers | LP Quarterly Update Writer |
+
+---
+
+## Leasing v1
+
+| Skill | Use When You Need To... | Key Inputs | Pair With |
+|-------|------------------------|------------|-----------|
+| [Lease LOI Builder](../skills/leasing/lease-loi-builder.md) | Draft a lease LOI or term sheet with nature-of-document statements, a binding section, open terms and a counsel note | Party, premises, decided terms, binding provisions wanted, governing state | Lease LOI and Negotiation Terms, Leasing Net Effective Rent Methods |
+| [Lease Proposal and Counterproposal Comparator](../skills/leasing/lease-proposal-and-counterproposal-comparator.md) | Normalize and rank two or more proposals, show where the ranking flips with the discount rate | Each proposal in writing, side, discount rate or range | Leasing Net Effective Rent Methods, Lease LOI and Negotiation Terms |
+| [Net Effective Rent and Lease Economics Analyst](../skills/leasing/net-effective-rent-and-lease-economics-analyst.md) | Landlord and tenant NER and occupancy cost, straight-line and discounted, with free rent, TI, commissions, escalations, expense structure and load factor | Proposal terms, rates, commission source | Leasing Net Effective Rent Methods, Office TI and LC Economics |
+| [Tenant Rep Space Requirements and Occupancy Cost Analyst](../skills/leasing/tenant-rep-space-requirements-and-occupancy-cost-analyst.md) | Space requirement range, search brief, all-in cost per usable SF, stay versus move | Headcount or throughput, current space, candidate proposals | Leasing Net Effective Rent Methods, Lease LOI and Negotiation Terms |
+| [Leasing Pipeline and Renewal Negotiation Brief Builder](../skills/leasing/leasing-pipeline-and-renewal-negotiation-brief-builder.md) | Leasing pipeline, expiry calendar, one-page negotiation brief with dated next steps | Lease terms, notice dates, other side's position, limits | Lease LOI and Negotiation Terms, Leasing Net Effective Rent Methods |
+
+---
+
+## Deal Sourcing v1
+
+| Skill | Use When You Need To... | Key Inputs | Pair With |
+|-------|------------------------|------------|-----------|
+| [Buy Box Builder](../skills/deal-sourcing/buy-box-builder.md) | Write acquisition criteria as hard filters and weighted criteria with editable weights | Past deals with decisions, target types, markets, size and price ranges | Deal Sourcing Screening and Listing Data Rules, Sourcing Outreach and Public Records Rules |
+| [Broker Email and Listing Triage](../skills/deal-sourcing/broker-email-and-listing-triage.md) | Triage a batch of broker emails: duplicates, revisions, cap-rate checks, missing data, holds | Pasted broker emails, buy box, today's date | Deal Sourcing Screening and Listing Data Rules, Sourcing Outreach and Public Records Rules |
+| [Quick Deal Screen](../skills/deal-sourcing/quick-deal-screen.md) | Five-minute screen of a deal against a buy box | Deal record, buy box | Deal Sourcing Screening and Listing Data Rules, Sourcing Outreach and Public Records Rules |
+| [Property and Owner Entity Research](../skills/deal-sourcing/property-and-owner-entity-research.md) | Entity-level property and owner facts from public records | Address or parcel, county and state | Sourcing Outreach and Public Records Rules, Deal Sourcing Screening and Listing Data Rules |
+| [Sourcing Pipeline and Follow-Up Tracker](../skills/deal-sourcing/sourcing-pipeline-and-follow-up-tracker.md) | Pipeline stages, owners, absolute dates, deadline calendar, pass reasons | Deal list with lanes, dated commitments | Deal Sourcing Screening and Listing Data Rules, Sourcing Outreach and Public Records Rules |
+
+---
+
+## Hospitality v1
+
+| Skill | Use When You Need To... | Key Inputs | Pair With |
+|-------|------------------------|------------|-----------|
+| [Hotel Market and STR Report Reader](../skills/hospitality/hotel-market-and-str-report-reader.md) | Read a hotel benchmark report, test the comp set and index math, find seasonality, and set the underwriting base period | STR / CoStar report you are licensed to use, comp set, hotel monthly rooms revenue and rooms sold, supply pipeline | Hotel Operating Metrics and USALI |
+| [Hotel Operating Statement Analyst](../skills/hospitality/hotel-operating-statement-analyst.md) | Rebuild a hotel P&L in USALI order and bridge it to GOP, EBITDA, and EBITDA less replacement reserve | Monthly or TTM departmental statements, agreement fee terms, tax and insurance documents | Hotel Operating Metrics and USALI |
+| [Hotel Underwriting Model Builder](../skills/hospitality/hotel-underwriting-model-builder.md) | Value a hotel on forward NOI after reserve, size debt on lender cash flow, and compute returns with an exit on forward NOI | Normalized TTM statement, market read, agreement terms, PIP, debt terms | Hotel Operating Metrics and USALI, Hotel Lender Criteria, Underwriting Calc |
+| [Hotel Franchise and Management Agreement Reviewer](../skills/hospitality/hotel-franchise-and-management-agreement-reviewer.md) | Abstract hotel agreements, price fee drag and PIPs, map sale and foreclosure outcomes, and rank issues (not legal advice) | Franchise agreement, management agreement, PIP, SNDA drafts, TTM revenue | Hotel Operating Metrics and USALI, Hotel Lender Criteria |
+| [Hotel Financing Fit](../skills/hospitality/hotel-financing-fit.md) | Identify hotel lender lanes, size on lender net cash flow, and list required reserves and structure | TTM statement, market read, agreement and PIP status, loan request | Hotel Lender Criteria |
+
+---
+
+## Market Data v1 (optional; runs a script and makes network requests)
+
+| Skill | Use When You Need To... | Key Inputs | Pair With |
+|-------|------------------------|------------|-----------|
+| [Market Data Snapshot](../skills/market-data/market-data-snapshot.md) | Pull sourced county and tract figures for an address: labor force, CPI, residential permits, HUD rents, ACS demographics | Address or lat/lon, optional Census key | Public Data Source Register, Public Data Interpretation Guide |
+| [Flood and Hazard Screen](../skills/market-data/flood-and-hazard-screen.md) | Read FEMA's flood zone, panel, effective date and base flood elevation at a property point | Address or lat/lon, optional elevation certificate | Public Data Source Register, Public Data Interpretation Guide |
+| [Rates and Debt Cost Snapshot](../skills/market-data/rates-and-debt-cost-snapshot.md) | Report dated Treasury and SOFR rates and test debt cost and coverage with stated conventions | Loan terms and spread supplied by the user, NOI | Underwriting Calculations, Capital Markets Benchmarks |
+| [Public Entity Filing Pull](../skills/market-data/public-entity-filing-pull.md) | Pull SEC filings and reported annual figures for a public company or REIT (entity level only) | CIK or ticker, a declared SEC User-Agent | Public Data Interpretation Guide |
+| [Area Rent and Income Benchmark](../skills/market-data/area-rent-and-income-benchmark.md) | Set a rent beside HUD and Census area benchmarks (never any person's or household's eligibility) | Address, unit mix and tested rents, optional Census key | Public Data Source Register |
+
+---
+
 ## Common Workflows
 
 ### "I just got a new deal package"

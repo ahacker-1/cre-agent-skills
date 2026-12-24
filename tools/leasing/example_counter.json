@@ -1,0 +1,28 @@
+[
+  {
+    "name": "A: higher rent, heavy concessions",
+    "rentable_sf": 10000,
+    "term_months": 120,
+    "structure": "nnn",
+    "opex_psf": 0,
+    "rent_psf": 46.0,
+    "annual_escalation_pct": 0.03,
+    "free_rent_months": 10,
+    "ti_psf": 85.0,
+    "commission_pct": 0.05,
+    "tenant_fitout_cost_psf": 95.0
+  },
+  {
+    "name": "B: lower rent, light concessions",
+    "rentable_sf": 10000,
+    "term_months": 120,
+    "structure": "nnn",
+    "opex_psf": 0,
+    "rent_psf": 39.0,
+    "annual_escalation_pct": 0.03,
+    "free_rent_months": 3,
+    "ti_psf": 40.0,
+    "commission_pct": 0.05,
+    "tenant_fitout_cost_psf": 95.0
+  }
+]

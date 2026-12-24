@@ -1,0 +1,299 @@
+{
+ "result": {
+  "input": {
+   "address": {
+    "address": "600 Biscayne Blvd, Miami, FL 33132"
+   },
+   "vintage": {
+    "isDefault": true,
+    "id": "4",
+    "vintageName": "Current_Current",
+    "vintageDescription": "Current Vintage - Current Benchmark"
+   },
+   "benchmark": {
+    "isDefault": true,
+    "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+    "id": "4",
+    "benchmarkName": "Public_AR_Current"
+   }
+  },
+  "addressMatches": [
+   {
+    "tigerLine": {
+     "side": "R",
+     "tigerLineId": "641722535"
+    },
+    "geographies": {
+     "States": [
+      {
+       "STATENS": "00294478",
+       "GEOID": "12",
+       "CENTLAT": "+28.4062029",
+       "AREAWATER": 45960279352,
+       "STATE": "12",
+       "BASENAME": "Florida",
+       "STUSAB": "FL",
+       "OID": "2749046365780",
+       "LSADC": "00",
+       "FUNCSTAT": "A",
+       "INTPTLAT": "+28.3942569",
+       "DIVISION": "5",
+       "NAME": "Florida",
+       "REGION": "3",
+       "OBJECTID": 54,
+       "CENTLON": "-082.5022125",
+       "AREALAND": 138974016116,
+       "INTPTLON": "-082.5173706",
+       "MTFCC": "G4000"
+      }
+     ],
+     "Combined Statistical Areas": [
+      {
+       "POP100": "",
+       "GEOID": "370",
+       "CENTLAT": "+25.9851061",
+       "AREAWATER": 15235285652,
+       "BASENAME": "Miami-Port St. Lucie-Fort Lauderdale, FL",
+       "OID": "2619034687908078",
+       "LSADC": "M0",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+25.9895844",
+       "NAME": "Miami-Port St. Lucie-Fort Lauderdale, FL CSA",
+       "OBJECTID": 2,
+       "CSA": "370",
+       "CENTLON": "-080.8284739",
+       "INTPTLON": "-080.8129936",
+       "AREALAND": 21854128736,
+       "HU100": "",
+       "MTFCC": "G3100"
+      }
+     ],
+     "County Subdivisions": [
+      {
+       "COUSUB": "92158",
+       "GEOID": "1208692158",
+       "CENTLAT": "+25.8286659",
+       "AREAWATER": 61475343,
+       "STATE": "12",
+       "BASENAME": "Miami",
+       "OID": "27690385019510",
+       "LSADC": "22",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+25.8285076",
+       "NAME": "Miami CCD",
+       "OBJECTID": 1795,
+       "CENTLON": "-080.2254282",
+       "COUSUBCC": "Z5",
+       "AREALAND": 320941452,
+       "INTPTLON": "-080.2259773",
+       "MTFCC": "G4040",
+       "COUSUBNS": "01935851",
+       "COUNTY": "086"
+      }
+     ],
+     "Urban Areas": [
+      {
+       "GEOID": "56602",
+       "CENTLAT": "+26.1955769",
+       "AREAWATER": 226430031,
+       "BASENAME": "Miami--Fort Lauderdale, FL",
+       "OID": "27021354285387",
+       "UA": "56602",
+       "LSADC": "67",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+26.1964807",
+       "NAME": "Miami--Fort Lauderdale, FL Urban Area",
+       "OBJECTID": 190,
+       "CENTLON": "-080.2284942",
+       "AREALAND": 3223011762,
+       "INTPTLON": "-080.2306204",
+       "MTFCC": "G3500"
+      }
+     ],
+     "Incorporated Places": [
+      {
+       "DISP_CLR": 3,
+       "STGEOMETRY_Area": 179843766.32979915,
+       "NECTAPCI": "N",
+       "GEOID": "1245000",
+       "CENTLAT": "+25.7752274",
+       "AREAWATER": 51996473,
+       "BASENAME": "Miami",
+       "STATE": "12",
+       "OID": "27890385021811",
+       "LSADC": "25",
+       "PLACE": "45000",
+       "FUNCSTAT": "A",
+       "INTPTLAT": "+25.7751630",
+       "NAME": "Miami city",
+       "OBJECTID": 31506,
+       "PLACECC": "C1",
+       "CENTLON": "-080.2088142",
+       "STGEOMETRY_Length": 89908.14958308167,
+       "CBSAPCI": "Y",
+       "AREALAND": 93231938,
+       "INTPTLON": "-080.2086152",
+       "PLACENS": "02404247",
+       "MTFCC": "G4110"
+      }
+     ],
+     "Counties": [
+      {
+       "GEOID": "12086",
+       "CENTLAT": "+25.6103779",
+       "AREAWATER": 1267351713,
+       "STATE": "12",
+       "BASENAME": "Miami-Dade",
+       "OID": "27590385017141",
+       "LSADC": "06",
+       "FUNCSTAT": "A",
+       "INTPTLAT": "+25.6139599",
+       "NAME": "Miami-Dade County",
+       "OBJECTID": 901,
+       "CENTLON": "-080.5055956",
+       "COUNTYCC": "H1",
+       "COUNTYNS": "00295755",
+       "AREALAND": 4920961268,
+       "INTPTLON": "-080.5019015",
+       "MTFCC": "G4020",
+       "COUNTY": "086"
+      }
+     ],
+     "2026 State Legislative Districts - Upper": [
+      {
+       "GEOID": "12036",
+       "CENTLAT": "+25.7702268",
+       "AREAWATER": 35003978,
+       "STATE": "12",
+       "BASENAME": "36",
+       "OID": "2129043036639162",
+       "SLDU": "036",
+       "LSADC": "LU",
+       "FUNCSTAT": "N",
+       "INTPTLAT": "+25.7703471",
+       "NAME": "State Senate District 36",
+       "OBJECTID": 251,
+       "CENTLON": "-080.2336036",
+       "LSY": "2026",
+       "AREALAND": 120118501,
+       "INTPTLON": "-080.2338654",
+       "MTFCC": "G5210",
+       "LDTYP": "O"
+      }
+     ],
+     "120th Congressional Districts": [
+      {
+       "STGEOMETRY_Area": 894356434.3908517,
+       "CD120": "27",
+       "GEOID": "1227",
+       "CENTLAT": "+25.6592736",
+       "CDSESSN": "120",
+       "AREAWATER": 417996086,
+       "STATE": "12",
+       "BASENAME": "27",
+       "OID": "2119043137909520",
+       "LSADC": "C2",
+       "FUNCSTAT": "N",
+       "INTPTLAT": "+25.6891152",
+       "NAME": "Congressional District 27",
+       "OBJECTID": 21,
+       "CENTLON": "-080.2413826",
+       "STGEOMETRY_Length": 127498.70915677314,
+       "AREALAND": 305610033,
+       "INTPTLON": "-080.2519444",
+       "MTFCC": "G5200"
+      }
+     ],
+     "2026 State Legislative Districts - Lower": [
+      {
+       "GEOID": "12109",
+       "CENTLAT": "+25.8487451",
+       "SLDL": "109",
+       "AREAWATER": 1128220,
+       "STATE": "12",
+       "BASENAME": "109",
+       "OID": "2139043036643665",
+       "LSADC": "LL",
+       "FUNCSTAT": "N",
+       "INTPTLAT": "+25.8488985",
+       "NAME": "State House District 109",
+       "OBJECTID": 4598,
+       "CENTLON": "-080.2379434",
+       "LSY": "2026",
+       "AREALAND": 67418497,
+       "INTPTLON": "-080.2387612",
+       "MTFCC": "G5220",
+       "LDTYP": "O"
+      }
+     ],
+     "2020 Census Blocks": [
+      {
+       "SUFFIX": "",
+       "GEOID": "120860037102014",
+       "CENTLAT": "+25.7805205",
+       "BLOCK": "2014",
+       "AREAWATER": 0,
+       "STATE": "12",
+       "BASENAME": "2014",
+       "OID": "210701001152637",
+       "LSADC": "BK",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+25.7805205",
+       "NAME": "Block 2014",
+       "OBJECTID": 4527606,
+       "TRACT": "003710",
+       "CENTLON": "-080.1898994",
+       "BLKGRP": "2",
+       "AREALAND": 12466,
+       "INTPTLON": "-080.1898994",
+       "MTFCC": "G5040",
+       "LWBLKTYP": "L",
+       "UR": "U",
+       "COUNTY": "086"
+      }
+     ],
+     "Census Tracts": [
+      {
+       "GEOID": "12086003710",
+       "CENTLAT": "+25.7851139",
+       "AREAWATER": 0,
+       "STATE": "12",
+       "BASENAME": "37.10",
+       "OID": "2079015682052341",
+       "LSADC": "CT",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+25.7851139",
+       "NAME": "Census Tract 37.10",
+       "OBJECTID": 61644,
+       "TRACT": "003710",
+       "CENTLON": "-080.1905229",
+       "AREALAND": 1001420,
+       "INTPTLON": "-080.1905229",
+       "MTFCC": "G5020",
+       "COUNTY": "086"
+      }
+     ]
+    },
+    "coordinates": {
+     "x": -80.189256893795,
+     "y": 25.780136607383
+    },
+    "addressComponents": {
+     "zip": "33132",
+     "streetName": "BISCAYNE",
+     "preType": "",
+     "city": "MIAMI",
+     "preDirection": "",
+     "suffixDirection": "",
+     "fromAddress": "698",
+     "state": "FL",
+     "suffixType": "BLVD",
+     "toAddress": "600",
+     "suffixQualifier": "",
+     "preQualifier": ""
+    },
+    "matchedAddress": "600 BISCAYNE BLVD, MIAMI, FL, 33132"
+   }
+  ]
+ }
+}
