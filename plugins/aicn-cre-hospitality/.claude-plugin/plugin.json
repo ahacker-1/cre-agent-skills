@@ -1,0 +1,24 @@
+{
+  "name": "aicn-cre-hospitality",
+  "displayName": "CRE Hospitality",
+  "version": "1.0.0",
+  "description": "U.S. hotel analysis for Claude: STR report reading, USALI operating statements, hotel underwriting with NOI after reserve, franchise and management agreement review with PIP analysis, and hotel financing fit. Plain markdown, no external services.",
+  "author": {
+    "name": "Avi Hacker, J.D.",
+    "url": "https://www.theaiconsultingnetwork.com"
+  },
+  "homepage": "https://github.com/ahacker-1/cre-agent-skills",
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "documentationUrl": "https://github.com/ahacker-1/cre-agent-skills#readme",
+  "supportUrl": "https://github.com/ahacker-1/cre-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/ahacker-1/cre-agent-skills/blob/main/PRIVACY.md",
+  "license": "Apache-2.0",
+  "keywords": [
+    "commercial-real-estate",
+    "cre",
+    "hospitality",
+    "hotels",
+    "usali",
+    "revpar"
+  ]
+}
