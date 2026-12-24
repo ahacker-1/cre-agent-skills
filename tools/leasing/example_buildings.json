@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Tower 1: base-year, 18% load",
+    "usable_sf": 10000,
+    "load_factor": 1.18,
+    "term_months": 120,
+    "structure": "base_year",
+    "rent_psf": 46.0,
+    "annual_escalation_pct": 0.03,
+    "opex_psf": 15.0,
+    "base_year_opex_psf": 15.0,
+    "opex_growth_pct": 0.03,
+    "free_rent_months": 6,
+    "ti_psf": 70.0,
+    "commission_pct": 0.05,
+    "tenant_fitout_cost_psf": 95.0,
+    "tenant_other_upfront_psf": 12.0
+  },
+  {
+    "name": "Building 2: NNN, 12% load",
+    "usable_sf": 10000,
+    "load_factor": 1.12,
+    "term_months": 120,
+    "structure": "nnn",
+    "rent_psf": 31.0,
+    "annual_escalation_pct": 0.03,
+    "opex_psf": 15.0,
+    "opex_growth_pct": 0.03,
+    "free_rent_months": 3,
+    "ti_psf": 45.0,
+    "commission_pct": 0.05,
+    "tenant_fitout_cost_psf": 95.0,
+    "tenant_other_upfront_psf": 12.0
+  }
+]
