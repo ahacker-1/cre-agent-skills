@@ -331,7 +331,7 @@ Application to closing: {X} weeks
 | Metric | Value | Threshold | Status |
 |--------|-------|-----------|--------|
 | Loan Amount | $X | - | - |
-| LTV | X% | Max 75% | PASS/FAIL |
+| LTV | X% | Max X% (buyer limit or program maximum) | PASS/FAIL |
 | Equity Required | $X | - | - |
 | Year 1 DSCR | X.Xx | Min 1.25x | PASS/FAIL |
 | Year 1 Cash-on-Cash | X% | Min X% | PASS/FAIL |
@@ -413,7 +413,7 @@ Before finalizing both outputs, verify:
 - Total sources must equal total uses exactly — adjust equity to balance if needed
 
 **Numeric Sanity**
-- Loan amount: must be > 0 and <= purchase price x max LTV (75%) — flag if outside
+- Loan amount: must be > 0 and <= purchase price x max LTV (the buyer's limit; if none, the lender program's maximum in Lender Criteria) — flag if outside
 - Interest rate: must match the selected quote exactly — flag any mismatch
 - Loan term: minimum 5 years — flag if below
 - DSCR at proposed terms: minimum 1.25x — flag any breach
@@ -425,7 +425,7 @@ Before finalizing both outputs, verify:
 
 | Output Metric | Threshold | Pass | Fail |
 |--------------|-----------|------|------|
-| LTV | Max 75% | <= 75% | > 75% |
+| LTV | The buyer's limit; if none, the lender program's maximum (for example, agency up to 80%) | At or below it | Above it |
 | DSCR (Year 1) | Min 1.25x | >= 1.25 | < 1.25 |
 | DSCR (all years) | Min 1.0x floor | >= 1.0 | < 1.0 — flag critical risk |
 | Loan Term | Min 5 years | >= 5 | < 5 |

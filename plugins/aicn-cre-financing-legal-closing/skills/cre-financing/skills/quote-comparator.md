@@ -323,7 +323,7 @@ Compare the best quote against these thresholds and flag any breach with severit
 
 | Output Metric | Threshold | Pass | Fail |
 |--------------|-----------|------|------|
-| Best quote LTV | Max 75% | <= 75% | > 75% |
+| Best quote LTV | The buyer's stated limit; if none, the lender program's maximum in Lender Criteria (for example, agency up to 80%) | At or below it | Above it |
 | Best quote DSCR | Min 1.25x | >= 1.25 | < 1.25 |
 | Best quote interest rate | Max 8% | <= 8% | > 8% |
 | Best quote origination fee | Max 2% | <= 2% | > 2% |

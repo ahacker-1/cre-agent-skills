@@ -78,7 +78,7 @@ Benchmark ranges by property size (see Expense Ratio Benchmarks section below).
 Management Fee = EGI x Management Fee Rate
 ```
 
-Typical rates: 4-8% of EGI for multifamily. Smaller properties trend higher (6-8%), larger properties trend lower (4-5%).
+Use the signed management agreement or a written third-party quote. Reference points for multifamily: NAA's 2024 survey average is about 2.95% of income ($620/unit/yr; see `multifamily-benchmarks.md`), and the OCC handbook says lenders typically underwrite 5% of revenue. Smaller properties usually pay a higher percentage; the common 4-8% range is an unsourced rule of thumb.
 
 ### Property Tax Estimation
 
@@ -175,7 +175,7 @@ Annual Debt Service = Monthly Payment x 12
 LTV = Loan Amount / Property Value (or Purchase Price)
 ```
 
-Typical maximums: 65-75% for multifamily acquisition, 60-70% for value-add.
+The maximum depends on the lender. Published multifamily maximums: Fannie Mae up to 80%; Freddie Mac fixed-rate 75% for 5- to under-7-year terms and 80% for 7 years or more; HUD 223(f) 87% market-rate. Bank policy (65-75%) and bridge (70-80%) are unsourced rules of thumb. See `lender-criteria.md`.
 
 ### Debt Service Coverage Ratio (DSCR)
 
@@ -184,10 +184,11 @@ DSCR = NOI / Annual Debt Service
 ```
 
 Minimum DSCR thresholds:
-- Agency (Fannie/Freddie): 1.20-1.25x
-- CMBS: 1.25-1.30x
-- Bridge/Value-Add: 1.10-1.20x
-- Bank: 1.25-1.35x
+- Agency (Fannie/Freddie): 1.25x conventional (term sheets)
+- HUD 223(f): 1.15x market-rate, 1.11x affordable (ML 2025-03)
+- CMBS: 1.25-1.35x (unsourced rule of thumb)
+- Bank: 1.20-1.30x (unsourced rule of thumb)
+- Bridge: 1.0x interest-only, or no test (unsourced rule of thumb)
 
 ### Debt Yield
 
@@ -196,9 +197,9 @@ Debt Yield = NOI / Loan Amount
 ```
 
 Minimum debt yield thresholds:
-- Agency: 8-9%
-- CMBS: 9-10%
-- Bank: 10-11%
+- Agency: the Fannie and Freddie term sheets state no minimum; 7-8% is an unsourced rule of thumb
+- CMBS: set by the lender. For scale, multifamily-only conduit pools average 8.1% and other conduit pools 12-16% (CREFC, October 2026)
+- Bank: varies; many banks size on DSCR and LTV instead
 
 ---
 
@@ -367,6 +368,8 @@ Target RUBS recovery: 60-85% of utility costs.
 - Class B: $75-150/unit/month
 - Class C: $25-75/unit/month
 
+These class ranges are unsourced rules of thumb. NAA's 2024 average is $1,482/unit/yr, about $124/unit/month.
+
 ### Bad Debt Allowance
 
 ```
@@ -379,11 +382,15 @@ Typical bad debt rates:
 - Class C: 1.5-2.5% of GPI
 - Workforce/Affordable: 2.0-3.0% of GPI
 
+These class ranges are unsourced rules of thumb and more conservative than NAA's 2024 average of 0.35% of rent ($75/unit/yr). Start from the property's own collections history.
+
 ---
 
 ## Expense Ratio Benchmarks
 
 ### Multifamily OpEx Ratios by Unit Count
+
+These ranges are unsourced rules of thumb. NAA's 2024 average is 41.2% of income ($8,657/unit/yr), before replacement reserves. Taxes and insurance move this ratio by market.
 
 | Unit Count | Typical OpEx Ratio | Notes |
 |-----------|-------------------|-------|
@@ -408,7 +415,7 @@ Typical staffing ratios:
 - Groundskeeper: 1 per 200-300 units
 - Porter/Housekeeper: 1 per 150-250 units
 
-Benchmark payroll cost per unit: $800-1,500/unit/year (varies significantly by market and class).
+Benchmark payroll cost per unit: NAA's 2024 average is $1,826/unit/year. It varies by market, class and staffing plan, so build it from the positions above.
 
 ### Turnover Costs
 
@@ -441,15 +448,15 @@ Effective Turnover Cost Per Unit Per Year = Cost Per Turn x Turnover Rate
 Annual Capital Reserves = Total Units x Reserve Per Unit Per Year
 ```
 
-Industry standards:
+Rules of thumb (unsourced; a property condition report should replace them):
 - **Minimum:** $250/unit/year (newer properties, good condition)
 - **Standard:** $300-400/unit/year (typical allocation)
 - **Aggressive:** $400-500/unit/year (older properties, deferred maintenance)
 - **Major rehab planned:** $500+/unit/year
 
 Lender requirements vary:
-- Agency (Fannie/Freddie): $250-300/unit/year minimum
-- CMBS: $250-300/unit/year minimum
+- Fannie Mae: the greater of its own calculation or $250/unit/year (Multifamily Guide sec. 105.01)
+- CMBS: $250-300/unit/year (unsourced rule of thumb)
 - Bridge: Often not required during business plan execution
 
 ---
@@ -517,6 +524,8 @@ For each month in renovation period:
 
 ## Investment Thresholds Quick Reference
 
+These are screening rules of thumb, not market data or lender requirements. The buyer's own criteria come first.
+
 ### Acquisition Criteria (Multifamily)
 
 | Metric | Minimum Acceptable | Target | Strong |
@@ -525,7 +534,7 @@ For each month in renovation period:
 | Cap Rate (stabilized) | 5.5% | 6.5-7.5% | 8.0%+ |
 | Cash-on-Cash (Year 1) | 4.0% | 6.0-8.0% | 10.0%+ |
 | Cash-on-Cash (Stabilized) | 7.0% | 9.0-12.0% | 14.0%+ |
-| DSCR | 1.20x | 1.30-1.40x | 1.50x+ |
+| DSCR | 1.25x | 1.30-1.40x | 1.50x+ |
 | Debt Yield | 8.0% | 9.5-11.0% | 12.0%+ |
 | Equity Multiple (5-yr) | 1.5x | 1.8-2.2x | 2.5x+ |
 | IRR (5-yr hold) | 12% | 15-18% | 20%+ |
@@ -670,7 +679,7 @@ EGI = GPR - Vacancy & Credit Loss + Other Income
 
 **Step 5 -- Total Operating Expenses**
 
-The expense breakdown at Parkview:
+The expense breakdown at Parkview (the 5% management fee is this example's assumption; NAA's 2024 average is about 2.95% of income):
 
 | Expense Category | Amount | Per Unit |
 |-----------------|--------|----------|
@@ -798,7 +807,7 @@ DSCR = NOI / Annual Debt Service
      = 1.316x
 ```
 
-**Interpretation:** 1.316x exceeds the Agency minimum of 1.20-1.25x and the CMBS minimum of 1.25-1.30x. This deal qualifies for conventional permanent financing.
+**Interpretation:** 1.316x exceeds the 1.25x agency minimum and falls inside the 1.25-1.35x range often quoted for CMBS (unsourced), so a CMBS lender may ask for more. The deal passes the agency DSCR test; the lender still has to clear LTV, occupancy, sponsor and property condition.
 
 **Step 4 -- Debt yield (cross-check)**
 
@@ -808,7 +817,7 @@ Debt Yield = NOI / Loan Amount
            = 9.21%
 ```
 
-9.21% exceeds the Agency 8-9% threshold and is near the CMBS 9-10% range. Adequate.
+9.21% is above the 8.1% average for multifamily-only CMBS pools (CREFC, October 2026). The agency term sheets state no debt yield minimum. Adequate.
 
 **Interest-only comparison:** If the first 2 years are interest-only:
 
@@ -1351,12 +1360,14 @@ Worst-case DSCR (Month 1, annualized):
 
 DSCR at stabilization (Month 7+):
   Annualized NOI: $156,975 x 12 = $1,883,700
-  DSCR: $1,883,700 / $1,568,644 = 1.20x --> Meets Agency minimum
+  DSCR: $1,883,700 / $1,568,644 = 1.20x --> Below the 1.25x agency minimum
+  Loan that meets 1.25x: $22,400,000 x (1.2008 / 1.25) = about $21.52M
 ```
 
 **What to flag in output:**
 - `[WARNING] Property is in lease-up. Current occupancy (65%) is 28 points below stabilized (93%).`
 - `[CRITICAL] Day 1 annualized DSCR: 0.52x. Property cannot service debt at current occupancy. Interest reserve or earnout structure required.`
+- `[WARNING] Stabilized DSCR: 1.20x, below the 1.25x agency minimum. Permanent agency debt sizes to about $21.5M, not $22.4M.`
 - `[INFO] Estimated time to stabilization: 6 months at 10 units/month absorption.`
 - `[INFO] Year 1 NOI shortfall vs. stabilized: $297,600. Budget this as carry cost in equity.`
 
