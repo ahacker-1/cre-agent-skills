@@ -4,9 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.9.0] - Unreleased
-
-Not released. Nothing in this entry has been tagged or published.
+## [1.9.0] - 2026-12-24
 
 ### Added
 
@@ -31,6 +29,7 @@ Not released. Nothing in this entry has been tagged or published.
 - `renewal-economics`: the multi-tier waterfall example states that tiers vary by agreement. `rescue-capital-and-pref-equity`: catch-up is defined and separated from the JV promote catch-up.
 - `retail-rent-roll-and-tenant-mix-analyst`: the BOMA Z65.5 reference notes that BOMA lists the 2025 edition as current and that the GLA and 2% figures were read from the 2020 edition.
 - `environmental-review`: the Zone X row states a hazard rating only, not an insurance rule.
+- `quick-deal-screen`: a stated cap rate that does not reconcile with price and NOI now means REQUEST INFO, not ADVANCE. `financial-model-builder`: the management fee note cites the NAA 2024 average instead of 5-8%.
 
 ## [1.8.5] - 2026-12-24
 

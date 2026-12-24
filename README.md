@@ -83,9 +83,7 @@ I want this to be the most helpful AI resource in commercial real estate. Period
 
 ---
 
-## New in v1.9.0 (unreleased)
-
-This section describes work on the `integration-next` branch. It is not released and nothing in it is published.
+## New in v1.9.0
 
 - **Five new packs, 25 new skills.** Investor Reporting v1, Leasing v1, Deal Sourcing v1, Hospitality v1 and an optional Market Data v1, each with 2 knowledge bases and 7 companion research notes, bringing the repo to 115 skills, 45 knowledge bases, 130 research notes and 19 packs
 - **Thirteen Claude plugins.** Five new plugins (`aicn-cre-investor-reporting`, `aicn-cre-leasing`, `aicn-cre-deal-sourcing`, `aicn-cre-hospitality`, `aicn-cre-market-data`) at 1.0.0. Existing plugins whose files changed get a patch version bump
@@ -195,7 +193,7 @@ The original multifamily core remains intact. Industrial v1 is the first additiv
 
 ## Table of Contents
 
-- [New in v1.9.0 (unreleased)](#new-in-v190-unreleased)
+- [New in v1.9.0](#new-in-v190)
 - [New in v1.8.0](#new-in-v180)
 - [New in v1.6.0](#new-in-v160)
 - [New in v1.5.0](#new-in-v150)

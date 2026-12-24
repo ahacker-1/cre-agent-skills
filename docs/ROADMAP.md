@@ -14,11 +14,11 @@ This roadmap reflects the intended direction of `cre-agent-skills` as a broader 
 - Research-backed Retail v1 expansion for trade area, tenant mix, co-tenancy, CAM recovery, underwriting, and financing fit
 - Lender / Credit v1 pack - the first credit-side pack, covering screening and sizing, sponsor and appraisal review, credit memos, covenant and watchlist monitoring, annual review and risk rating, problem loans, and portfolio stress testing
 - Development and Construction v1 pack for site and entitlement screening, budgets and yield on cost, construction loan sizing, draw and cost-to-complete review, GC contracts, schedule risk, lease-up pro formas, and development IC memos
-- Investor Reporting v1 pack for JV waterfalls and promote structures, JV agreement economics, LP quarterly updates, capital call and distribution notices, and investor question responses (v1.9.0, unreleased)
-- Leasing v1 pack for landlord and tenant representation: LOIs, proposal comparison, net effective rent, tenant space requirements, and pipeline and renewal briefs (v1.9.0, unreleased)
-- Deal Sourcing v1 pack for buy boxes, broker email triage, deal screening, entity-level public-records research, and a sourcing pipeline (v1.9.0, unreleased)
-- Hospitality v1 pack for STR reports, USALI statements, hotel underwriting on NOI after reserve, franchise and management agreements with PIP analysis, and hotel financing fit (v1.9.0, unreleased)
-- Optional Market Data v1 pack (live public data), GitHub marketplace only (v1.9.0, unreleased)
+- Investor Reporting v1 pack for JV waterfalls and promote structures, JV agreement economics, LP quarterly updates, capital call and distribution notices, and investor question responses (v1.9.0)
+- Leasing v1 pack for landlord and tenant representation: LOIs, proposal comparison, net effective rent, tenant space requirements, and pipeline and renewal briefs (v1.9.0)
+- Deal Sourcing v1 pack for buy boxes, broker email triage, deal screening, entity-level public-records research, and a sourcing pipeline (v1.9.0)
+- Hospitality v1 pack for STR reports, USALI statements, hotel underwriting on NOI after reserve, franchise and management agreements with PIP analysis, and hotel financing fit (v1.9.0)
+- Optional Market Data v1 pack (live public data), GitHub marketplace only (v1.9.0)
 
 ## Next Planned Waves
 
@@ -118,7 +118,7 @@ In rough priority order after v1.6.0:
 1. **Self-Storage** - operating metrics, revenue management, ECRI, and self-storage lender criteria
 2. **Affordable / Workforce Housing** - rent restriction, AMI, subsidy, HAP, and agency-lender fit overlays
 
-Shipped in v1.9.0 (unreleased) from the earlier candidate list: Leasing, Equity / JV / Investor Reporting, and Hospitality.
+Shipped in v1.9.0 from the earlier candidate list: Leasing, Equity / JV / Investor Reporting, and Hospitality.
 
 Follow-ups, not built:
 
