@@ -645,7 +645,7 @@ response = client.messages.create(
 | Skill | What It Does |
 |-------|-------------|
 | [Financial Model Builder](skills/underwriting/financial-model-builder.md) | Builds a complete 5-year pro forma — GPI, vacancy, EGI, OpEx, NOI, debt service, cash flow, reversion, and return metrics (IRR, equity multiple, CoC) |
-| [Scenario Analyst](skills/underwriting/scenario-analyst.md) | Runs 27 sensitivity scenarios across rent growth, vacancy, and exit cap rate — stress-tests the deal under adverse conditions |
+| [Scenario Analyst](skills/underwriting/scenario-analyst.md) | Runs 27 sensitivity scenarios across rent growth, expense growth, and exit cap rate (vacancy is not varied) — stress-tests the deal under adverse conditions |
 | [IC Memo Writer](skills/underwriting/ic-memo-writer.md) | Synthesizes all analysis into a structured investment committee memorandum with executive summary, financials, risk factors, and go/no-go recommendation |
 
 ### Financing (3 skills)

@@ -3,6 +3,8 @@
 > **What this is:** A complete library of CRE financial formulas and calculation methods for multifamily underwriting, covering income metrics, operating expenses, valuation, debt, returns, value-add analysis, and sensitivity modeling.
 > **How to use it:** Load this knowledge base alongside any skill file that references it, or use it as a standalone reference for building and verifying multifamily financial models.
 
+**Calculator.** `scripts/cre_calc.py` (standard library only; in `scripts/` of the repository at github.com/ahacker-1/cre-agent-skills; not bundled in the plugin packs) runs the debt, ratio, exit, IRR, equity multiple and 27-scenario formulas below. When code can run, use it. When it cannot, compute by hand with these formulas and say in the output that the figures were computed by hand and not machine-checked.
+
 This document defines every formula and calculation used during underwriting analysis. The calculations cover standard CRE metrics plus multifamily-specific analytics for income, expenses, value-add scenarios, and sensitivity analysis.
 
 ---
@@ -36,6 +38,8 @@ Vacancy Loss = GPI x Vacancy Rate
 Credit Loss = GPI x Credit Loss Rate (typically 1-2%)
 Concessions = Total annualized value of free rent, move-in specials, etc.
 ```
+
+**Convention used in the worked examples and the Financial Model Builder:** vacancy and credit loss are applied to rent (GPR) only, and Other Income is added after the loss line. Applying the loss rate to GPI including Other Income is also seen in practice; if you do that, say so. It lowers Parkview's NOI by Other Income x the loss rate ($180,000 x 7% = $12,600).
 
 ### Net Operating Income (NOI)
 
@@ -208,9 +212,35 @@ Cash-on-Cash = Annual Pre-Tax Cash Flow / Total Equity Invested
 
 Where:
 ```
-Annual Pre-Tax Cash Flow = NOI - Annual Debt Service
-Total Equity Invested = Down Payment + Closing Costs + Renovation Budget
+Annual Pre-Tax Cash Flow = NOI - Annual Debt Service - Scheduled CapEx Paid That Year
+Total Equity Invested = Total Equity at Closing (defined below)
 ```
+
+With no scheduled capex after closing, the first line is the usual NOI - Annual Debt Service.
+
+### Total Equity, Closing Costs and Capital Spending
+
+**Closing costs** are the acquisition-side costs paid at closing on top of the price: lender fees (origination, legal), title and escrow, recording and any transfer tax the buyer pays, buyer legal, third-party reports (appraisal, environmental, property condition, survey), and any acquisition fee. They do not include the broker commission and other costs of the future sale, which are disposition costs deducted at exit. Use quoted figures; 1.5-2.5% of price is an unsourced rule of thumb for a first pass.
+
+```
+Total Equity at Closing = Purchase Price + Closing Costs
+                          + Capital Funded at Closing + Funded Reserves
+                          - Loan Proceeds Received at Closing
+```
+
+`Capital Funded at Closing` is the renovation budget and immediate repairs paid for at or right after closing. `Funded Reserves` are operating, interest or capital reserves deposited at closing. If a lender holdback pays for part of the renovation, that part is loan-funded: leave it out of equity.
+
+**Every capital dollar is counted once, in exactly one place:**
+
+| Capital item | Where it enters returns | Never also in |
+|---|---|---|
+| Recurring replacement reserves (per unit per year) | Operating expenses, so NOI, DSCR, cap rate and exit value are all after reserves | The CapEx schedule |
+| Capital funded at closing (renovation, immediate repairs) | Total Equity at Closing (Year 0 cash flow) | Year 1+ cash flow |
+| Capital scheduled after closing (later-year renovation phases, discrete projects, deferred maintenance) | Cash flow in the year it is spent: Cash Flow After CapEx = NOI - Debt Service - CapEx | Total Equity at Closing; NOI |
+
+- A scheduled item that is routine replacement the reserve already funds (appliance and flooring turns, for example) is paid from the reserve line and stays out of the CapEx schedule. List in the CapEx schedule only what goes beyond routine replacement.
+- A year whose Cash Flow After CapEx is negative is a capital call. It is a negative cash flow in the IRR, and it counts as equity contributed in the equity multiple.
+- Pack convention: this file and the underwriting skills put reserves inside OpEx. The asset-management pack reports reserves below NOI (agency net cash flow convention). Keep one basis inside any single analysis, and apply cap rates to NOI on the same basis the cap rate was quoted on.
 
 ### Equity Multiple
 
@@ -218,12 +248,26 @@ Total Equity Invested = Down Payment + Closing Costs + Renovation Budget
 Equity Multiple = Total Distributions / Total Equity Invested
 ```
 
+Total Equity Invested is Total Equity at Closing plus any later capital calls (see above).
+
 ### Internal Rate of Return (IRR)
 
 IRR is the discount rate that makes the NPV of all cash flows equal to zero. Calculate iteratively or use standard financial functions. Include:
 - Initial equity investment (negative)
 - Annual cash flows during hold period
-- Net sale proceeds at disposition (minus loan payoff, closing costs)
+- Net sale proceeds at disposition (minus loan payoff and disposition costs)
+
+### Exit Value (forward NOI convention)
+
+```
+Exit Value = NOI of the year after the hold / Exit Cap Rate
+             (5-year hold: Year 6 NOI / Exit Cap Rate)
+Net Sale Proceeds = Exit Value - Disposition Costs - Loan Balance at Exit
+```
+
+This file uses **forward NOI** (the year after the hold) because the buyer at exit underwrites the income still to come. The multifamily underwriting, scenario, hold/sell and term-sheet skills and the retail, office and industrial model builders all use this convention. State it in any output.
+
+**How to switch:** to cap the final hold year instead (trailing NOI, Year 5 NOI for a 5-year hold), do it only when the exit cap rate you are using was drawn from trailing-NOI comps or a lender or appraiser requires it, say so in the output, and set `exit.noi_basis` to `"trailing"` in `scripts/cre_calc.py`. The choice matters: on Parkview it moves exit value from $34.59 million to $33.75 million and the IRR from 11.9% to 10.7%. Never mix bases between a base case and its scenarios.
 
 ### Return on Cost (Development/Value-Add)
 
@@ -278,6 +322,10 @@ Annual Loss-to-Lease = Loss-to-Lease (total monthly) x 12
 - Loss-to-Lease > 10%: Strong value-add opportunity through rent increases
 - Loss-to-Lease 5-10%: Moderate upside, achievable through natural lease turnover
 - Loss-to-Lease < 5%: Property is near market rents, limited organic upside
+
+**Where it sits in a pro forma (use one basis, never both):**
+- GPR built at **market** rent: show loss-to-lease as a deduction, and let the deduction shrink as leases roll to market.
+- GPR built at **in-place** rent: loss-to-lease is already out of GPR. Do not deduct it again; the gap to market is upside that arrives as rent growth. The Parkview worked examples use this basis ($1,600 in-place; Edge Case 8 treats the $150 gap to market as upside).
 
 ### Concessions and Free Rent Adjustments
 
@@ -570,8 +618,12 @@ All examples below use the **Parkview Apartments** test deal:
 | Loan Amount | $22,400,000 (70% LTV) |
 | Interest Rate | 5.75% fixed, 30-year amortization, 10-year term |
 | Hold Period | 5 years |
-| Exit Cap Rate | 6.75% |
+| Exit Cap Rate | 6.75%, applied to forward (Year 6) NOI |
+| Disposition Costs | 2.0% of sale price |
+| Closing Costs | $0 (left out so the examples stay readable; see the note in Example 4) |
 | Annual NOI Growth | 2.5% |
+
+Every figure below was computed with `scripts/cre_calc.py` (`python3 scripts/cre_calc.py example` prints these inputs) and checked against a separate calculation. Dollar figures are shown rounded; the arithmetic carries full precision, so adding rounded figures by hand can differ by a dollar or two.
 
 ---
 
@@ -581,7 +633,7 @@ Walk through the full income waterfall from Gross Potential Rent to NOI.
 
 **Step 1 -- Gross Potential Rent (GPR)**
 
-GPR is what the property earns if every unit is occupied at current asking rents with zero loss.
+GPR is what the property earns if every unit is occupied at in-place rents with zero loss. Parkview's GPR is built on in-place rents, so loss-to-lease is already excluded and is not deducted again (see Edge Case 8 for the gap to market).
 
 ```
 GPR = Unit Count x Average Monthly Rent x 12
@@ -633,11 +685,11 @@ The expense breakdown at Parkview:
 | Marketing | $36,000 | $180 |
 | Landscaping & Grounds | $44,000 | $220 |
 | Pest Control | $12,000 | $60 |
-| Legal & Professional | $15,940 | $80 |
+| Legal & Professional | $35,940 | $180 |
 | Capital Reserves ($300/unit) | $60,000 | $300 |
 | **Total** | **$1,687,500** | **$8,438** |
 
-Check: OpEx Ratio = $1,687,500 / $3,751,200 = **45.0%** (within the 35-45% benchmark for 150-250 unit properties).
+The line items sum to $1,687,500. Check: OpEx Ratio = $1,687,500 / $3,751,200 = **45.0%** (at the top of the 35-45% benchmark for 150-250 unit properties). Capital Reserves are inside OpEx, so NOI below is after replacement reserves.
 
 **Step 6 -- NOI**
 
@@ -709,7 +761,7 @@ Price Per Unit = $32,000,000 / 200 = $160,000/unit
 Loan terms: $22,400,000 at 5.75% interest, 30-year (360 month) amortization.
 
 ```
-r = Annual Rate / 12 = 0.0575 / 12 = 0.00479167
+r = Annual Rate / 12 = 0.0575 / 12 = 0.004791667
 n = 360 months
 
 Monthly Payment = Loan Amount x [r(1+r)^n] / [(1+r)^n - 1]
@@ -718,40 +770,35 @@ Monthly Payment = Loan Amount x [r(1+r)^n] / [(1+r)^n - 1]
 Calculate the components:
 
 ```
-(1 + r)^n = (1.00479167)^360
+(1 + r)^n = (1.004791667)^360 = 5.589447
 
-Using logarithms:
-ln(1.00479167) = 0.004780
-0.004780 x 360 = 1.720915
-e^1.720915 = 5.5901
+Numerator:   r x (1+r)^n = 0.004791667 x 5.589447 = 0.026782767
+Denominator: (1+r)^n - 1 = 5.589447 - 1 = 4.589447
 
-So (1 + r)^n = 5.5901
-
-Numerator:   r x (1+r)^n = 0.00479167 x 5.5901 = 0.026788
-Denominator: (1+r)^n - 1 = 5.5901 - 1 = 4.5901
-
-Monthly Payment = $22,400,000 x (0.026788 / 4.5901)
-                = $22,400,000 x 0.005836
-                = $130,736
+Monthly Payment = $22,400,000 x (0.026782767 / 4.589447)
+                = $22,400,000 x 0.005835729
+                = $130,720.32
 ```
+
+Carry at least six digits through (1+r)^n. Rounding it to four digits (5.5901) moves the annual payment by about $190.
 
 **Step 2 -- Annual debt service**
 
 ```
 Annual Debt Service = Monthly Payment x 12
-                    = $130,736 x 12
-                    = $1,568,832
+                    = $130,720.32 x 12
+                    = $1,568,644
 ```
 
 **Step 3 -- DSCR**
 
 ```
 DSCR = NOI / Annual Debt Service
-     = $2,063,700 / $1,568,832
-     = 1.315x
+     = $2,063,700 / $1,568,644
+     = 1.316x
 ```
 
-**Interpretation:** 1.315x exceeds the Agency minimum of 1.20-1.25x and the CMBS minimum of 1.25-1.30x. This deal qualifies for conventional permanent financing.
+**Interpretation:** 1.316x exceeds the Agency minimum of 1.20-1.25x and the CMBS minimum of 1.25-1.30x. This deal qualifies for conventional permanent financing.
 
 **Step 4 -- Debt yield (cross-check)**
 
@@ -767,7 +814,6 @@ Debt Yield = NOI / Loan Amount
 
 ```
 Monthly IO Payment = $22,400,000 x (0.0575 / 12)
-                   = $22,400,000 x 0.004792
                    = $107,333
 
 Annual IO Debt Service = $107,333 x 12 = $1,288,000
@@ -787,35 +833,39 @@ The IO period yields a significantly higher DSCR (1.60x vs 1.32x), which matters
 Down Payment  = Purchase Price - Loan Amount
               = $32,000,000 - $22,400,000
               = $9,600,000
+
+Total Equity at Closing = Down Payment + Closing Costs + Capital Funded at Closing + Funded Reserves
+                        = $9,600,000 + $0 + $0 + $0
+                        = $9,600,000
 ```
 
-Note: In a full model, you would also add closing costs (1.5-2.5% of price) and any initial capital reserves. For this example we use the equity contribution of $9,600,000.
+Closing costs are set to $0 here so the example stays readable. In a real model they are never zero. At 2.0% of price ($640,000) total equity is $10,240,000 and Year 1 cash-on-cash below falls from 5.16% to 4.83%.
 
 **Step 2 -- Cash flow after debt service (CFADS)**
 
 ```
 CFADS = NOI - Annual Debt Service
-      = $2,063,700 - $1,568,832
-      = $494,868
+      = $2,063,700 - $1,568,644
+      = $495,056
 ```
 
 **Step 3 -- Cash-on-cash return**
 
 ```
 Cash-on-Cash = CFADS / Total Equity Invested
-             = $494,868 / $9,600,000
-             = 0.05155
-             = 5.15%
+             = $495,056 / $9,600,000
+             = 0.05157
+             = 5.16%
 ```
 
-**Interpretation:** 5.15% exceeds the 4.0% minimum acceptable Year 1 CoC threshold but falls short of the 6.0-8.0% target range. This is typical for a stabilized acquisition at today's interest rates. The deal makes up for modest Year 1 cash yield through appreciation and equity build (see IRR example below).
+**Interpretation:** 5.16% exceeds the 4.0% minimum acceptable Year 1 CoC threshold but falls short of the 6.0-8.0% target range. This is typical for a stabilized acquisition at today's interest rates. Cash-on-cash grows with NOI against a fixed payment, from 5.16% in Year 1 to 7.39% in Year 5 (see Example 5), and the deal also depends on appreciation and equity build.
 
 **Break-even occupancy check:**
 
 ```
 Break-Even Occupancy = (Operating Expenses + Debt Service) / GPR (including Other Income)
-                     = ($1,687,500 + $1,568,832) / ($3,840,000 + $180,000)
-                     = $3,256,332 / $4,020,000
+                     = ($1,687,500 + $1,568,644) / ($3,840,000 + $180,000)
+                     = $3,256,144 / $4,020,000
                      = 81.0%
 ```
 
@@ -830,7 +880,8 @@ The IRR is the discount rate that sets the net present value of all cash flows t
 **Assumptions:**
 - NOI grows 2.5% annually
 - Debt service is constant (fully amortizing)
-- Exit at Year 5 end at a 6.75% cap rate
+- No capital spending after closing, and closing costs of $0 (see Example 4)
+- Exit at the end of Year 5 at a 6.75% cap rate on **forward NOI** (Year 6, the year after the hold)
 - Disposition costs: 2.0% of sale price (broker commission + closing)
 
 **Step 1 -- Project annual cash flows**
@@ -838,11 +889,12 @@ The IRR is the discount rate that sets the net present value of all cash flows t
 | Year | NOI | Debt Service | CFADS |
 |------|-----|-------------|-------|
 | 0 | -- | -- | -$9,600,000 (equity invested) |
-| 1 | $2,063,700 | $1,568,832 | $494,868 |
-| 2 | $2,115,293 | $1,568,832 | $546,461 |
-| 3 | $2,168,175 | $1,568,832 | $599,343 |
-| 4 | $2,222,379 | $1,568,832 | $653,547 |
-| 5 | $2,277,939 | $1,568,832 | $709,107 |
+| 1 | $2,063,700 | $1,568,644 | $495,056 |
+| 2 | $2,115,293 | $1,568,644 | $546,649 |
+| 3 | $2,168,175 | $1,568,644 | $599,531 |
+| 4 | $2,222,379 | $1,568,644 | $653,735 |
+| 5 | $2,277,939 | $1,568,644 | $709,295 |
+| 6 (exit year only) | $2,334,887 | -- | -- |
 
 NOI growth calculation:
 ```
@@ -850,39 +902,33 @@ Year 2 NOI = $2,063,700 x 1.025 = $2,115,293
 Year 3 NOI = $2,115,293 x 1.025 = $2,168,175
 Year 4 NOI = $2,168,175 x 1.025 = $2,222,379
 Year 5 NOI = $2,222,379 x 1.025 = $2,277,939
+Year 6 NOI = $2,277,939 x 1.025 = $2,334,887
 ```
 
 **Step 2 -- Calculate exit (terminal) value at end of Year 5**
 
-The exit cap rate uses Year 6 forward NOI (Year 5 NOI grown one more period):
-
-```
-Year 6 Forward NOI = $2,277,939 x 1.025 = $2,334,887
-```
-
-Rounding for the example: $2,334,000 (consistent with deal data).
+The exit cap rate is applied to Year 6 forward NOI:
 
 ```
 Exit Price = Year 6 Forward NOI / Exit Cap Rate
-           = $2,334,000 / 0.0675
-           = $34,578,000 (rounded)
+           = $2,334,887 / 0.0675
+           = $34,590,920
 ```
 
 **Step 3 -- Calculate net sale proceeds**
 
-Estimate the remaining loan balance after 5 years of amortization. After 60 payments on a 30-year amortizing $22.4M loan at 5.75%:
+The loan balance after 60 payments on a 30-year amortizing $22.4M loan at 5.75% (the unpaid principal after 60 payments of $130,720.32):
 
 ```
-Remaining Loan Balance (approx.) = $20,830,000
+Loan Balance = L x (1+r)^60 - Payment x [(1+r)^60 - 1] / r
+             = $20,778,730
 ```
 
-(Calculated by summing remaining principal after 60 monthly payments.)
-
 ```
-Gross Sale Proceeds          = $34,578,000
-Less: Disposition Costs (2%) = ($691,560)
-Less: Loan Payoff            = ($20,830,000)
-Net Equity Proceeds          = $13,056,440
+Gross Sale Proceeds          = $34,590,920
+Less: Disposition Costs (2%) = ($691,818)
+Less: Loan Payoff            = ($20,778,730)
+Net Equity Proceeds          = $13,120,372
 ```
 
 **Step 4 -- Build complete cash flow schedule**
@@ -890,11 +936,11 @@ Net Equity Proceeds          = $13,056,440
 | Year | Operating CFADS | Disposition Proceeds | Total Cash Flow |
 |------|----------------|---------------------|----------------|
 | 0 | -- | -- | -$9,600,000 |
-| 1 | $494,868 | -- | $494,868 |
-| 2 | $546,461 | -- | $546,461 |
-| 3 | $599,343 | -- | $599,343 |
-| 4 | $653,547 | -- | $653,547 |
-| 5 | $709,107 | $13,056,440 | $13,765,547 |
+| 1 | $495,056 | -- | $495,056 |
+| 2 | $546,649 | -- | $546,649 |
+| 3 | $599,531 | -- | $599,531 |
+| 4 | $653,735 | -- | $653,735 |
+| 5 | $709,295 | $13,120,372 | $13,829,667 |
 
 **Step 5 -- Solve for IRR**
 
@@ -902,20 +948,27 @@ The IRR is the rate (r) that satisfies:
 
 ```
 0 = -9,600,000
-    + 494,868 / (1+r)^1
-    + 546,461 / (1+r)^2
-    + 599,343 / (1+r)^3
-    + 653,547 / (1+r)^4
-    + 13,765,547 / (1+r)^5
+    + 495,056 / (1+r)^1
+    + 546,649 / (1+r)^2
+    + 599,531 / (1+r)^3
+    + 653,735 / (1+r)^4
+    + 13,829,667 / (1+r)^5
 ```
 
 Solving iteratively (or via financial calculator / spreadsheet):
 
 ```
-Levered IRR = 12.8%
+Levered IRR = 11.92%
 ```
 
-**Interpretation:** 12.8% exceeds the 12% minimum but falls short of the 15-18% target range. This is a deal that meets minimum hurdles. Value-add upside (not modeled here) or a tighter exit cap could push returns into the target range.
+**Interpretation:** 11.92% is just below the 12% minimum IRR and well short of the 15-18% target range, so the base case does not clear the minimum hurdle. Three things move it: at an exit cap near 6.74% the IRR reaches 12.0%; with closing costs of 2.0% of price ($640,000) it falls to 10.3%; and capping Year 5 NOI instead of forward NOI (the trailing basis) gives 10.7%. Value-add upside (not modeled here) or a lower price would be needed to reach the target range.
+
+**Reproduce it:**
+
+```
+python3 scripts/cre_calc.py example > parkview.json
+python3 scripts/cre_calc.py deal parkview.json
+```
 
 ---
 
@@ -927,38 +980,36 @@ The equity multiple measures total return as a multiple of invested equity.
 
 ```
 Total Distributions = Sum of all cash flows to equity
-                    = $494,868 + $546,461 + $599,343 + $653,547 + $13,765,547
-                    = $16,059,766
+                    = $495,056 + $546,649 + $599,531 + $653,735 + $13,829,667
+                    = $16,124,638
 ```
 
 **Step 2 -- Equity multiple**
 
 ```
-Equity Multiple = Total Distributions / Total Equity Invested
-                = $16,059,766 / $9,600,000
-                = 1.673x
+Equity Multiple = Total Distributions / Total Equity Contributed
+                = $16,124,638 / $9,600,000
+                = 1.680x
 ```
 
-Rounding with the deal data inputs: **1.72x** (the slight difference comes from rounding in intermediate steps; the deal data sheet carries more decimal precision through the loan balance calculation).
-
-**Interpretation:** 1.72x means an investor receives $1.72 for every $1.00 invested over the 5-year hold. This is above the 1.5x minimum but below the 1.8-2.2x target. Combined with the 12.8% IRR, this deal is investable but not compelling purely on stabilized returns -- value-add execution or favorable market movement would be needed to reach target thresholds.
+**Interpretation:** 1.68x means an investor receives $1.68 for every $1.00 invested over the 5-year hold. This is above the 1.5x minimum but below the 1.8-2.2x target. Combined with the 11.92% IRR, which is under the 12% minimum, this deal does not clear its hurdles on stabilized returns alone. Value-add execution or a better entry price would be needed.
 
 **Decomposing the equity multiple:**
 
 ```
-Cash Flow Component   = ($494,868 + $546,461 + $599,343 + $653,547 + $709,107) / $9,600,000
-                      = $3,003,326 / $9,600,000
+Cash Flow Component   = ($495,056 + $546,649 + $599,531 + $653,735 + $709,295) / $9,600,000
+                      = $3,004,266 / $9,600,000
                       = 0.313x (31.3% of equity returned through operations)
 
-Principal Paydown     = $22,400,000 - $20,830,000 = $1,570,000
-Appreciation          = $34,578,000 - $32,000,000 = $2,578,000
-Disposition Costs     = -$691,560
+Principal Paydown     = $22,400,000 - $20,778,730 = $1,621,270
+Appreciation          = $34,590,920 - $32,000,000 = $2,590,920
+Disposition Costs     = -$691,818
 
-Reversion Component   = ($2,578,000 + $1,570,000 - $691,560) / $9,600,000
-                      = $3,456,440 / $9,600,000
-                      = 0.360x (36.0% of equity from appreciation + paydown)
+Reversion Component   = ($2,590,920 + $1,621,270 - $691,818) / $9,600,000
+                      = $3,520,372 / $9,600,000
+                      = 0.367x (36.7% of equity from appreciation + paydown, net of disposition costs)
 
-Total Check: 1.000x (return of capital) + 0.313x + 0.360x = 1.673x
+Total Check: 1.000x (return of capital) + 0.313x + 0.367x = 1.680x
 ```
 
 ---
@@ -1029,20 +1080,20 @@ Purchase Price = $32,000,000
 Loan Amount    = $32,000,000
 Equity         = $0
 NOI            = $2,063,700
-Debt Service   = $2,241,189 (higher loan amount --> higher ADS)
+Debt Service   = $2,240,920 (higher loan amount --> higher ADS)
 
-CFADS = $2,063,700 - $2,241,189 = -$177,489
+CFADS = $2,063,700 - $2,240,920 = -$177,220
 
-Cash-on-Cash = -$177,489 / $0 --> UNDEFINED
+Cash-on-Cash = -$177,220 / $0 --> UNDEFINED
 Equity Multiple = Total Distributions / $0 --> UNDEFINED
 
-DSCR = $2,063,700 / $2,241,189 = 0.921x --> FAIL (below 1.0x, negative cash flow)
+DSCR = $2,063,700 / $2,240,920 = 0.921x --> FAIL (below 1.0x, negative cash flow)
 ```
 
 **What to flag in output:**
 - `[WARNING] Zero equity structure. Cash-on-Cash and Equity Multiple are not calculable.`
 - `[CRITICAL] DSCR: 0.92x. Property cash flow does not cover debt service at 100% LTV.`
-- `[INFO] Recommend evaluating with reduced leverage. LTV required for 1.25x DSCR: ~65%.`
+- `[INFO] Recommend evaluating with reduced leverage. LTV required for 1.25x DSCR: about 74% (a $23.6M loan at the same terms).`
 
 ---
 
@@ -1065,30 +1116,31 @@ DSCR = $2,063,700 / $2,241,189 = 0.921x --> FAIL (below 1.0x, negative cash flow
 Parkview with 7-year IO (exceeds 5-year hold):
 
 IO Annual Debt Service = $22,400,000 x 0.0575 = $1,288,000
-Amortizing ADS (for comparison) = $1,568,832
+Amortizing ADS (for comparison) = $1,568,644
 
 Year 1 CFADS (IO)        = $2,063,700 - $1,288,000 = $775,700
-Year 1 CFADS (Amortizing) = $2,063,700 - $1,568,832 = $494,868
+Year 1 CFADS (Amortizing) = $2,063,700 - $1,568,644 = $495,056
 
 CoC (IO)        = $775,700 / $9,600,000 = 8.08%
-CoC (Amortizing) = $494,868 / $9,600,000 = 5.15%
+CoC (Amortizing) = $495,056 / $9,600,000 = 5.16%
 
 DSCR (IO)        = $2,063,700 / $1,288,000 = 1.602x
-DSCR (Amortizing) = $2,063,700 / $1,568,832 = 1.315x
+DSCR (Amortizing) = $2,063,700 / $1,568,644 = 1.316x
 
 Exit after 5 years:
   Loan balance (IO):        $22,400,000 (no paydown)
-  Loan balance (Amortizing): $20,830,000 ($1,570,000 paid down)
+  Loan balance (Amortizing): $20,778,730 ($1,621,270 paid down)
 
-  Net proceeds (IO):        $34,578,000 - $691,560 - $22,400,000 = $11,486,440
-  Net proceeds (Amortizing): $34,578,000 - $691,560 - $20,830,000 = $13,056,440
+  Net proceeds (IO):        $34,590,920 - $691,818 - $22,400,000 = $11,499,102
+  Net proceeds (Amortizing): $34,590,920 - $691,818 - $20,778,730 = $13,120,372
 
-  Difference: -$1,570,000 less equity at exit on IO structure
+  Difference: -$1,621,270 less equity at exit on IO structure
+  (exit value uses forward Year 6 NOI of $2,334,887 at a 6.75% cap)
 ```
 
 **What to flag in output:**
 - `[INFO] IO period (7 years) exceeds hold period (5 years). No principal paydown during hold.`
-- `[INFO] IO structure boosts Year 1 CoC by 293 bps (8.08% vs 5.15%) but reduces exit equity by $1,570,000.`
+- `[INFO] IO structure boosts Year 1 CoC by 292 bps (8.08% vs 5.16%) but reduces exit equity by $1,621,270.`
 - `[INFO] DSCR calculated on IO basis: 1.60x. Lender may also require amortizing DSCR test (1.32x).`
 
 ---
@@ -1097,7 +1149,7 @@ Exit after 5 years:
 
 **Description:** The loan carries a floating interest rate (e.g., SOFR + 275 bps) rather than a fixed rate. Future debt service is uncertain, making cash flow projections inherently speculative.
 
-**Why it matters:** A 100 bps rate increase on $22.4M of debt adds roughly $224,000/year to debt service, which can eliminate cash flow entirely. Variable rate debt injects significant uncertainty into IRR and CoC projections.
+**Why it matters:** A 100 bps rate increase on $22.4M of debt adds roughly $175,000/year to debt service on a re-amortized 30-year loan ($224,000 if interest only), which can eliminate cash flow entirely. Variable rate debt injects significant uncertainty into IRR and CoC projections.
 
 **How to handle it in the model:**
 1. Build three rate scenarios: Base, +100 bps, +200 bps (or use the forward SOFR curve for the base case).
@@ -1106,34 +1158,33 @@ Exit after 5 years:
 4. Present all return metrics as ranges, not point estimates.
 5. Calculate the "break-even rate" -- the rate at which DSCR hits 1.00x.
 
-**Example calculation snippet:**
+**Example calculation snippet:** (SOFR of 3.00% is an illustrative assumption, not a market quote. Each scenario re-amortizes the loan at the new rate over 30 years. A floating-rate loan with an interest-only period would have lower payments than shown.)
 
 ```
 Parkview with floating rate debt: SOFR + 2.75%
-Current SOFR: 3.00% --> Current all-in rate: 5.75%
+Illustrative SOFR: 3.00% --> all-in rate: 5.75%
 
 Scenario A (Base): SOFR stays at 3.00% --> Rate = 5.75%
-  ADS = $1,568,832 | CFADS = $494,868 | CoC = 5.15% | DSCR = 1.32x
+  ADS = $1,568,644 | CFADS = $495,056 | CoC = 5.16% | DSCR = 1.32x
 
 Scenario B (+100 bps): SOFR rises to 4.00% --> Rate = 6.75%
-  IO-equivalent ADS increase = $22,400,000 x 0.01 = +$224,000
-  Adjusted ADS = $1,792,832 | CFADS = $270,868 | CoC = 2.82% | DSCR = 1.15x
+  Re-amortized ADS = $1,743,432 | CFADS = $320,268 | CoC = 3.34% | DSCR = 1.18x
 
 Scenario C (+200 bps): SOFR rises to 5.00% --> Rate = 7.75%
-  Adjusted ADS = $2,016,832 | CFADS = $46,868 | CoC = 0.49% | DSCR = 1.02x
+  Re-amortized ADS = $1,925,716 | CFADS = $137,984 | CoC = 1.44% | DSCR = 1.07x
 
-Break-even rate (DSCR = 1.00x):
+Break-even rate (DSCR = 1.00x, 30-year amortization):
   Required ADS = NOI = $2,063,700
-  Break-even rate approximately 7.96% (SOFR = 5.21%)
+  Break-even rate approximately 8.48% (SOFR = 5.73%)
 
-Rate cap cost estimate:
-  2-year cap at 5.50% strike on $22.4M notional = $250,000-400,000 upfront
+Rate cap cost: get a quote. The cost depends on strike, term, notional and the
+rate environment on the day, so no figure is carried here.
 ```
 
 **What to flag in output:**
 - `[WARNING] Variable rate debt. Return metrics are rate-dependent. Presenting 3-scenario range.`
-- `[CRITICAL] At SOFR +200 bps, DSCR drops to 1.02x (near break-even). Cash flow nearly eliminated.`
-- `[INFO] Break-even all-in rate: 7.96%. Current rate: 5.75%. Cushion: 221 bps.`
+- `[CRITICAL] At SOFR +200 bps, DSCR drops to 1.07x (near break-even). Cash flow nearly eliminated.`
+- `[INFO] Break-even all-in rate: 8.48%. Current rate: 5.75%. Cushion: 273 bps.`
 - `[RECOMMENDATION] Rate cap strongly recommended if floating rate is pursued.`
 
 ---
@@ -1147,7 +1198,7 @@ Rate cap cost estimate:
 **How to handle it in the model:**
 1. Carry two parallel NOI tracks: in-place and stabilized (pro forma).
 2. Model the renovation period month-by-month: units offline, units completing, rent-up schedule.
-3. Add renovation CapEx to equity required (it reduces CoC and increases equity in the denominator).
+3. Add renovation CapEx funded at closing to equity required (it reduces CoC and increases equity in the denominator). Renovation paid in later years goes in the CapEx schedule instead; see Total Equity, Closing Costs and Capital Spending. Never count the same dollars in both.
 4. Calculate Return on Cost = Stabilized NOI / Total Project Cost.
 5. Present both in-place and stabilized metrics, clearly labeled.
 
@@ -1162,7 +1213,7 @@ Parkview Value-Add Plan:
   Unit downtime: 3 weeks per unit
   Rent increase: $200/unit/month post-renovation ($1,600 --> $1,800)
 
-Revised equity requirement:
+Revised equity requirement (closing costs left at $0; renovation funded at closing):
   Down payment:        $9,600,000
   Renovation budget:   $2,250,000
   Total equity:        $11,850,000
@@ -1170,7 +1221,7 @@ Revised equity requirement:
 In-Place Metrics (Day 1):
   NOI:      $2,063,700
   Cap Rate: 6.45%
-  CoC:      $494,868 / $11,850,000 = 4.18%
+  CoC:      $495,056 / $11,850,000 = 4.18%
 
 Stabilized Metrics (Month 18+, all 150 units renovated):
   New GPR = (150 x $1,800 x 12) + (50 x $1,600 x 12) = $3,240,000 + $960,000 = $4,200,000
@@ -1209,12 +1260,12 @@ NOI Uplift: ($2,350,000 - $2,063,700) / $2,063,700 = 13.9%
 2. If yes: calculate the new tax bill using the purchase price (or a percentage thereof) multiplied by the local mill rate.
 3. Replace the current tax amount with the projected post-reassessment amount in the Year 1 expense budget.
 4. For Prop 13 states (CA): annual increases are capped at 2%, so model a slow escalation.
-5. For annual-reassessment states (OR, TX, etc.): assume assessed value tracks market value each year.
+5. For jurisdictions that reassess to market value each year, assume assessed value tracks market value. Rules vary widely and some states cap assessed-value growth with no reset on sale, so confirm the county assessor's rule before using this example's reset.
 
 **Example calculation snippet:**
 
 ```
-Parkview Apartments, Portland OR (annual reassessment state):
+Parkview Apartments, assuming the assessor resets value to the sale price:
 
 Seller's current assessed value: $24,000,000 (purchased 8 years ago)
 Seller's current tax bill:       $288,000 ($24M x 1.20% mill rate)
@@ -1239,7 +1290,7 @@ Comparison -- California Prop 13 state:
   If property were in CA with same basis:
   Seller's tax (Prop 13 basis of $18M): $18,000,000 x 0.012 = $216,000
   Buyer's tax (reset to $32M):          $32,000,000 x 0.012 = $384,000
-  Tax increase: $168,000/year (73% jump)
+  Tax increase: $168,000/year (78% jump)
   Post-Prop 13: grows at max 2%/year going forward
 ```
 
@@ -1284,7 +1335,7 @@ Monthly income ramp:
 | 6     | 180      | $288,000            | $140,625    | $147,375    |
 | 7+    | 186      | $297,600            | $140,625    | $156,975    |
 
-(Monthly OpEx simplified as Total OpEx / 12 = $1,687,500 / 12 = $140,625)
+(Monthly rent revenue is rent only; the $180,000 of Other Income is left out, so stabilized NOI here is $1,883,700 against $2,063,700 in Example 1. Monthly OpEx simplified as Total OpEx / 12 = $1,687,500 / 12 = $140,625)
 
 Year 1 blended NOI (6 months ramp + 6 months stabilized):
   Ramp NOI (months 1-6): $67,375 + $83,375 + $99,375 + $115,375 + $131,375 + $147,375 = $644,250
@@ -1296,11 +1347,11 @@ Year 1 NOI shortfall: $1,883,700 - $1,586,100 = $297,600
 
 Worst-case DSCR (Month 1, annualized):
   Annualized NOI at 65% occupancy: $67,375 x 12 = $808,500
-  DSCR: $808,500 / $1,568,832 = 0.52x --> FAIL
+  DSCR: $808,500 / $1,568,644 = 0.52x --> FAIL
 
 DSCR at stabilization (Month 7+):
   Annualized NOI: $156,975 x 12 = $1,883,700
-  DSCR: $1,883,700 / $1,568,832 = 1.20x --> Meets Agency minimum
+  DSCR: $1,883,700 / $1,568,644 = 1.20x --> Meets Agency minimum
 ```
 
 **What to flag in output:**
@@ -1358,6 +1409,7 @@ Quarter-by-quarter rent capture:
 | Q4      | 50            | 28 @ $1,698    | 22 @ $1,750     | $1,721      | $6,050                    |
 
 Cumulative monthly revenue increase after full year: $24,200/month
+(Turnover units = 22 non-renewals per quarter x 4 quarters = 88.)
 Annualized revenue increase: $24,200 x 12 = $290,400
 Capture rate: $290,400 / $360,000 = 80.7% of total loss-to-lease captured in Year 1
 
@@ -1366,14 +1418,14 @@ Remaining loss-to-lease after Year 1: $360,000 - $290,400 = $69,600
 
 NOI impact:
   Incremental revenue (Year 1): $290,400
-  Less: turnover costs (90 units x $2,000): -$180,000
-  Less: vacancy loss (90 units x 1 month x $1,750): -$157,500
-  Net NOI impact (Year 1): -$47,100 (turnover drag exceeds partial-year rent gain)
+  Less: turnover costs (88 units x $2,000): -$176,000
+  Less: vacancy loss (88 units x 1 month x $1,750): -$154,000
+  Net NOI impact (Year 1): -$39,600 (turnover drag exceeds partial-year rent gain)
   Net NOI impact (Year 2+, steady state): +$290,400 (no additional turnover drag)
 ```
 
 **What to flag in output:**
 - `[INFO] Loss-to-lease: 8.6% ($360,000/year). Moderate value-add opportunity through organic lease turnover.`
 - `[INFO] Full rent convergence requires 12 months assuming even lease expirations.`
-- `[WARNING] Year 1 net NOI impact is negative (-$47,100) due to turnover costs and vacancy during re-leasing. Upside is realized in Year 2+.`
+- `[WARNING] Year 1 net NOI impact is negative (-$39,600) due to turnover costs and vacancy during re-leasing. Upside is realized in Year 2+.`
 - `[INFO] Renewal retention discount (3%) leaves $69,600 residual loss-to-lease after Year 1. Full market rents achieved only through tenant turnover.`

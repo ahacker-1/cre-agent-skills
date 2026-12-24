@@ -101,7 +101,7 @@ Show:
 - debt yield
 - DSCR
 - refinance value
-- exit value
+- exit value (forward NOI, the 12 months after the sale date, divided by the exit cap rate, after leasing costs and downtime; to cap trailing NOI instead, say so and apply it to every case)
 
 ### Step 6: Run Sensitivities
 

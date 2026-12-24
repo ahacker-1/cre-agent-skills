@@ -104,6 +104,8 @@ Document the classification — the projection base depends on it.
 Build three forward cash-flow projections from today:
 
 1. **To original-plan exit** (Hold base case): use updated forward NOI from Step 3, remaining contractual rent growth, budgeted CapEx, existing debt service through maturity. Revise exit cap using `multifamily-benchmarks.md` submarket-calibrated ranges + the +25-75 bps expansion rule of thumb over entry cap.
+
+   **Exit value convention (forward NOI).** For the hold and stabilized-sale cases, exit value = NOI for the 12 months after the sale date / exit cap rate, the same convention as the underwriting skills (see `knowledge/underwriting-calc.md`, "Exit Value"). A sell-at-current case prices off market value (BOV or comps), not NOI over cap. State the basis in the output; to cap trailing T-12 NOI instead, say so and use it in every scenario.
 2. **To near-term disposition** (~90-120 days from today): Sell-at-Current scenario. Use current market value net of broker commission (1.0-1.5% institutional / 2.0-3.0% middle-market), closing costs, loan prepayment penalty (yield maintenance or defeasance — 5-15% of outstanding balance on fixed-rate agency is common).
 3. **To stabilized sale** (12-24 months forward, only relevant if value-add work remains): complete remaining lease-up / renovation, dispose at projected stabilized-basis pricing. Apply execution risk haircut.
 
@@ -222,7 +224,7 @@ Same asset, same measurement date. The value-add plan originally called for inte
 **Sell-at-Stabilization scenario (exit 2027-02-01, ~10 months forward):**
 
 - Complete remaining 28 unit renovations over months 1-10; lease-up absorbed over months 3-11 assuming +4 units/month absorption (consistent with comp-set). Incremental rent roll-in: 28 units × $175 × ~50% average lease-up weighting = ~$29k/month incremental rent by month 8+.
-- Stabilized T-12 forward NOI at 2027-02: $2.28M (vs. current T-12 $2.09M — $190k of contractual roll-in, net of concession burn).
+- Stabilized forward NOI at 2027-02 (the 12 months after the sale date): $2.28M (vs. current T-12 $2.09M — $190k of contractual roll-in, net of concession burn).
 - Exit cap 5.65% (25 bps tighter than current 5.50% stressed case due to stabilized risk profile — but per the mandatory sensitivity, model also tests 5.50% and 5.85%).
 - Gross stabilized price: $2.28M / 5.65% = $40.35M.
 - Remaining CapEx spend (uses): $1.05M over months 1-10.
