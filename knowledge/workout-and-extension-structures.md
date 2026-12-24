@@ -64,7 +64,7 @@ Minimum lender package:
 3. Current collateral status
 4. T-12, budget, rent roll, and occupancy trend
 5. NOI bridge from underwriting to current performance
-6. Sponsor liquidity and contribution plan
+6. Sponsor contribution plan
 7. Business plan with dates and responsible parties
 8. Capital budget and reserve request
 9. Refinance, sale, recap, or payoff path

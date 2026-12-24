@@ -36,7 +36,7 @@ This skill works on the property, the loan and its documents. It does not assess
 - Current payoff and collateral value
 - Current NOI, rent roll, budget, and business plan
 - Extension options and covenant tests
-- Sponsor liquidity and proposed contribution
+- Proposed sponsor contribution
 - Desired relief and timing
 - Legal or guaranty issues if known
 
@@ -180,7 +180,7 @@ HIGH | MEDIUM | LOW
 
 - If loan documents are missing, frame structures as preliminary
 - If default status is unclear, identify questions for counsel and lender
-- If sponsor liquidity is missing, show alternatives with and without contribution
+- If committed sponsor contribution is missing, show alternatives with and without contribution
 - If value is missing, require valuation support before recommending discounted payoff or deed-in-lieu
 
 ---
@@ -190,7 +190,7 @@ HIGH | MEDIUM | LOW
 | Level | Criteria |
 |---|---|
 | HIGH | Loan documents, default status, payoff, financials, value, and sponsor contribution are known |
-| MEDIUM | Core facts are known, but legal documents or sponsor liquidity are incomplete |
+| MEDIUM | Core facts are known, but legal documents or committed sponsor contribution are incomplete |
 | LOW | Borrower summary only; no documents or current collateral evidence |
 
 ---

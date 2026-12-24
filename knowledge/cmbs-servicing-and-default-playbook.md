@@ -48,7 +48,7 @@ Prepare:
 3. Current rent roll, T-12, budget, and bank statements
 4. Updated valuation support
 5. Leasing and capex plan
-6. Sponsor liquidity and proposed contribution
+6. Proposed sponsor contribution
 7. Proposed workout or modification terms
 8. Recovery comparison: proposed plan vs foreclosure/sale
 9. Environmental, insurance, tax, and life-safety status

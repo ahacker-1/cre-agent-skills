@@ -27,7 +27,7 @@ Use this skill when a property loan is inside 24 months of maturity, has an upco
 - Current payoff estimate, including fees if available
 - T-12, current NOI, budget, rent roll, and leasing/capex plan
 - Current valuation, purchase price, basis, or BOV
-- Sponsor liquidity and willingness to contribute, if known
+- Sponsor contribution: cash committed to this deal, if known
 
 ---
 
@@ -83,7 +83,7 @@ Name the controlling problem:
 - property-type lender appetite
 - tenant rollover
 - capex or leasing reserve need
-- sponsor liquidity
+- committed sponsor contribution
 - consent or servicing constraint
 
 ### Step 5: Recommend the Path
@@ -117,7 +117,7 @@ Choose one or more:
 | Maturity / extension options | |
 | Current NOI | |
 | Current value support | |
-| Sponsor liquidity | |
+| Committed sponsor contribution | |
 
 ### Refinance Sizing Snapshot
 | Test | Result | Pass / Fail | Notes |
@@ -173,7 +173,7 @@ HIGH | MEDIUM | LOW
 
 - If payoff is missing, estimate from current balance and flag as preliminary
 - If value is missing, size against debt yield and DSCR first
-- If sponsor liquidity is missing, present path alternatives with and without sponsor contribution
+- If committed sponsor contribution is missing, present path alternatives with and without sponsor contribution
 - If loan documents are missing, mark extension and default analysis as incomplete
 
 ---
@@ -182,8 +182,8 @@ HIGH | MEDIUM | LOW
 
 | Level | Criteria |
 |---|---|
-| HIGH | Loan terms, payoff, maturity, financials, rent roll, value support, and sponsor liquidity are available |
-| MEDIUM | Loan and property data are available, but payoff, value, or sponsor liquidity is incomplete |
+| HIGH | Loan terms, payoff, maturity, financials, rent roll, value support, and committed sponsor contribution are available |
+| MEDIUM | Loan and property data are available, but payoff, value, or committed sponsor contribution is incomplete |
 | LOW | Summary debt amount and maturity only; no reliable operating or document data |
 
 ---
